@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Utilisateurs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-4">
+        <div class="text-center mb-4">
+            <h1 class="text-2xl font-semibold">Liste des Utilisateurs</h1>
+            <p class="text-gray-600">Modifier, créer, supprimer un utilisateur</p>
+            <button id="exportBtn" class="bg-blue-500 text-white px-3 py-2 rounded mt-2">Exporter</button>
+        </div>
+        <div class="mb-4 flex justify-between items-center">
+            <input type="text" id="searchInput" placeholder="Rechercher un utilisateur..." class="w-64 px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div class="overflow-x-auto bg-white shadow-md rounded-lg">
+            <table id="usersTable" class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer" onclick="sortTable(0)">Nom</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer" onclick="sortTable(1)">Prénom</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer" onclick="sortTable(2)">Code postal</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer" onclick="sortTable(3)">Ville</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer" onclick="sortTable(4)">Numéro</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer" onclick="sortTable(5)">Rue</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer" onclick="sortTable(6)">Complément adresse</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer" onclick="sortTable(7)">Téléphone</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer" onclick="sortTable(8)">Email</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer" onclick="sortTable(9)">Type d'abonnement</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer" onclick="sortTable(10)">Poids</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer" onclick="sortTable(11)">Collectes</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="users-list" class="bg-white divide-y divide-gray-200">
+                    <!-- Les lignes de la table seront ajoutées ici par le script JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+            authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+            projectId: "repasseurflutter-7fc37",
+            storageBucket: "repasseurflutter-7fc37.appspot.com",
+            messagingSenderId: "348979158571",
+            appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+            measurementId: "G-CWPDXBH4LT"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Fonction pour charger les utilisateurs
+        function loadUsers() {
+            db.collection("users").get().then((querySnapshot) => {
+                console.log("Documents récupérés:", querySnapshot.size);
+                if (querySnapshot.empty) {
+                    console.log("Aucun document trouvé");
+                }
+                querySnapshot.forEach((doc) => {
+                    var userData = doc.data();
+                    console.log("Données utilisateur:", userData);
+
+                    var userRow = document.createElement('tr');
+
+                    // Nom
+                    var nameCell = document.createElement('td');
+                    nameCell.textContent = userData.nom;
+                    userRow.appendChild(nameCell);
+
+                    // Prénom
+                    var firstNameCell = document.createElement('td');
+                    firstNameCell.textContent = userData.prenom;
+                    userRow.appendChild(firstNameCell);
+
+                    // Code postal
+                    var codepostal = document.createElement('td');
+                    codepostal.textContent = userData.codePostal;
+                    userRow.appendChild(codepostal);
+
+                    // Ville
+                    var ville = document.createElement('td');
+                    ville.textContent = userData.ville;
+                    userRow.appendChild(ville);
+
+                    // Numéro de rue
+                    var addressCell = document.createElement('td');
+                    addressCell.textContent = userData.numeroRue;
+                    userRow.appendChild(addressCell);
+
+                    // Rue
+                    var typeRue = document.createElement('td');
+                    typeRue.textContent = userData.typeRue;
+                    userRow.appendChild(typeRue);
+
+                    // Complément adresse
+                    var complement = document.createElement('td');
+                    complement.textContent = userData.complement;
+                    userRow.appendChild(complement);
+
+                    // Téléphone
+                    var phoneCell = document.createElement('td');
+                    phoneCell.textContent = userData.telephone;
+                    userRow.appendChild(phoneCell);
+
+                    // Email
+                    var emailCell = document.createElement('td');
+                    emailCell.textContent = userData.email;
+                    userRow.appendChild(emailCell);
+
+                    // Type d'abonnement
+                    var roleCell = document.createElement('td');
+                    roleCell.textContent = userData.role;
+                    userRow.appendChild(roleCell);
+
+                    // Collectes
+                    var collectesCell = document.createElement('td');
+                    collectesCell.textContent = userData.collectes || '0';
+                    userRow.appendChild(collectesCell);
+
+                    // Reservations
+                    var reservationsCell = document.createElement('td');
+                    reservationsCell.textContent = userData.reservations || '0';
+                    userRow.appendChild(reservationsCell);
+
+                    // Actions
+                    var actionsCell = document.createElement('td');
+
+                    // Bouton Modifier
+                    var editButton = document.createElement('a');
+                    editButton.textContent = 'Modifier';
+                    editButton.className = 'bg-blue-500 text-white px-2 py-1 rounded';
+                    editButton.href = '/edit-user.html?id=' + doc.id;
+                    actionsCell.appendChild(editButton);
+
+                    // Bouton Supprimer
+                    var deleteButton = document.createElement('button');
+                    deleteButton.textContent = 'Supprimer';
+                    deleteButton.className = 'bg-red-500 text-white px-2 py-1 rounded ml-2';
+                    deleteButton.onclick = function() {
+                        var confirmDelete = confirm("Êtes-vous sûr de vouloir supprimer cet utilisateur ?");
+                        if (confirmDelete) {
+                            firebase.firestore().collection('users').doc(doc.id).delete()
+                                .then(() => {
+                                    console.log("Document utilisateur supprimé avec succès");
+                                    userRow.remove();
+                                })
+                                .catch((error) => {
+                                    console.error("Erreur lors de la suppression du document utilisateur:", error);
+                                });
+                        }
+                    };
+                    actionsCell.appendChild(deleteButton);
+
+                    userRow.appendChild(actionsCell);
+
+                    document.getElementById('users-list').appendChild(userRow);
+                });
+            }).catch(error => {
+                console.error("Erreur lors de la récupération des documents:", error);
+            });
+        }
+
+        // Fonction pour trier le tableau
+        function sortTable(columnIndex) {
+            var table = document.getElementById("usersTable");
+            var rows = Array.from(table.rows).slice(1); // Exclure l'en-tête
+            var isAscending = table.getAttribute("data-sort-asc") === "true";
+            rows.sort(function (rowA, rowB) {
+                var cellA = rowA.cells[columnIndex].innerText.toLowerCase();
+                var cellB = rowB.cells[columnIndex].innerText.toLowerCase();
+                if (cellA < cellB) return isAscending ? -1 : 1;
+                if (cellA > cellB) return isAscending ? 1 : -1;
+                return 0;
+            });
+            table.tBodies[0].append(...rows);
+            table.setAttribute("data-sort-asc", !isAscending);
+        }
+
+        // Fonction pour rechercher dans le tableau
+        function searchTable() {
+            var input = document.getElementById("searchInput");
+            var filter = input.value.toLowerCase();
+            var rows = document.querySelectorAll("#usersTable tbody tr");
+            rows.forEach(function(row) {
+                var nameCell = row.querySelector("td:first-child");
+                var firstNameCell = row.querySelector("td:nth-child(2)");
+                if (nameCell || firstNameCell) {
+                    var nameText = nameCell ? nameCell.textContent || nameCell.innerText : "";
+                    var firstNameText = firstNameCell ? firstNameCell.textContent || firstNameCell.innerText : "";
+                    row.style.display = (nameText.toLowerCase().indexOf(filter) > -1 || firstNameText.toLowerCase().indexOf(filter) > -1) ? "" : "none";
+                }
+            });
+        }
+
+        // Fonction pour exporter le tableau en CSV
+        function exportTableToCSV(filename) {
+            var csv = [];
+            var rows = document.querySelectorAll("table tr");
+            
+            for (var i = 0; i < rows.length; i++) {
+                var row = [], cols = rows[i].querySelectorAll("td, th");
+                
+                for (var j = 0; j < cols.length; j++) 
+                    row.push(cols[j].innerText);
+                
+                csv.push(row.join(","));        
+            }
+
+            // Télécharger le fichier CSV
+            downloadCSV(csv.join("\n"), filename);
+        }
+
+        function downloadCSV(csv, filename) {
+            var csvFile;
+            var downloadLink;
+
+            // CSV file
+            csvFile = new Blob([csv], {type: "text/csv"});
+
+            // Download link
+            downloadLink = document.createElement("a");
+
+            // File name
+            downloadLink.download = filename;
+
+            // Create a link to the file
+            downloadLink.href = window.URL.createObjectURL(csvFile);
+
+            // Hide download link
+            downloadLink.style.display = "none";
+
+            // Add the link to DOM
+            document.body.appendChild(downloadLink);
+
+            // Click download link
+            downloadLink.click();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById("exportBtn").addEventListener("click", function () {
+                var filename = "users.csv";
+                exportTableToCSV(filename);
+            });
+
+            document.getElementById("searchInput").addEventListener("keyup", searchTable);
+
+            // Charger les utilisateurs au chargement de la page
+            loadUsers();
+        });
+    </script>
+</body>
+</html>

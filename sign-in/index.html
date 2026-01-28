@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <script src="../assets/js/color-modes.js"></script>
+    <meta charset="utf-8">
+    <link rel="icon" href="/assets/imgg/LOGO-LeRepasseur-FondBlanc.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.122.0">
+    <link rel="icon" href="/assets/imgg/LOGO-LeRepasseur-FondBlanc.png">
+    <title>Connexion</title>
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/sign-in/">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
+    <link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="sign-in.css" rel="stylesheet">
+</head>
+<body class="d-flex align-items-center py-4 bg-body-tertiary">
+<main class="form-signin w-100 m-auto">
+    <form id="login-form">
+        <img class="mb-4" src="/assets/imgg/LOGO-LeRepasseur-Fond-Fonce.png" alt="" style="width: 200px; height: auto;">
+        <h1 class="h3 mb-3 fw-normal">Se connecter</h1>
+        <div class="form-floating">
+            <input type="email" class="form-control" id="email" placeholder="name@example.com">
+            <label for="email">Email</label>
+        </div>
+        <div class="form-floating">
+            <input type="password" class="form-control" id="password" placeholder="Password">
+            <label for="password">Mot de passe</label>
+        </div>
+        <div id="error-message" class="text-danger"></div>
+        <div class="form-check text-start my-3">
+            <input class="form-check-input" type="checkbox" value="remember-me" id="rememberMe">
+            <label class="form-check-label" for="rememberMe">
+                Se souvenir de moi
+            </label>
+        </div>
+        <button class="btn btn-primary w-100 py-2" type="submit">Se connecter</button>
+        <br>
+        <br>
+        <button class="btn btn-secondary w-100 py-2" type="button" onclick="window.location.href='/inscription.html';">Créer un compte</button>
+        <a href="/sign-in/forgot-password.html" class="btn btn-link">Mot de passe oublié ?</a>
+    </form>
+</main>
+<script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+<script>
+    var firebaseConfig = {
+        apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+        authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+        projectId: "repasseurflutter-7fc37",
+        storageBucket: "repasseurflutter-7fc37.appspot.com",
+        messagingSenderId: "348979158571",
+        appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+        measurementId: "G-CWPDXBH4LT"
+    };
+    // Initialiser Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    // Fonction pour récupérer les rôles autorisés depuis la collection abonnements
+    function getAuthorizedRoles() {
+        return firebase.firestore().collection('abonnements').get().then((querySnapshot) => {
+            const roles = [];
+            querySnapshot.forEach((doc) => {
+                roles.push(doc.data().nom);
+            });
+            return roles;
+        });
+    }
+
+    // Fonction de connexion
+    function login(email, password) {
+        firebase.auth().signInWithEmailAndPassword(email, password)
+            .then(async (userCredential) => {
+                // Connexion réussie
+                var user = userCredential.user;
+                // Récupère les rôles autorisés
+                const authorizedRoles = await getAuthorizedRoles();
+                // Récupère le document de l'utilisateur dans Firestore
+                firebase.firestore().collection('users').doc(user.uid).get()
+                    .then((doc) => {
+                        if (doc.exists) {
+                            // Vérifiez le rôle de l'utilisateur
+                            var role = doc.data().role;
+                            if (role === 'admin') {
+                                // L'utilisateur est un administrateur
+                                console.log('L\'utilisateur est un administrateur');
+                                window.location.href = '/pricing/Admin.html'; // Redirige vers l'administration
+                            } else if (authorizedRoles.includes(role) && role !== 'aucun') {
+                                // L'utilisateur a un rôle spécifique
+                                console.log('L\'utilisateur a le rôle :', role);
+                                window.location.href = 'user.html'; // Redirige vers la page utilisateur
+                            } else if (role === 'aucun') {
+                                // L'utilisateur a le rôle 'aucun'
+                                console.log('L\'utilisateur a le rôle : aucun');
+                                window.location.href = 'invite.html'; // Redirige vers la page invité
+                            } else {
+                                // L'utilisateur a un rôle inconnu
+                                console.log('Rôle inconnu :', role);
+                                document.getElementById('message').textContent = 'Rôle inconnu : ' + role;
+                            }
+                        } else {
+                            document.getElementById("message").textContent = "Aucun compte avec cet email n'existe.";
+                        }
+                    })
+                    .catch((error) => {
+                        let errorMessage;
+
+                        switch (error.code) {
+                            case 'auth/invalid-email':
+                                errorMessage = 'L\'adresse e-mail n\'est pas valide.';
+                                break;
+                            case 'auth/user-disabled':
+                                errorMessage = 'Ce compte a été désactivé.';
+                                break;
+                            case 'auth/user-not-found':
+                                errorMessage = 'Aucun compte ne correspond à cette adresse e-mail.';
+                                break;
+                            case 'auth/wrong-password':
+                                errorMessage = 'Le mot de passe est incorrect.';
+                                break;
+                            default:
+                                errorMessage = 'Mot de passe incorrect / Nom d\'utilisateur. Veuillez réessayer.';
+                        }
+
+                        // Afficher l'erreur sur la page
+                        document.getElementById('error-message').textContent = errorMessage;
+                    });
+            })
+            .catch((error) => {
+                let errorMessage;
+
+                switch (error.code) {
+                    case 'auth/invalid-email':
+                        errorMessage = 'L\'adresse e-mail n\'est pas valide.';
+                        break;
+                    case 'auth/user-disabled':
+                        errorMessage = 'Ce compte a été désactivé.';
+                        break;
+                    case 'auth/user-not-found':
+                        errorMessage = 'Aucun compte ne correspond à cette adresse e-mail.';
+                        break;
+                    case 'auth/wrong-password':
+                        errorMessage = 'Le mot de passe est incorrect.';
+                        break;
+                    default:
+                        errorMessage = 'Mot de passe incorrect / Nom d\'utilisateur. Veuillez réessayer.';
+                }
+
+                // Afficher l'erreur sur la page
+                document.getElementById('error-message').textContent = errorMessage;
+            });
+    }
+
+    // Fonction pour gérer la connexion
+    function handleLogin() {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        login(email, password);
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        var theme = localStorage.getItem('theme');
+        var logo = document.querySelector('#login-form img');
+
+        if (theme === 'light') {
+            logo.src = "/assets/imgg/LOGO-LeRepasseur-FondBlanc.png";
+        } else if (theme === 'dark') {
+            logo.src = "/assets/imgg/LOGO-LeRepasseur-Fond-Fonce.png";
+        }
+    });
+
+    // JavaScript à ajouter
+    document.addEventListener('DOMContentLoaded', function() {
+        const rememberMeCheckbox = document.getElementById('rememberMe');
+        const emailInput = document.querySelector('input[type="email"]');
+        const passwordInput = document.querySelector('input[type="password"]');
+
+        // Charger les données sauvegardées
+        const savedEmail = localStorage.getItem('userEmail');
+        const savedPassword = localStorage.getItem('userPassword');
+        const rememberMeState = localStorage.getItem('rememberMe');
+
+        if (rememberMeState === 'true') {
+            rememberMeCheckbox.checked = true;
+            emailInput.value = savedEmail || '';
+            passwordInput.value = savedPassword || '';
+        }
+
+        // Sauvegarder les données quand le checkbox change
+        rememberMeCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                localStorage.setItem('userEmail', emailInput.value);
+                localStorage.setItem('userPassword', passwordInput.value);
+                localStorage.setItem('rememberMe', 'true');
+            } else {
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userPassword');
+                localStorage.setItem('rememberMe', 'false');
+            }
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', (event) => {
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Empêche le rechargement de la page
+            handleLogin();
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirection...</title>
+    <script>
+        // ✅ CORRECTION: Rediriger vers success.html avec les mêmes paramètres
+        const urlParams = new URLSearchParams(window.location.search);
+        const params = new URLSearchParams();
+        
+        // Copier tous les paramètres de l'URL actuelle
+        for (const [key, value] of urlParams.entries()) {
+            params.append(key, value);
+        }
+        
+        // Rediriger vers success.html
+        window.location.href = '/success.html?' + params.toString();
+    </script>
+</head>
+<body>
+    <p>Redirection en cours...</p>
+</body>
+</html>

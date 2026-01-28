@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement réussi - Le Repasseur</title>
+    <link rel="icon" href="/assets/imgg/LOGO-LeRepasseur-FondBlanc.png">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .success-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            max-width: 600px;
+            width: 100%;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .success-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #CE2029, #10294B);
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        .success-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        h1 {
+            color: #4CAF50;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .logo {
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 2rem;
+        }
+        
+        .message-content {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .message-content p {
+            margin: 0.75rem 0;
+            line-height: 1.6;
+            color: #495057;
+            font-size: 1rem;
+        }
+        
+        .highlight {
+            font-weight: 700;
+            color: #CE2029;
+            font-size: 1.1em;
+        }
+        
+        .details-box {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1rem 0;
+            text-align: left;
+        }
+        
+        .details-box strong {
+            color: #10294B;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .details-box span {
+            color: #212529;
+            font-size: 1.1rem;
+        }
+        
+        .btn-home {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #CE2029 0%, #b01d25 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(206, 32, 41, 0.3);
+        }
+        
+        .btn-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(206, 32, 41, 0.4);
+            background: linear-gradient(135deg, #b01d25 0%, #9a1a20 100%);
+        }
+        
+        .btn-home i {
+            margin-right: 0.5rem;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #CE2029;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+            margin: 1rem 0;
+        }
+        
+        @media (max-width: 600px) {
+            .success-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .success-icon {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .success-icon i {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+            authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+            projectId: "repasseurflutter-7fc37",
+            storageBucket: "repasseurflutter-7fc37.appspot.com",
+            messagingSenderId: "348979158571",
+            appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+            measurementId: "G-CWPDXBH4LT"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        // Récupérer les paramètres de l'URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const amount = urlParams.get('amount');
+        const title = urlParams.get('title');
+        const email = urlParams.get('email');
+        const sessionId = urlParams.get('session_id'); // ID de session Stripe
+
+        // ✅ CORRECTION: Fonction pour récupérer les données du produit depuis Firestore
+        async function getProductData(productTitle) {
+            try {
+                // Chercher dans la collection produits
+                const produitsQuery = await db.collection('produits')
+                    .where('nom', '==', productTitle)
+                    .limit(1)
+                    .get();
+                
+                if (!produitsQuery.empty) {
+                    const productData = produitsQuery.docs[0].data();
+                    return {
+                        kg: productData.kg || 0,
+                        collectes: productData.collectes || 0,
+                        reservations: productData.reservations || 0,
+                        type: 'Produit'
+                    };
+                }
+                
+                // Si pas trouvé dans produits, chercher dans abonnements
+                const abonnementsQuery = await db.collection('abonnements')
+                    .where('nom', '==', productTitle)
+                    .limit(1)
+                    .get();
+                
+                if (!abonnementsQuery.empty) {
+                    const aboData = abonnementsQuery.docs[0].data();
+                    return {
+                        kg: aboData.kg || 0,
+                        collectes: aboData.collectes || 0,
+                        reservations: aboData.reservations || 0,
+                        type: 'Abonnement'
+                    };
+                }
+                
+                return null;
+            } catch (error) {
+                console.error('Erreur récupération données produit/abonnement:', error);
+                return null;
+            }
+        }
+
+        // ✅ CORRECTION: Vérifier si la transaction existe déjà (créée par le webhook)
+        async function checkTransactionExists(userId, sessionId) {
+            try {
+                if (!sessionId) return false;
+                
+                // Chercher une transaction avec le sessionId ou paymentIntentId
+                const transactionsQuery = await db.collection('transactions')
+                    .where('userId', '==', userId)
+                    .orderBy('transactionDate', 'desc')
+                    .limit(5)
+                    .get();
+                
+                // Vérifier si une transaction récente existe (dans les 5 dernières minutes)
+                const now = new Date();
+                const fiveMinutesAgo = new Date(now.getTime() - 5 * 60 * 1000);
+                
+                for (const doc of transactionsQuery.docs) {
+                    const tx = doc.data();
+                    const txDate = tx.transactionDate?.toDate();
+                    if (txDate && txDate > fiveMinutesAgo && tx.title === title && parseFloat(tx.montant) === parseFloat(amount)) {
+                        return true;
+                    }
+                }
+                
+                return false;
+            } catch (error) {
+                console.error('Erreur vérification transaction:', error);
+                return false;
+            }
+        }
+
+        // ✅ AMÉLIORATION: Fonction principale pour afficher le message de succès
+        async function displaySuccessMessage() {
+            const messageElement = document.getElementById('message');
+            const loadingElement = document.getElementById('loading');
+            
+            try {
+                // Vérifier l'authentification
+                const user = await new Promise((resolve) => {
+                    auth.onAuthStateChanged((user) => {
+                        if (user) resolve(user);
+                        else resolve(null);
+                    });
+                });
+
+                if (!user) {
+                    messageElement.innerHTML = `
+                        <div class="error-message">
+                            <p>Vous devez être connecté pour voir les détails de votre paiement.</p>
+                            <p>Redirection vers la page de connexion...</p>
+                        </div>
+                    `;
+                    setTimeout(() => {
+                        window.location.href = '/sign-in/index.html';
+                    }, 2000);
+                    return;
+                }
+
+                const userId = user.uid;
+                
+                // ✅ CORRECTION: Récupérer les données depuis Firestore
+                const productData = await getProductData(title);
+                
+                // Vérifier si la transaction existe déjà (créée par le webhook)
+                const transactionExists = await checkTransactionExists(userId, sessionId);
+                
+                if (!transactionExists && productData) {
+                    console.log('Transaction non trouvée, mais les données du produit sont disponibles. Le webhook devrait créer la transaction.');
+                }
+
+                // Afficher le message de succès
+                let messageHTML = `
+                    <p>Félicitations !</p>
+                    <p>Votre paiement de <span class="highlight">${amount}€</span> a été validé avec succès${productData?.type === 'Abonnement' ? ' pour l\'abonnement' : ' pour le produit'} <span class="highlight">${title}</span>.</p>
+                `;
+
+                if (productData) {
+                    if (productData.kg > 0) {
+                        messageHTML += `
+                            <p>Il vous donne alors droit à une recharge de <span class="highlight">${productData.kg} kg</span> qui sera créditée immédiatement à votre compte.</p>
+                        `;
+                    }
+                    if (productData.collectes > 0) {
+                        messageHTML += `
+                            <p>Vous bénéficiez également de <span class="highlight">${productData.collectes} collectes</span> supplémentaires.</p>
+                        `;
+                    }
+                    if (productData.reservations > 0) {
+                        messageHTML += `
+                            <p>Vous avez également droit à <span class="highlight">${productData.reservations} réservation${productData.reservations > 1 ? 's' : ''}</span> supplémentaire${productData.reservations > 1 ? 's' : ''}.</p>
+                        `;
+                    }
+                } else {
+                    messageHTML += `
+                        <p>Vos crédits seront crédités immédiatement à votre compte.</p>
+                    `;
+                }
+
+                messageHTML += `
+                    <p>Nous vous remercions pour votre confiance.</p>
+                    <p>Pour toute question, n'hésitez pas à nous contacter à <a href="mailto:contact@le-repasseur.fr" style="color: #CE2029; font-weight: 600;">contact@le-repasseur.fr</a>.</p>
+                `;
+
+                messageElement.innerHTML = messageHTML;
+                messageElement.style.display = 'block';
+                loadingElement.style.display = 'none';
+                
+                // Définir le lien du bouton
+                const homeButton = document.getElementById('homeButton');
+                homeButton.href = '/sign-in/user.html';
+                
+            } catch (error) {
+                console.error('Erreur affichage message succès:', error);
+                loadingElement.style.display = 'none';
+                messageElement.innerHTML = `
+                    <div class="error-message">
+                        <p>Une erreur est survenue lors du chargement des informations.</p>
+                        <p>Votre paiement a bien été validé. Vous pouvez retourner à votre compte.</p>
+                    </div>
+                `;
+                document.getElementById('homeButton').href = '/sign-in/user.html';
+            }
+        }
+
+        // Empêcher le traitement en double lors du rechargement
+        if (performance.navigation.type === performance.navigation.TYPE_RELOAD) {
+            auth.onAuthStateChanged((user) => {
+                if (user) {
+                    window.location.href = '/sign-in/user.html';
+                } else {
+                    window.location.href = '/sign-in/index.html';
+                }
+            });
+        } else {
+            // Afficher le message de succès
+            displaySuccessMessage();
+        }
+    </script>
+</head>
+<body>
+    <img src="/assets/imgg/LOGO-LeRepasseur-FondBlanc.png" alt="Logo Le Repasseur" class="logo">
+    
+    <div class="success-container">
+        <div class="success-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        
+        <h1>Félicitations !</h1>
+        
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Chargement des informations...</p>
+        </div>
+        
+        <div id="message" class="message-content" style="display: none;"></div>
+        
+        <a href="#" id="homeButton" class="btn-home">
+            <i class="fas fa-home me-2"></i> Retour à mon compte
+        </a>
+    </div>
+
+    <script>
+        // Afficher le message une fois chargé
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                const messageElement = document.getElementById('message');
+                const loadingElement = document.getElementById('loading');
+                if (messageElement && messageElement.innerHTML.trim() !== '') {
+                    messageElement.style.display = 'block';
+                    if (loadingElement) loadingElement.style.display = 'none';
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

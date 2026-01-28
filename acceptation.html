@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <script src="../assets/js/color-modes.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.122.0">
+    <title>Admin</title>
+
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/pricing/">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-100">
+    <div class="container mx-auto py-8">
+      <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-800">Modification information utilisateur</h1>
+        <p class="text-lg text-gray-600">Modifier, créer, supprimer un utilisateur</p>
+      </header>
+
+      <main>
+        <div class="bg-white shadow-md rounded-lg p-6">
+          <form id="editUserForm" class="space-y-4">
+            <div class="flex flex-col">
+              <label for="nom" class="mb-2 font-semibold text-gray-700">Nom</label>
+              <input type="text" id="nom" name="nom" class="p-2 border border-gray-300 rounded-md" placeholder="Nom">
+            </div>
+            <div class="flex flex-col">
+              <label for="prenom" class="mb-2 font-semibold text-gray-700">Prénom</label>
+              <input type="text" id="prenom" name="prenom" class="p-2 border border-gray-300 rounded-md" placeholder="Prénom">
+            </div>
+            
+            <div class="flex flex-col">
+              <label for="phone" class="mb-2 font-semibold text-gray-700">Téléphone</label>
+              <input type="text" id="phone" name="phone" class="p-2 border border-gray-300 rounded-md" placeholder="Téléphone">
+            </div>
+            <div class="flex flex-col">
+              <label for="role" class="mb-2 font-semibold text-gray-700">Role</label>
+              <input type="text" id="role" name="role" class="p-2 border border-gray-300 rounded-md" placeholder="Role">
+            </div>
+            <div class="flex flex-col">
+              <label for="kg" class="mb-2 font-semibold text-gray-700">Kg</label>
+              <input type="text" id="kg" name="kg" class="p-2 border border-gray-300 rounded-md" placeholder="Kg">
+            </div>
+            <div class="flex flex-col">
+              <label for="dateHeureReservation" class="mb-2 font-semibold text-gray-700">Date et heure de Réservation</label>
+              <input type="text" id="dateHeureReservation" name="DHR" class="p-2 border border-gray-300 rounded-md" placeholder="Date et heure de Réservation">
+            </div>
+            <div class="flex flex-col">
+              <label for="dateHeureRetour" class="mb-2 font-semibold text-gray-700">Date et heure de Retour</label>
+              <input type="text" id="dateHeureRetour" name="DHRD" class="p-2 border border-gray-300 rounded-md" placeholder="Date et heure de Retour">
+            </div>
+            <div class="flex flex-col">
+              <label for="adressecollecte" class="mb-2 font-semibold text-gray-700">Adresse de Collecte</label>
+              <input type="text" id="adressecollecte" name="adressecollecte" class="p-2 border border-gray-300 rounded-md" placeholder="Adresse de Collecte">
+            </div>
+            <div class="flex flex-col">
+              <label for="adresseretour" class="mb-2 font-semibold text-gray-700">Adresse de Retour</label>
+              <input type="text" id="adresseretour" name="adresseretour" class="p-2 border border-gray-300 rounded-md" placeholder="Adresse de Retour">
+            </div>
+            <div class="flex flex-col">
+              <label for="etat" class="mb-2 font-semibold text-gray-700">État de la commande</label>
+              <select id="etat" name="etat" class="p-2 border border-gray-300 rounded-md">
+                <option value="En attente">En attente</option>
+                <option value="Validation de votre commande">Validation de votre commande</option>
+                <option value="Votre livreur est en route">Votre livreur est en route</option>
+                <option value="Linge récupéré">Linge récupéré</option>
+                <option value="En cours de repassage">En cours de repassage</option>
+                <option value="Prise en charge par votre livreur">Prise en charge par votre livreur</option>
+                <option value="Linge restitué">Linge restitué</option>
+              </select>
+            </div>
+            <div class="flex flex-col">
+              <label for="numeroCommande" class="mb-2 font-semibold text-gray-700">Numéro de la commande</label>
+              <input type="text" id="numeroCommande" name="NC" class="p-2 border border-gray-300 rounded-md" placeholder="Numéro de la commande">
+            </div>
+            <div class="flex flex-col">
+              <label for="traitementSelectionne" class="mb-2 font-semibold text-gray-700">Traitement sélectionné</label>
+              <input type="text" id="traitementSelectionne" name="TS" class="p-2 border border-gray-300 rounded-md" placeholder="Traitement sélectionné">
+            </div>
+            <div class="flex space-x-4">
+              <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md">Modifier</button>
+              <a href="/pricing/Admin.html" class="bg-gray-500 text-white px-4 py-2 rounded-md">Retour</a>
+            </div>
+          </form>
+          <p id="message" class="mt-4 text-center text-green-500"></p>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-analytics.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-firestore.js"></script>
+
+    <script>
+      var firebaseConfig = {
+          apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+          authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+          projectId: "repasseurflutter-7fc37",
+          storageBucket: "repasseurflutter-7fc37.appspot.com",
+          messagingSenderId: "348979158571",
+          appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+          measurementId: "G-CWPDXBH4LT"
+      };
+      // Initialiser Firebase
+      firebase.initializeApp(firebaseConfig);
+
+      // Récupérer l'ID de l'utilisateur de l'URL
+      var urlParams = new URLSearchParams(window.location.search);
+      var userId = urlParams.get('id');
+
+      // Récupérer une référence à la base de données Firestore
+      var db = firebase.firestore();
+
+      // Récupérer les informations de l'utilisateur
+      db.collection("demande de reservation").doc(userId).get().then((doc) => {
+          if (doc.exists) {
+              var userData = doc.data();
+              // Remplir le formulaire avec les informations de l'utilisateur
+              document.getElementById('nom').value = userData.nom;
+              document.getElementById('prenom').value = userData.prenom;
+              document.getElementById('phone').value = userData.telephone;
+              document.getElementById('role').value = userData.role;
+              document.getElementById('kg').value = userData.kg;
+              document.getElementById('dateHeureReservation').value = userData.dateHeureReservation;
+              document.getElementById('dateHeureRetour').value = userData.dateHeureRetour;
+              document.getElementById('adressecollecte').value = userData.adressecollecte;
+              document.getElementById('adresseretour').value = userData.adresseretour;
+              document.getElementById('etat').value = userData.etat;
+              document.getElementById('numeroCommande').value = userData.numeroCommande;
+              document.getElementById('traitementSelectionne').value = userData.traitementSelectionne;
+          } else {
+              console.log("No such document!");
+          }
+      }).catch((error) => {
+          console.log("Error getting document:", error);
+      });
+
+      // Modifier l'utilisateur lorsque le formulaire est soumis
+      document.getElementById('editUserForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          var etat = document.getElementById('etat').value;
+          var updateData = {
+              nom: document.getElementById('nom').value,
+              prenom: document.getElementById('prenom').value,
+              telephone: document.getElementById('phone').value,
+              role: document.getElementById('role').value,
+              kg: document.getElementById('kg').value,
+              dateHeureReservation: document.getElementById('dateHeureReservation').value,
+              dateHeureRetour: document.getElementById('dateHeureRetour').value,
+              adressecollecte: document.getElementById('adressecollecte').value,
+              adresseretour: document.getElementById('adresseretour').value,
+              etat: etat,
+              numeroCommande: document.getElementById('numeroCommande').value,
+              traitementSelectionne: document.getElementById('traitementSelectionne').value
+          };
+
+          // Ajouter la condition pour mettre à jour "activité" à "inactif"
+          if (etat === "Linge restitué") {
+              updateData.activite = "inactif";
+          }
+
+          db.collection("demande de reservation").doc(userId).update(updateData)
+          .then(() => {
+              console.log("Document successfully updated!");
+              document.getElementById('message').textContent = "La demande a été mis à jour avec succès !";
+          })
+          .catch((error) => {
+              console.error("Error updating document: ", error);
+              document.getElementById('message').textContent = "Une erreur est survenue lors de la mise à jour.";
+          });
+      });
+    </script>
+  </body>
+</html>

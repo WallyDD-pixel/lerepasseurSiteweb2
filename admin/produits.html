@@ -1,0 +1,42 @@
+<!-- Produits admin -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Produits - Admin</title>
+</head>
+<body>
+  <!--#include file="header.html" -->
+  <!--#include file="sidebar.html" -->
+  <main>
+    <h2>Gestion des produits</h2>
+    <div id="produits-content">(Liste/gestion des produits ici)</div>
+  </main>
+  <script>
+    // Inclure dynamiquement le header et la sidebar
+    function includeHTML(file, target) {
+      fetch(file)
+        .then(response => response.text())
+        .then(data => {
+          document.querySelector(target).innerHTML = data;
+        });
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      // Crée les conteneurs si besoin
+      if (!document.querySelector('#header-container')) {
+        const headerDiv = document.createElement('div');
+        headerDiv.id = 'header-container';
+        document.body.insertBefore(headerDiv, document.body.firstChild);
+      }
+      if (!document.querySelector('#sidebar-container')) {
+        const sidebarDiv = document.createElement('div');
+        sidebarDiv.id = 'sidebar-container';
+        document.body.insertBefore(sidebarDiv, document.body.children[1]);
+      }
+      includeHTML('header.html', '#header-container');
+      includeHTML('sidebar.html', '#sidebar-container');
+    });
+  </script>
+  <script src="js/produits.js"></script>
+</body>
+</html>

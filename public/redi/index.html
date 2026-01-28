@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenue</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        /* Style de centrage pour logo et animation */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            text-align: center;
+            animation: fadeInZoom 1s ease-in-out;
+        }
+
+        /* Style du logo */
+        .logo {
+            max-width: 150px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        @keyframes fadeInZoom {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+
+    <!-- Script de redirection après 1 seconde -->
+    <script>
+        setTimeout(function() {
+            window.location.href = "https://www.le-repasseur.fr";
+        }, 1000); // Redirige après 1 seconde
+    </script>
+</head>
+<body>
+    <div class="container">
+        <img src="/redi/asset/imgg/LOGO-LeRepasseur-Fond-Fonce.png" alt="Logo" class="logo">
+    </div>
+</body>
+</html>

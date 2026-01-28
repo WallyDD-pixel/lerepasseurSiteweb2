@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Paiement</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script src="https://js.stripe.com/v3/"></script>
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f8f9fa;
+    }
+    #loading {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    #loading img {
+      width: 100px;
+      height: auto;
+      margin-bottom: 20px;
+      display: block;
+    }
+    #loading .spinner-border {
+      margin-top: 0;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .spinner-border {
+      width: 3rem;
+      height: 3rem;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <img src="/assets/imgg/LOGO-LeRepasseur-FondBlanc.png" alt="Chargement...">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Chargement...</span>
+    </div>
+  </div>
+  <button id="checkout-button" class="btn btn-primary" style="display: none;">S'abonner pour 10€/mois</button>
+
+  <script>
+    // ✅ AMÉLIORATION: Récupérer la clé publique depuis le serveur (recommandé)
+    // Pour l'instant en dur, mais idéalement: fetch('/stripe-public-key').then(r => r.json()).then(d => { var stripe = Stripe(d.publicKey); ... })
+    var stripe = Stripe('pk_live_51Q3fAgGCDVPnzYlbnladPb3vGRgvVZxAX7izuwZajHuczBNDpd6mN6NY8kJUSuxIobVurutxZlZ8xhQxaVFkWlBA00SeFs4cvS');
+    
+    // Afficher l'élément de chargement
+    document.getElementById('loading').style.display = 'block';
+
+    // Extraire les paramètres de l'URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const amount = urlParams.get('amount');
+    const description = urlParams.get('description');
+    const email = urlParams.get('email');
+    const title = urlParams.get('title');   
+    const interval = urlParams.get('interval');    
+
+    // ✅ AMÉLIORATION: Réduire le délai à 1 seconde (3 secondes était trop long)
+    setTimeout(function() {
+      // Masquer l'élément de chargement
+      document.getElementById('loading').style.display = 'none';
+
+      // Simuler un clic sur le bouton de paiement
+      document.getElementById('checkout-button').click();
+    }, 1000);
+
+    document.getElementById('checkout-button').addEventListener('click', function () {
+      fetch('https://le-repasseur.fr/create-checkout-session', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          amount: amount,
+          description: description,
+          email: email,
+          title: title,
+	 interval: interval
+        })
+      })
+      .then(function (response) {
+        return response.json();
+      })
+      .then(function (sessionId) {
+        return stripe.redirectToCheckout({ sessionId: sessionId.id });
+      })
+      .then(function (result) {
+        if (result.error) {
+          alert(result.error.message);
+        }
+      })
+      .catch(function (error) {
+        console.error('Error:', error);
+      });
+    });
+  </script>
+</body>
+</html

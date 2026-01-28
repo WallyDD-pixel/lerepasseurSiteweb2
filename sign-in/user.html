@@ -1,0 +1,2475 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+
+    <meta charset="utf-8">
+    <link rel="icon" href="/assets/imgg/LOGO-LeRepasseur-FondBlanc.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <link rel="icon" href="/assets/imgg/LOGO-LeRepasseur-FondBlanc.png">
+    
+    <meta name="generator" content="Hugo 0.122.0">
+    <title>Le repasseur</title>
+
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/pricing/">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-firestore.js"></script>
+
+    
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
+    
+
+<link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    
+
+    
+    <!-- Custom styles for this template -->
+    <link href="pricing.css" rel="stylesheet">
+  </head>
+  <body>
+    
+
+    
+<svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="check" viewBox="0 0 16 16">
+    <title>Check</title>
+    <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+  </symbol>
+</svg>
+<header data-bs-theme="dark" >
+  
+  <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/"><img src="/assets/imgg/LOGO-LeRepasseur-Fond-Fonce.png" alt="Logo" width="60"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Le repasseur
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li class="nav-item">
+                <a class="nav-link" aria-current="page" href="/index.html">Comment ça marche ?</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/index.html">Pourquoi choisir le Repasseur</a>
+              </li>
+            </ul>
+          </li>
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Tarifs
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="/index.html">Abonnements</a></li>
+              <li><a class="dropdown-item" href="/index.html">Collecte sans abonnement</a></li>
+              <li><a class="dropdown-item" href="/index.html">Comparer les offres</a></li>
+              <li><a class="dropdown-item" href="/index.html">Kit du repasseur</a></li>
+              
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/index.html">Télécharger l'application</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/faq.html" style="border-radius: 10px; background-color: rgb(87, 87, 87);">FAQ</a>
+          </li>
+        </ul>
+        <div class="d-flex">
+          <a href="/sign-in/user.html" class="btn btn me-3" style="background-color: #CE2029;">Mon compte</a>
+          <a href="#" class="btn btn me-3" style="background-color: #CE2029;" onclick="logout();">Se déconnecter</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<a href="#" style="position:fixed;bottom:60px;right:20px;">
+  <i class="fas fa-arrow-up fa-3x"></i>
+</a>
+<div class="container py-3">
+  
+
+  <br>
+  
+
+  <div class="user-dashboard" style="margin-top: 80px;">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Informations utilisateur -->
+        <div class="col-lg-8">
+          <div class="user-info-card">
+            <div class="user-greeting">
+              <span class="greeting-text">Bonjour</span>
+              <span id="user-name" class="user-name"></span>
+              <span id="user-surname" class="user-name"></span>
+            </div>
+            <div class="user-details">
+              <div class="detail-item">
+                <span class="detail-label">Abonnement :</span>
+                <span id="current-subscription" class="detail-value subscription-badge"></span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">N° Client :</span>
+                <span id="client-id" class="detail-value"></span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Code parrainage :</span>
+                <span id="parrainage" class="detail-value parrainage-code"></span>
+                <button class="btn-copy" onclick="copyParrainageCode()" title="Copier">
+                  <i class="fas fa-copy"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Statistiques compactes -->
+        <div class="col-lg-4">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-icon">
+                <img src="../assets/imgg/CamionCOllecte.png" alt="Collectes" width="40" height="40" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <i class="fas fa-truck" style="display:none; font-size: 1.5rem; color: #CE2029;"></i>
+              </div>
+              <div class="stat-content">
+                <div class="stat-label">Collectes</div>
+                <div class="stat-number" id="repassage-count">0</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">
+                <img src="../assets/imgg/FerRepasser.png" alt="Poids" width="40" height="40" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <i class="fas fa-weight" style="display:none; font-size: 1.5rem; color: #CE2029;"></i>
+              </div>
+              <div class="stat-content">
+                <div class="stat-label">Poids disponible</div>
+                <div class="stat-number" id="new-collect-count">0 <span class="stat-unit">kg</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Applications mobiles -->
+        <div class="col-12">
+          <div class="app-links">
+            <span class="app-links-label">Télécharger l'application :</span>
+            <a href="https://play.google.com/store/apps/details?id=com.repasseur.repasseur&gl=FR" class="app-link">
+              <img src="../assets/imgg/pngegg.png" alt="Google Play" class="app-badge">
+            </a>
+            <a href="https://apps.apple.com/us/app/le-repasseur/id6670428906" class="app-link app-link-apple">
+              <img src="../assets/imgg/pngegg (1).png" alt="App Store" class="app-badge app-badge-apple">
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+          <script>
+            document.addEventListener('DOMContentLoaded', function() {
+              const parrainageElement = document.getElementById('parrainage');
+              firebase.auth().onAuthStateChanged(function(user) {
+                if (user) {
+                  const userId = user.uid;
+                  db.collection('users').doc(userId).get().then((doc) => {
+                    if (doc.exists && doc.data().code) {
+                      parrainageElement.textContent = doc.data().code;
+                    } else {
+                      parrainageElement.textContent = 'aucun';
+                    }
+                  }).catch((error) => {
+                    console.error("Erreur lors de la récupération du code partenaire :", error);
+                    parrainageElement.textContent = 'aucun';
+                  });
+                } else {
+                  parrainageElement.textContent = 'aucun';
+                }
+              });
+            });
+          </script>
+        </div>
+    <div class="divider"></div>
+    
+    <!-- Navigation rapide -->
+    <nav class="quick-nav">
+      <a href="#recharges" class="nav-link-item">Recharges</a>
+      <span class="nav-separator">•</span>
+      <a href="#reservationsTable" class="nav-link-item">Mes Réservations</a>
+      <span class="nav-separator">•</span>
+      <a href="#section-abonnement" class="nav-link-item">Changer d'Abonnement</a>
+    </nav>
+<style>
+  /* Design moderne et compact */
+  .user-dashboard {
+    padding: 2rem 0;
+  }
+  
+  .user-info-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid #e9ecef;
+  }
+  
+  .user-greeting {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f0f0f0;
+  }
+  
+  .greeting-text {
+    font-size: 0.95rem;
+    color: #6c757d;
+    margin-right: 0.5rem;
+  }
+  
+  .user-name {
+    font-size: 1.1rem;
+    color: #CE2029;
+    font-family: 'Lobster', cursive;
+    font-weight: normal;
+  }
+  
+  .user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .detail-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+  }
+  
+  .detail-label {
+    color: #6c757d;
+    min-width: 120px;
+    font-weight: 500;
+  }
+  
+  .detail-value {
+    color: #212529;
+    font-weight: 500;
+  }
+  
+  .subscription-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: #f8f9fa;
+    border-radius: 6px;
+    color: #CE2029;
+    font-family: 'Lobster', cursive;
+    font-size: 0.95rem;
+  }
+  
+  .parrainage-code {
+    font-family: 'Lobster', cursive;
+    color: #CE2029;
+    margin-right: 0.5rem;
+  }
+  
+  .btn-copy {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #495057;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .btn-copy:hover {
+    background: linear-gradient(135deg, #CE2029 0%, #b01d25 100%);
+    color: white;
+    border-color: #CE2029;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(206, 32, 41, 0.3);
+  }
+  
+  .btn-copy:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(206, 32, 41, 0.2);
+  }
+  
+  .stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .stat-item {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    border: 1px solid #e9ecef;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .stat-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  
+  .stat-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+  }
+  
+  .stat-icon img {
+    opacity: 0.8;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  
+  .stat-icon i {
+    opacity: 0.8;
+  }
+  
+  .stat-content {
+    flex: 1;
+  }
+  
+  .stat-label {
+    font-size: 0.75rem;
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .stat-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #CE2029;
+  }
+  
+  .stat-unit {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 400;
+  }
+  
+  .app-links {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    border: 1px solid #e9ecef;
+  }
+  
+  .app-links-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 500;
+  }
+  
+  .app-link {
+    transition: transform 0.2s;
+    display: inline-block;
+    line-height: 0;
+  }
+  
+  .app-link:hover {
+    transform: scale(1.05);
+  }
+  
+  .app-badge,
+  .app-link img {
+    height: 40px;
+    width: auto;
+    max-width: 135px;
+    object-fit: contain;
+    display: block;
+  }
+  
+  .app-badge-apple,
+  .app-link-apple img {
+    height: 70px;
+    max-width: 170px;
+  }
+  
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #dee2e6, transparent);
+    margin: 2rem 0;
+  }
+  
+  .quick-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    flex-wrap: wrap;
+  }
+  
+  .nav-link-item {
+    font-size: 0.95rem;
+    color: #10294B;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  
+  .nav-link-item:hover {
+    color: #CE2029;
+    background: #f8f9fa;
+  }
+  
+  .nav-separator {
+    color: #dee2e6;
+    font-size: 1.2rem;
+  }
+  
+  .card-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  /* Sections améliorées */
+  h1, h2 {
+    font-size: 1.5rem !important;
+    margin-bottom: 1rem;
+  }
+  
+  h2 {
+    font-size: 1.25rem !important;
+  }
+  
+  /* Tables améliorées */
+  .table-responsive {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  
+  .table thead {
+    background: #10294B;
+    color: white;
+  }
+  
+  .table thead th {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .table tbody td {
+    font-size: 0.9rem;
+    padding: 0.75rem;
+  }
+  
+  .table tbody tr {
+    transition: background-color 0.15s;
+  }
+  
+  .table tbody tr:hover {
+    background-color: #f8f9fa;
+  }
+  
+  /* Code partenaire section */
+  .code-partenaire-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    border: 1px solid #e9ecef;
+  }
+  
+  .section-title {
+    font-size: 1.1rem;
+    color: #495057;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+  
+  .section-title-main {
+    font-size: 1.5rem;
+    color: #10294B;
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+  }
+  
+  .info-text {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+  
+  .input-group {
+    max-width: 500px;
+  }
+  
+  .input-group .form-control {
+    border: 2px solid #dee2e6;
+    border-radius: 8px 0 0 8px;
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+  
+  .input-group .form-control:focus {
+    border-color: #CE2029;
+    box-shadow: 0 0 0 3px rgba(206, 32, 41, 0.1);
+    outline: none;
+  }
+  
+  .input-group .btn {
+    border-radius: 0 8px 8px 0;
+  }
+  
+  .alert-message {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+  }
+  
+  /* Paramètres du compte */
+  .account-settings {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    border: 1px solid #e9ecef;
+  }
+  
+  .settings-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .settings-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #495057;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  
+  .settings-link:hover {
+    background: #f8f9fa;
+    color: #10294B;
+    border-color: #e9ecef;
+  }
+  
+  .settings-link i {
+    width: 20px;
+    color: #6c757d;
+  }
+  
+  .settings-link-danger {
+    color: #dc3545;
+  }
+  
+  .settings-link-danger:hover {
+    background: #fff5f5;
+    color: #dc3545;
+    border-color: #fecdd3;
+  }
+  
+  .settings-link-danger i {
+    color: #dc3545;
+  }
+  
+  .settings-link-warning {
+    color: #ffc107;
+  }
+  
+  .settings-link-warning:hover {
+    background: #fffbf0;
+    color: #ffc107;
+    border-color: #ffe69c;
+  }
+  
+  .settings-link-warning i {
+    color: #ffc107;
+  }
+  
+  .settings-link-info {
+    color: #0dcaf0;
+    cursor: default;
+  }
+  
+  .settings-link-info i {
+    color: #0dcaf0;
+  }
+  
+  /* Amélioration des boutons */
+  .btn-validate,
+  .btn-primary {
+    background: linear-gradient(135deg, #CE2029 0%, #b01d25 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(206, 32, 41, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-validate::before,
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  .btn-validate:hover::before,
+  .btn-primary:hover::before {
+    left: 100%;
+  }
+  
+  .btn-validate:hover,
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #b01d25 0%, #9a1a20 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(206, 32, 41, 0.4);
+  }
+  
+  .btn-validate:active,
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(206, 32, 41, 0.3);
+  }
+  
+  .btn-validate:focus,
+  .btn-primary:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(206, 32, 41, 0.25);
+  }
+  
+  /* Boutons outline */
+  .btn-outline-primary {
+    border: 2px solid #CE2029;
+    color: #CE2029;
+    background: transparent;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-outline-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(135deg, #CE2029 0%, #b01d25 100%);
+    transition: width 0.3s ease;
+    z-index: -1;
+  }
+  
+  .btn-outline-primary:hover {
+    color: white;
+    border-color: #CE2029;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(206, 32, 41, 0.3);
+  }
+  
+  .btn-outline-primary:hover::before {
+    width: 100%;
+  }
+  
+  .btn-outline-primary:active {
+    transform: translateY(0);
+  }
+  
+  /* Boutons dans la navbar */
+  .navbar .btn {
+    border-radius: 8px;
+    padding: 0.5rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(206, 32, 41, 0.2);
+  }
+  
+  .navbar .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(206, 32, 41, 0.3);
+    background-color: #b01d25 !important;
+  }
+  
+  /* Boutons "S'abonner" et autres boutons de carte */
+  .card .btn,
+  .card-footer .btn {
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .card .btn:hover,
+  .card-footer .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  
+  .card .btn-primary,
+  .card-footer .btn-primary {
+    background: linear-gradient(135deg, #CE2029 0%, #b01d25 100%);
+    border: none;
+    color: white;
+  }
+  
+  .card .btn-primary:hover,
+  .card-footer .btn-primary:hover {
+    background: linear-gradient(135deg, #b01d25 0%, #9a1a20 100%);
+  }
+  
+  /* Bouton Créer */
+  #create-button {
+    background: linear-gradient(135deg, #CE2029 0%, #b01d25 100%);
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(206, 32, 41, 0.3);
+  }
+  
+  #create-button:hover {
+    background: linear-gradient(135deg, #b01d25 0%, #9a1a20 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(206, 32, 41, 0.4);
+  }
+  
+  #create-button:active {
+    transform: translateY(0);
+  }
+  
+  /* Boutons de modal */
+  .modal-footer .btn {
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  
+  .modal-footer .btn-primary {
+    background: linear-gradient(135deg, #CE2029 0%, #b01d25 100%);
+    border: none;
+    box-shadow: 0 4px 12px rgba(206, 32, 41, 0.3);
+  }
+  
+  .modal-footer .btn-primary:hover {
+    background: linear-gradient(135deg, #b01d25 0%, #9a1a20 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(206, 32, 41, 0.4);
+  }
+  
+  .modal-footer .btn-danger {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    border: none;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+  }
+  
+  .modal-footer .btn-danger:hover {
+    background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+  }
+  
+  .modal-footer .btn-secondary {
+    background: #6c757d;
+    border: none;
+    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.2);
+  }
+  
+  .modal-footer .btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .user-dashboard {
+      padding: 1rem 0;
+    }
+    
+    .user-info-card {
+      padding: 1rem;
+    }
+    
+    .stats-grid {
+      margin-top: 1rem;
+    }
+    
+    .app-links {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .quick-nav {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .nav-separator {
+      display: none;
+    }
+  }
+</style>
+  <!-- Section Code Partenaire -->
+  <section id="recharges" class="container my-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="code-partenaire-card">
+          <h3 id="headerText" class="section-title">Saisissez votre code partenaire</h3>
+          <p id="text2" class="info-text" style="display: none;">
+            Vous avez déjà saisi un code partenaire. Vous pourrez recharger de nouveau lorsque votre solde sera de 5kg.
+          </p>
+          <div class="input-group">
+            <input type="text" 
+                   class="form-control" 
+                   placeholder="Entrez votre code partenaire" 
+                   aria-label="Code partenaire" 
+                   id="codePromo"
+                   maxlength="20">
+            <button class="btn btn-primary btn-validate" type="button" id="button-addon2">
+              <i class="fas fa-check me-2"></i> Valider
+            </button>
+          </div>
+          <div id="promo-message" class="alert-message" style="display: none;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://www.gstatic.com/firebasejs/8.2.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.2.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.2.1/firebase-firestore.js"></script>
+
+  <script>
+    // Configuration Firebase
+    var firebaseConfig = {
+      apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+      authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+      projectId: "repasseurflutter-7fc37",
+      storageBucket: "repasseurflutter-7fc37.appspot.com",
+      messagingSenderId: "348979158571",
+      appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+      measurementId: "G-CWPDXBH4LT"
+    };
+    // Initialiser Firebase
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.firestore();
+
+    // Fonction pour générer le numéro client
+    async function generateClientNumber() {
+    var date = new Date();
+    var year = date.getFullYear().toString().slice(-2);
+    var month = ('0' + (date.getMonth() + 1)).slice(-2);
+
+    // Récupérer le dernier identifiant client de Firestore
+    var doc = await firebase.firestore().collection('metadata').doc('lastCustomerId').get();
+    var lastCustomerId = doc.data()?.value || 0;
+
+    // Incrémenter l'identifiant client
+    var newCustomerId = lastCustomerId + 1;
+
+    // Mettre à jour l'identifiant client dans Firestore
+    await firebase.firestore().collection('metadata').doc('lastCustomerId').set({ value: newCustomerId });
+
+    return `CM${year}-${month}-${newCustomerId}`;
+}
+
+    document.addEventListener("DOMContentLoaded", function() {
+      var codePartenaireInput = document.getElementById("codePartenaire");
+      var headerText = document.getElementById("headerText");
+
+      // Vérifier l'état de l'utilisateur connecté
+      firebase.auth().onAuthStateChanged(function(user) {
+        if (user) {
+          // Utilisateur connecté
+          var userId = user.uid;
+
+          // Récupérer le document de l'utilisateur dans Firestore
+          db.collection("users").doc(userId).get().then(function(doc) {
+            if (doc.exists) {
+                var userData = doc.data();
+                var collectes = userData.collectes;
+
+                // Vérifier la valeur de collectes
+                if (collectes >= 5) {
+                    // Désactiver le champ de saisie et changer le texte
+                    codePartenaireInput.disabled = true;
+                    document.getElementById('headerText').style.display = 'none';
+                    document.getElementById('text2').style.display = 'block';
+                }
+
+                // Générer et affecter le numéro client
+                var clientNumber = generateClientNumber();
+                db.collection("users").doc(userId).update({
+                    numeroClient: clientNumber
+                }).then(function() {
+                    console.log("Numéro client mis à jour :", clientNumber);
+                }).catch(function(error) {
+                    console.error("Erreur lors de la mise à jour du numéro client : ", error);
+                });
+
+            } else {
+                console.log("Aucun document trouvé pour cet utilisateur !");
+            }
+        }).catch(function(error) {
+            console.error("Erreur lors de la récupération du document : ", error);
+          });
+        } else {
+          console.log("Aucun utilisateur connecté !");
+        }
+      });
+    });
+  </script>
+  <!-- Section Recharges -->
+  <section class="container my-4">
+    <h2 class="section-title-main">Besoin d'une recharge ?</h2>
+<main2>
+  <div class="row row-cols-1 row-cols-md-2 mb-3 text-center card-container">
+    <div class="card-block">
+      <div class="col-md-6">
+        <!-- Première carte (Kit de répasseur) -->
+        <div class="card mb-4 rounded-3 shadow-sm">
+          <div class="card-header py-3">
+            <h4 class="my-0 fw-normal"></h4>
+          </div>
+          <div class="card-body">
+            <h1 class="text"></h1>
+            <h1 class="card-title pricing-card-title"><small class="text-body-secondary fw-light"></small></h1>
+            <ul class="list-unstyled mt-3 mb-4">
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+            </ul>
+          </div>
+          <div class="card-footer"> <!-- Ajouter un élément 'card-footer' -->
+            <button type="button" class="w-100 btn btn-lg btn-outline-primary">S'abonner</button> <!-- Ajouter le bouton "S'abonne" -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-block">
+      <div class="col-md-6">
+        <!-- Deuxième carte (Pack 2.5) -->
+        <div class="card mb-4 rounded-3 shadow-sm">
+          <div class="card-header py-3">
+            <h4 class="my-0 fw-normal"></h4>
+          </div>
+          <div class="card-body">
+            <h1 class="card-title pricing-card-title"><small class="text-body-secondary fw-light"></small></h1>
+            <ul class="list-unstyled mt-3 mb-4">
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+            </ul>
+          </div>
+          <div class="card-footer"> <!-- Ajouter un élément 'card-footer' -->
+            <button type="button" class="w-100 btn btn-lg btn-primary">S'abonner</button> <!-- Ajouter le bouton "S'abonne" -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main2>
+  <div class="divider"></div>
+  
+  <!-- Section Réservations -->
+  <section class="container my-4">
+    <h2 class="section-title-main">Mes réservations</h2>
+    <div class="table-responsive">
+      <table id="reservationsTable" class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>Date collecte</th>
+            <th>Date retour</th>
+            <th>Poids</th>
+            <th>N°commande</th>
+            <th>État</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Les réservations seront ajoutées ici -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+  <!-- Section Achats -->
+  <section class="container my-4">
+    <h2 class="section-title-main">Mes achats</h2>
+    <div class="table-responsive">
+      <table id="transactionsTable" class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>Date de Transaction</th>
+            <th>Type</th>
+            <th>Titre</th>
+            <th>Montant</th>
+            <th>Kg</th>
+            <th>Collectes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Les lignes de transactions seront insérées ici -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+<script src="https://www.gstatic.com/firebasejs/8.0.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.0.0/firebase-auth.js"></script> <!-- Ajout du SDK Firebase Auth -->
+<script src="https://www.gstatic.com/firebasejs/8.0.0/firebase-firestore.js"></script>
+<script>
+  // Configuration Firebase
+  var firebaseConfig = {
+    apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+    authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+    projectId: "repasseurflutter-7fc37",
+    storageBucket: "repasseurflutter-7fc37.appspot.com",
+    messagingSenderId: "348979158571",
+    appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+    measurementId: "G-CWPDXBH4LT"
+  };
+
+  // Initialiser Firebase
+  firebase.initializeApp(firebaseConfig);
+  console.log("Firebase initialisé avec succès");
+
+  // Référence à la base de données Firestore
+  var db = firebase.firestore();
+
+  // Fonction pour afficher les transactions dans la table
+  function displayTransactions(userId) {
+    console.log("Affichage des transactions pour l'utilisateur :", userId);
+    
+    // Vider le tableau des transactions avant d'ajouter les nouvelles transactions
+    const transactionsTableBody = document.querySelector('#transactionsTable tbody');
+    transactionsTableBody.innerHTML = '';
+
+    db.collection("transactions").where("userId", "==", userId).get().then((querySnapshot) => {
+      if (querySnapshot.empty) {
+        console.log("Aucune transaction trouvée pour cet utilisateur.");
+      } else {
+        querySnapshot.forEach((doc) => {
+          const transaction = doc.data();
+          console.log("Transaction trouvée :", transaction);
+          const row = document.createElement('tr');
+          
+          // Formater la date
+          let dateStr = 'N/A';
+          if (transaction.transactionDate && transaction.transactionDate.toDate) {
+            dateStr = transaction.transactionDate.toDate().toLocaleString('fr-FR');
+          } else if (transaction.transactionDate) {
+            dateStr = new Date(transaction.transactionDate).toLocaleString('fr-FR');
+          }
+          
+          // Formater le montant
+          let montant = '0.00';
+          if (transaction.montant !== undefined && transaction.montant !== null) {
+            const montantNum = parseFloat(transaction.montant);
+            if (!isNaN(montantNum)) {
+              montant = montantNum.toFixed(2);
+            }
+          }
+          
+          // Formater le poids (kg)
+          let kg = '-';
+          if (transaction.kg !== undefined && transaction.kg !== null) {
+            const kgNum = parseFloat(transaction.kg);
+            if (!isNaN(kgNum)) {
+              kg = kgNum.toString();
+            }
+          }
+          
+          // Formater les collectes
+          let collectes = '-';
+          if (transaction.reservations !== undefined && transaction.reservations !== null) {
+            const collectesNum = parseInt(transaction.reservations, 10);
+            if (!isNaN(collectesNum)) {
+              collectes = collectesNum.toString();
+            }
+          }
+          
+          row.innerHTML = `
+            <td>${dateStr}</td>
+            <td>${transaction.type || 'N/A'}</td>
+            <td>${transaction.title || 'N/A'}</td>
+            <td>${montant}€</td>
+            <td>${kg}</td>
+            <td>${collectes}</td>
+          `;
+          transactionsTableBody.appendChild(row);
+        });
+      }
+    }).catch((error) => {
+      console.error("Erreur lors de la récupération des transactions :", error);
+    });
+}
+
+  // Obtenir l'utilisateur connecté et afficher les transactions
+  firebase.auth().onAuthStateChanged((user) => {
+    if (user) {
+      console.log("Utilisateur connecté :", user.uid);
+      displayTransactions(user.uid);
+    } else {
+      console.log("Utilisateur non connecté");
+    }
+  });
+</script>
+<script src="https://www.gstatic.com/firebasejs/8.0.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.0.0/firebase-auth.js"></script> <!-- Ajout du SDK Firebase Auth -->
+<script src="https://www.gstatic.com/firebasejs/8.0.0/firebase-firestore.js"></script>
+<script>
+  // Assurez-vous que Firebase est correctement initialisé avant ce script
+  var firebaseConfig = {
+    apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+    authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+    projectId: "repasseurflutter-7fc37",
+    storageBucket: "repasseurflutter-7fc37.appspot.com",
+    messagingSenderId: "348979158571",
+    appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+    measurementId: "G-CWPDXBH4LT"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+    
+console.log("Firebase initialisé avec succès");
+// Référence à la base de données Firestore
+var db = firebase.firestore();
+
+// Vérifiez si un utilisateur est connecté et obtenez son ID
+firebase.auth().onAuthStateChanged(function(user) {
+  if (user) {
+    // Utilisateur est connecté, récupérez l'ID de l'utilisateur
+    var userId = user.uid;
+
+    // Référence à la collection "demande de reservation" filtrée par userID
+    var reservationsRef = db.collection("demande de reservation").where("userid", "==", userId);
+
+    // Sélectionnez le corps du tableau où insérer les données
+    var tbody = document.querySelector("#reservationsTable tbody");
+
+    // Récupérez les données de la collection filtrée
+    reservationsRef.get().then((querySnapshot) => {
+      querySnapshot.forEach((doc) => {
+        // Pour chaque document dans la collection, créez une nouvelle ligne dans le tableau
+        var row = tbody.insertRow(-1); // Insère une ligne à la fin du tableau
+
+        // Créez et insérez les cellules pour chaque champ
+        var cellDateCollecte = row.insertCell(0);
+        var cellDateRetour = row.insertCell(1);
+        var cellPoids = row.insertCell(2);
+        var cellNumCommande = row.insertCell(3);
+        var cellEtat = row.insertCell(4);
+
+        // Définissez le texte de chaque cellule avec les données du document
+        cellDateCollecte.textContent = doc.data()["dateHeureReservation"];
+        cellDateRetour.textContent = doc.data()["dateHeureRetour"];
+        cellPoids.textContent = doc.data().kg;
+        cellNumCommande.textContent = doc.data().numeroCommande;
+        cellEtat.textContent = doc.data().etat;
+      });
+    }).catch((error) => {
+      console.log("Erreur lors de la récupération des documents: ", error);
+    });
+  } else {
+    // Utilisateur non connecté ou déconnexion
+    console.log("Utilisateur non connecté");
+  }
+});
+
+</script>
+
+</div>
+
+  <div class="divider"></div>
+  
+  <!-- Section Abonnements -->
+  <section id="section-abonnement" class="container my-4">
+    <h2 class="section-title-main text-center">Changer d'abonnement</h2>
+  </section>
+
+  <main>
+    <div id="changer">
+    <div class="row row-cols-1 row-cols-md-3 mb-3 text-center">
+      <div class="col">
+        <div class="card mb-4 rounded-3 shadow-sm">
+          <div class="card-header py-3">
+            <h4 class="my-0 fw-normal"></h4>
+          </div>
+          <div class="card-body">
+            <h1 class="card-title pricing-card-title"><small class="text-body-secondary fw-light"></small></h1>
+            <ul class="list-unstyled mt-3 mb-4">
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+            </ul>
+            <button type="button" class="w-100 btn btn-lg btn-outline-primary"></button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card mb-4 rounded-3 shadow-sm">
+          <div class="card-header py-3">
+            <h4 class="my-0 fw-normal"></h4>
+          </div>
+          <div class="card-body"> 
+            <h1 class="card-title pricing-card-title"><small class="text-body-secondary fw-light"></small></h1>
+            <ul class="list-unstyled mt-3 mb-4">
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+            </ul>
+            <button type="button" class="w-100 btn btn-lg btn-primary"></button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card mb-4 rounded-3 shadow-sm border-primary">
+          <div class="card-header py-3 text-bg-primary border-primary">
+            <h4 class="my-0 fw-normal"></h4>
+          </div>
+          <div class="card-body">
+            <h1 class="card-title pricing-card-title"><small class="text-body-secondary fw-light"></small></h1>
+            <ul class="list-unstyled mt-3 mb-4">
+              <li class="description"></li>
+              <li class="avantage"></li>
+              <li></li>
+              <li></li>
+            </ul>
+            <button type="button" class="w-100 btn btn-lg btn-primary"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ </main>
+  <div class="divider"></div>
+  
+  <!-- Section Code Parrainage -->
+  <section class="container my-4">
+    <div class="container mt-4" style="display: none;" id="promo-container">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h4>Créer votre code de parrainage</h4>
+        </div>
+        <div class="card-body">
+          <p>Grâce à ce code, vous pouvez bénéficier d'une réduction de 10 %.</p>
+          <form id="promo-form">
+            <div class="form-group">
+              <label for="promo-code">Code parrainage</label>
+              <input type="text" class="form-control" id="promo-code" placeholder="Créer votre code parrainage">
+            </div>
+            <button type="submit" class="btn btn-primary mt-2" id="create-button">Créer</button>
+          </form>
+          <p id="promo-message" style="display: none; color: red;">Vous avez déjà un code promo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const promoCodeInput = document.getElementById('promo-code');
+    const createButton = document.getElementById('create-button');
+    const promoMessage = document.getElementById('promo-message');
+
+    firebase.auth().onAuthStateChanged(function(user) {
+      if (user) {
+        const userId = user.uid;
+        db.collection('users').doc(userId).get().then((doc) => {
+          if (doc.exists && doc.data().code) {
+            promoCodeInput.value = doc.data().code;
+            promoCodeInput.disabled = true;
+            createButton.disabled = true;
+            promoMessage.style.display = 'block';
+          }
+        }).catch((error) => {
+          console.error("Erreur lors de la récupération du code promo :", error);
+        });
+      }
+    });
+
+    document.getElementById('promo-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const code = promoCodeInput.value;
+
+      firebase.auth().onAuthStateChanged(function(user) {
+        if (user) {
+          const userId = user.uid;
+          db.collection('users').doc(userId).update({
+            code: code
+          })
+          .then(() => {
+            console.log("Le champ 'codePromo' a été mis à jour avec succès.");
+            alert("Votre code promo a été appliqué avec succès !");
+            promoCodeInput.disabled = true;
+            createButton.disabled = true;
+            promoMessage.style.display = 'block';
+          })
+          .catch((error) => {
+            console.error("Erreur lors de la mise à jour du champ 'codePromo' :", error);
+            alert("Une erreur est survenue lors de l'application de votre code promo.");
+          });
+        } else {
+          alert("Vous devez être connecté pour appliquer un code promo.");
+        }
+      });
+    });
+  });
+</script>
+<br>
+  <div class="divider"></div>
+  
+  <!-- Section Paramètres -->
+  <section class="container my-4">
+    <div class="account-settings">
+      <h3 class="section-title-main">Paramètres du compte</h3>
+      <div class="settings-links">
+        <a href="#myModal" data-toggle="modal" class="settings-link">
+          <i class="fas fa-user-edit"></i>
+          <span>Modifier mon compte</span>
+        </a>
+        <a href="#" id="deleteButton" data-toggle="modal" data-target="#deleteAccountModal" class="settings-link settings-link-danger">
+          <i class="fas fa-trash-alt"></i>
+          <span>Supprimer mon compte</span>
+        </a>
+        <a href="#" data-toggle="modal" data-target="#resiliationModal" id="resilier" class="settings-link settings-link-warning">
+          <i class="fas fa-ban"></i>
+          <span>Résilier mon abonnement</span>
+        </a>
+        <div id="resilier2" class="settings-link settings-link-info" style="display: none;">
+          <i class="fas fa-clock"></i>
+          <span>Demande de résiliation en cours...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Modal -->
+<!-- Modal -->
+<div id="myModal" class="modal fade" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Modifier mon compte</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <style>
+        .styled-input {
+          width: 100%;
+          padding: 10px;
+          margin: 10px 0;
+          box-sizing: border-box;
+          border: 2px solid #ccc;
+          border-radius: 4px;
+          background-color: #f8f8f8;
+          font-size: 16px;
+      }
+      </style>
+      <div class="modal-body">
+        <form id="userForm">
+          <label for="nom">Nom :</label>
+          <input class="styled-input" type="text" id="nom" name="nom" placeholder="Nom">
+          <label for="prenom">Prenom :</label>
+          <input class="styled-input" type="text" id="prenom" name="prenom" placeholder="Prénom">
+          <label for="email">Email :</label>
+          <input class="styled-input" type="email" id="email" name="email" placeholder="Email">
+          
+          
+          <card>
+            <h1>Adresse domicile</h1>
+            <label for="numeroRue">N°</label>
+            <input class="styled-input" type="text" id="numeroRue" name="numeroRue" placeholder="Numéro de rue">
+            <label for="typeRue">Voie</label>
+            <input class="styled-input" type="text" id="typeRue" name="typeRue" placeholder="Type de rue">
+            <label for="ville">Ville :</label>
+            <input class="styled-input" type="text" id="ville" name="ville" placeholder="Ville">
+            <label for="codePostal">Code Postal :</label>
+            <input class="styled-input" type="text" id="codePostal" name="codePostal" placeholder="Code Postal">
+            <label for="complement">complement :</label>
+            <input class="styled-input" type="text" id="complement" name="complement" placeholder="Complément d'adresse">
+          </card>
+          <card>
+            <h1>Adresse extérieure</h1>
+            <label for="numerodeRueSecondaire">N°</label>
+            <input class="styled-input" type="text" id="numerodeRueSecondaire" name="numerodeRueSecondaire" placeholder="Numéro de rue">
+            <label for="typeRueSecondaire">Voie</label>
+            <input class="styled-input" type="text" id="typeRueSecondaire" name="typeRueSecondaire" placeholder="Type de rue">
+            <label for="villeSecondaire">Ville :</label>
+            <input class="styled-input" type="text" id="villeSecondaire" name="villeSecondaire" placeholder="Ville">
+            <label for="codepostalSecondaire">Code Postal :</label>
+            <input class="styled-input" type="text" id="codepostalSecondaire" name="codepostalSecondaire" placeholder="Code Postal">
+            <label for="complementSecondaire">complement :</label>
+            <input class="styled-input" type="text" id="complementSecondaire" name="complementSecondaire" placeholder="Complément d'adresse">
+          </card>
+          
+
+
+
+
+          <label for="telephone">Téléphone :</label>
+          <input class="styled-input" type="tel" id="telephone2" name="telephone" placeholder="Téléphone">
+        </form>
+    </div>
+      <div class="modal-footer">
+        <button type="button" id="saveButton" class="btn btn-primary">Sauvegarder les modifications</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal de succès de mise à jour -->
+<div class="modal" tabindex="-1" role="dialog" id="updateSuccessModal" data-focus="false">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Mise à jour réussie</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Votre profil a été mis à jour avec succès.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+  <div class="modal fade" id="deleteAccountModal" tabindex="-1" role="dialog" aria-labelledby="deleteAccountModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteAccountModalLabel">Suppression de compte</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Fermer">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" style="padding: 20px; text-align: center;">
+        <h1 style="font-size: 24px; font-weight: bold; color: #333;">
+            Êtes-vous sûr(e) de vouloir supprimer votre compte ?
+        </h1>
+        <p style="font-size: 16px; color: #666; margin-top: 20px;">
+            Si vous avez un abonnement en cours, vous devez d'abord le résilier avant de pouvoir supprimer votre compte. Vous perdrez tous les crédits encore disponibles, et toutes vos données seront supprimées.
+        </p>
+    </div>
+    <style>
+      
+    </style>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-danger">Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+
+
+ 
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+  firebase.auth().onAuthStateChanged(function(user) {
+    if (user) {
+      // L'utilisateur est connecté, obtenir l'userID
+      var userId = user.uid;
+      
+      // Interroger la collection "resiliation" pour cet userID
+      firebase.firestore().collection('resiliation').where("userId", "==", userId)
+        .get()
+        .then((querySnapshot) => {
+          if (!querySnapshot.empty) {
+            // Un document correspondant est trouvé, afficher le texte pour 'resilier2'
+            document.getElementById('resilier2').style.display = 'block';
+            // Cacher 'resilier' si 'resilier2' est affiché
+            document.getElementById('resilier').style.display = 'none';
+          } else {
+            // Aucun document correspondant trouvé, cacher le texte pour 'resilier2'
+            document.getElementById('resilier2').style.display = 'none';
+            // Assurez-vous que 'resilier' est visible si 'resilier2' est caché
+            document.getElementById('resilier').style.display = 'block';
+          }
+        })
+        .catch((error) => {
+          console.error("Erreur lors de la recherche de la demande de résiliation:", error);
+        });
+    } else {
+      // L'utilisateur n'est pas connecté, cacher les textes
+      document.getElementById('resilier').style.display = 'none';
+      document.getElementById('resilier2').style.display = 'none';
+    }
+  });
+});
+</script>
+<!-- Modal -->
+<div class="modal fade" id="resiliationModal" tabindex="-1" role="dialog" aria-labelledby="resiliationModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="resiliationModalLabel">Démande de resiliation</h5>
+              
+              <button type="button" class="close" data-dismiss="modal" aria-label="Fermer">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+          <div class="modal-body">
+            <p>Nous sommes désolés de vous voir arrêter votre abonnement.
+              Une fois votre demande validée, votre abonnement prendra fin à la fin du mois prochain, d'ici-là, vous pouvez toujours utiliser vos crédits restants.</p>
+              <br>
+              <p>En espérant vous voir revenir chez Le Repasseur.fr</p>
+              <form>
+                  <div class="form-group">
+                      <label for="email">Email</label>
+                      <input type="email" class="form-control" id="email2" placeholder="Entrez votre email">
+                  </div>
+                  <div class="form-group">
+                      <label for="nom">Nom</label>
+                      <input type="text" class="form-control" id="nom2" placeholder="Entrez votre nom">
+                  </div>
+                  <div class="form-group">
+                      <label for="prenom">Prénom</label>
+                      <input type="text" class="form-control" id="prenom2" placeholder="Entrez votre prénom">
+                  </div>
+                  <div class="form-group">
+                      <label for="annulation">Raison de l'annulation</label>
+                      <select class="form-control" id="annulation">
+                          <option>Choisissez une raison</option>
+                          <option>Le service est trop cher</option>
+                          <option>La qualité du repassage n'est pas satisfaisante</option>
+                          <option>Il n'y a pas assez de créneaux disponibles</option>
+                          <option>Les quantités ne sont suffisantes</option>
+                          <!-- Ajoutez autant de raisons que nécessaire -->
+                      </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="message">Commentaires</label>
+                    <textarea class="form-control" id="message" rows="3" placeholder="Entrez votre commenataire"></textarea>
+                </div>
+              </form>
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+              <button type="button" class="btn btn-primary">Confirmer la résiliation</button>
+          </div>
+      </div>
+  </div>
+</div>
+ </div>
+ <div id="bottom"></div>
+ <a href="#bottom" style="position:fixed;bottom:20px;right:20px;">
+  <i class="fas fa-arrow-down fa-3x"></i>
+</a>
+ </div>
+ 
+ <!-- FOOTER -->
+ <div class="container">
+  <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+  <p class="col-md-4 mb-0 text-body-secondary">&copy; 2026 le repasseur.fr</p>
+
+  <a href="/" class="col-md-4 d-flex align-items-center justify-content-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
+      <img class="bi me-2" src="/assets/imgg/LOGO-LeRepasseur-FondBlanc.png" width="100" height="120" alt="Description de l'image">
+  </a>
+
+  <ul class="nav col-md-4 justify-content-end">
+      <li class="nav-item"><a href="/index.html" class="nav-link px-2 text-body-secondary">Comment ça marche</a></li>
+      <li class="nav-item"><a href="/index.html" class="nav-link px-2 text-body-secondary">Abonnements</a></li>
+      <li class="nav-item"><a href="/faq.html" class="nav-link px-2 text-body-secondary">FAQ</a></li>
+      <li class="nav-item"><a href="/contact.html" class="nav-link px-2 text-body-secondary">Contact</a></li>
+      <li class="nav-item"><a href="/CGU.html" class="nav-link px-2 text-body-secondary">Conditions d'utilisateur</a></li>
+      <li class="nav-item"><a href="/index.html" class="nav-link px-2 text-body-secondary">Kit du repasseur</a></li>
+      <li class="nav-item"><a href="/CGV.html" class="nav-link px-2 text-body-secondary">Conditions de vente</a></li>
+      <li class="nav-item"><a href="/preparation.html" class="nav-link px-2 text-body-secondary">Bien préparer sa collecte</a></li>
+      <li class="nav-item"><a href="/index.html" class="nav-link px-2 text-body-secondary">Collecte sans abonnement</a></li>
+      <li class="nav-item"><a href="/index.html" class="nav-link px-2 text-body-secondary">Pourquoi le repasseur</a></li>
+      <li class="nav-item"><a href="/index.html" class="nav-link px-2 text-body-secondary">Les tarifs</a></li>
+      
+      
+  </ul>
+  </footer>
+</div>
+</div>
+<style>
+  .custom-font {
+    font-family: 'lobster';
+    color: #CE2029; /* Remplacez 'Arial' par la police de votre choix */
+    font-size: 32px;
+    
+  }
+  .custom-font::first-letter {
+    text-transform: uppercase;
+}
+.card-block {
+  margin-right: 10cm; /* Ajouter une marge à droite de 10cm */
+}
+.card-block:not(:last-child) {
+  margin-right: 10cm; /* Ajouter une marge à droite de 10cm */
+}
+.card-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-footer .btn {
+  width: 100%;
+}
+.title-font {
+  font-family: 'lobster';
+    color: #CE2029; /* Remplacez 'Arial' par la police de votre choix */
+    font-size: 32px;
+}
+.details-list {
+    transition: opacity 0.5s ease-in-out; /* Ajouter une animation de fondu */
+}
+
+.arrow-icon {
+    transition: transform 0.5s ease-in-out; /* Ajouter une animation de rotation */
+}
+.non-copiable {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.petit-texte {
+  font-size: 0.6em; /* Réduit la taille du texte */
+}
+</style>
+
+<script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Utiliser un sélecteur plus spécifique pour cibler uniquement le bouton dans #resiliationModal
+    document.querySelector('#resiliationModal .modal-footer .btn-primary').addEventListener('click', function() {
+      // Récupérer les valeurs du formulaire
+      var email = document.getElementById('email2').value;
+      var nom = document.getElementById('nom2').value;
+      var prenom = document.getElementById('prenom2').value;
+      var raisonAnnulation = document.getElementById('annulation').value;
+      var message = document.getElementById('message').value;
+  
+      // Vérifier si l'utilisateur est connecté
+      var user = firebase.auth().currentUser;
+      if (user) {
+        // Créer un objet avec les données du formulaire
+        var formData = {
+          email: email,
+          nom: nom,
+          prenom: prenom,
+          raisonAnnulation: raisonAnnulation,
+          message: message,
+          userId: user.uid, // Optionnel, pour lier la demande à l'utilisateur
+          date: new Date() // Optionnel, pour enregistrer la date de la demande
+        };
+  
+        // Envoyer les données à Firestore
+        firebase.firestore().collection('resiliation').add(formData)
+          .then(() => {
+            console.log('Demande de résiliation envoyée avec succès');
+            // Fermer le modal et/ou afficher un message de succès
+            $('#resiliationModal').modal('hide');
+            alert('Votre demande de résiliation a été envoyée avec succès.');
+          })
+          .catch((error) => {
+            console.error('Erreur lors de l\'envoi de la demande de résiliation:', error);
+            alert('Une erreur est survenue. Veuillez réessayer.');
+          });
+      } else {
+        console.log('Aucun utilisateur connecté');
+        alert('Vous devez être connecté pour effectuer cette action.');
+      }
+    });
+  });
+  </script>
+
+<script>
+  // Votre configuration Firebase
+  var firebaseConfig = {
+    apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+    authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+    projectId: "repasseurflutter-7fc37",
+    storageBucket: "repasseurflutter-7fc37.appspot.com",
+    messagingSenderId: "348979158571",
+    appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+    measurementId: "G-CWPDXBH4LT"
+  };
+  // Initialiser Firebase
+  firebase.initializeApp(firebaseConfig);
+  document.addEventListener('DOMContentLoaded', function() {
+  firebase.auth().onAuthStateChanged(function(user) {
+    if (user) {
+      
+      // L'utilisateur est connecté, vous pouvez utiliser l'ID de l'utilisateur ici
+      document.getElementById('saveButton').addEventListener('click', function() {
+        // Liste des codes postaux valides
+        var validPostalCodes = [
+          "06200", "06000", "06300", "06100", // Nice
+          "06160", "06600", // Antibes
+          "06150", "06400", // Cannes
+          "06520", "06130", // Grasse
+          "06800", // Cagnes-sur-Mer
+          "06110", // Le Cannet
+          "06700", // Saint-Laurent-du-Var
+          "06220", // Vallauris
+          "06210", // Mandelieu-la-Napoule
+          "06250", // Mougins
+          "06270", // Villeneuve-Loubet
+          "06560", // Valbonne
+          "06370", // Mouans-Sartoux
+          "06410", // Biot
+          "06580", // Pégomas
+          "06550", // La Roquette-sur-Siagne
+          "06590"  // Et autres codes...
+        ];
+
+        // Récupérez les valeurs des champs de formulaire et préparez l'objet avec les champs à mettre à jour
+        var fieldsToUpdate = {
+          codePostal: document.getElementById('codePostal').value,
+          typeRue: document.getElementById('typeRue').value,
+          ville: document.getElementById('ville').value,
+          complement: document.getElementById('complement').value,
+          villeSecondaire: document.getElementById('villeSecondaire').value,
+          codepostalSecondaire: document.getElementById('codepostalSecondaire').value,
+          typeRueSecondaire: document.getElementById('typeRueSecondaire').value,
+          numerodeRueSecondaire: document.getElementById('numerodeRueSecondaire').value,
+          complementSecondaire: document.getElementById('complementSecondaire').value,
+          email: document.getElementById('email').value,
+          nom: document.getElementById('nom').value,
+          prenom: document.getElementById('prenom').value,
+          telephone: document.getElementById('telephone2').value
+        };
+
+        // Vérifiez si le code postal est valide
+        if (!validPostalCodes.includes(fieldsToUpdate.codePostal)) {
+          showModal("Le code postal n'est pas valide. Veuillez entrer un code postal valide.");
+          return; // Arrêtez l'exécution si le code postal n'est pas valide
+        }
+
+        // Utilisez l'ID de l'utilisateur connecté
+        var userId = user.uid;
+
+        // Vérifiez si des changements ont été effectués
+        db.collection("users").doc(userId).get().then(doc => {
+          var data = doc.data();
+          var hasChanges = false;
+          for (let key in fieldsToUpdate) {
+            if (fieldsToUpdate[key] !== data[key]) {
+              hasChanges = true;
+              break;
+            }
+          }
+
+          if (hasChanges) {
+            // Mise à jour des données dans Firebase
+            db.collection("users").doc(userId).update(fieldsToUpdate)
+              .then(function() {
+                console.log("Document mis à jour avec succès !");
+                // Affichez ici votre modal de succès
+                showModal("Changement effectué avec succès !");
+              })
+              .catch(function(error) {
+                console.error("Erreur lors de la mise à jour du document : ", error);
+                // Affichez ici votre modal d'erreur
+                showModal("Erreur lors de la mise à jour.");
+              });
+          } else {
+            // Affichez ici votre modal indiquant qu'aucun changement n'a été effectué
+            showModal("Aucun changement effectué.");
+          }
+        });
+      });
+
+function showModal(message) {
+  // Implémentez la logique d'affichage de votre modal ici
+  // Par exemple, en utilisant alert pour simplifier
+  alert(message);
+}
+    } else {
+      // Pas d'utilisateur connecté
+      console.log("Aucun utilisateur connecté.");
+    }
+  });
+});
+  // Récupérer la référence de la collection 'demande de reservation'
+  firebase.auth().onAuthStateChanged(function(user) {
+  if (user) {
+  var reservationsRef = firebase.firestore().collection('demande de reservation');
+  var user = firebase.auth().currentUser;
+  // Récupérer toutes les réservations
+  reservationsRef.where('userId', '==', user.uid).get().then((querySnapshot) => {
+  // Obtenir l'utilisateur actuellement connecté
+  var user = firebase.auth().currentUser;
+
+  // Obtenir la référence du document de l'utilisateur dans Firestore
+  var userRef = firebase.firestore().collection('users').doc(user.uid);
+
+
+  userRef.get().then(function(doc) {
+  if (doc.exists) {
+    var data = doc.data();    
+    document.getElementById('codePostal').value = data.codePostal;
+    document.getElementById('typeRue').value = data.typeRue;
+    document.getElementById('ville').value = data.ville;
+    document.getElementById('complement').value = data.complement;
+    document.getElementById('villeSecondaire').value = data.villeSecondaire;
+    document.getElementById('codepostalSecondaire').value = data.codepostalSecondaire;
+    document.getElementById('typeRueSecondaire').value = data.typeRueSecondaire;
+    document.getElementById('numerodeRueSecondaire').value = data.numerodeRueSecondaire;
+    document.getElementById('complementSecondaire').value = data.complementSecondaire;
+    document.getElementById('numeroRue').value = data.numeroRue;
+    document.getElementById('email').value = data.email;
+    document.getElementById('email2').value = data.email;
+    document.getElementById('nom').value = data.nom;
+    document.getElementById('nom2').value = data.nom;
+    document.getElementById('prenom').value = data.prenom;
+    document.getElementById('prenom2').value = data.prenom;
+    document.getElementById('telephone2').value = data.telephone; // Modification ici
+    console.log('Telephone:', data.telephone); // Modification ici
+    console.log("Document data:", data);
+  } else {
+    console.log("No such document!");
+  }
+}).catch(function(error) {
+  console.log("Error getting document:", error);
+});
+
+
+
+});
+} else {
+    // Aucun utilisateur n'est connecté
+    console.log('Aucun utilisateur connecté');
+  }
+});
+
+
+// Récupérer la référence de la collection 'abonnements'
+// Récupérer la référence de la collection 'abonnements'
+var abonnementsRef = firebase.firestore().collection('abonnements');
+
+// Récupérer tous les documents de la collection 'abonnements'
+abonnementsRef.get().then((querySnapshot) => {
+  // Supprimer le contenu existant de la balise <main>
+  var main = document.querySelector('main');
+  main.innerHTML = '';
+
+  // Créer une nouvelle rangée pour les abonnements
+  var row = document.createElement('div');
+  row.className = 'row row-cols-3 row-cols-md-5 mb-5 text-center';
+  main.appendChild(row);
+
+  var abonnements = [];
+
+  querySnapshot.forEach((doc) => {
+    var abonnement = doc.data();
+    abonnement.id = doc.id; // Ajouter l'ID du document aux données de l'abonnement
+    abonnements.push(abonnement);
+  });
+
+  // Trier les abonnements par prix
+  abonnements.sort((a, b) => (a.prix || 0) - (b.prix || 0));
+
+  abonnements.forEach((abonnement) => {
+    // Exclure les abonnements "Partenaire" et "Aucun"
+    if (abonnement.nom === "Partenaire Resodil" || abonnement.nom === "aucun") {
+        return; // Passe à l'itération suivante de la boucle
+    }
+
+    var col = document.createElement('div');
+    col.className = 'col-12 col-sm-6 col-md-4 col-lg-3';
+
+    // Créer une nouvelle carte pour l'abonnement
+    var card = document.createElement('div');
+    card.className = 'card mb-4 rounded-3 shadow-sm';
+
+    // Ajouter le titre de l'abonnement à la carte
+    var cardHeader = document.createElement('div');
+    cardHeader.className = 'card-header py-3';
+    var title = document.createElement('h4');
+    title.className = 'my-0 fw-normal title-font'; // Ajout de la classe 'title-font'
+    title.textContent = abonnement.nom; // Utiliser le titre de l'abonnement
+    cardHeader.appendChild(title);
+    card.appendChild(cardHeader);
+
+    // Ajouter le prix de l'abonnement à la carte
+    var cardBody = document.createElement('div');
+    cardBody.className = 'card-body';
+    var price = document.createElement('h1');
+    price.className = 'card-title pricing-card-title';
+    if (abonnement.prix) {
+      price.innerHTML = `<span class="petit-texte">${abonnement.prix}€ / mois</span>`;
+    } else {
+      price.textContent = 'Non défini';
+    }
+    cardBody.appendChild(price);
+
+    var descriptionList = document.createElement('ul');
+    descriptionList.className = 'list-unstyled mt-3 mb-4';
+    descriptionList.style.display = 'none'; // Cacher initialement la liste
+
+    var descriptionItem = document.createElement('li');
+    descriptionItem.className = 'description';
+    descriptionItem.textContent = abonnement.description; // Utiliser la description de l'abonnement
+    descriptionList.appendChild(descriptionItem);
+
+    // Ajouter les avantages de l'abonnement à la carte
+    var avantageItem = document.createElement('li');
+    avantageItem.className = 'avantage';
+    avantageItem.textContent = abonnement.avantage; // Utiliser les avantages de l'abonnement
+    descriptionList.appendChild(avantageItem);
+
+    cardBody.appendChild(descriptionList);
+
+    // Créer un nouveau bouton pour afficher les détails
+    var detailButton = document.createElement('button');
+    detailButton.type = 'button';
+    detailButton.className = 'btn btn-info';
+    detailButton.style.backgroundColor = '#10294B'; // Changer la couleur du bouton en rouge
+    detailButton.style.color = 'white'; // Changer la couleur du texte en blanc
+
+    // Créer l'icône de flèche vers le bas
+    var downArrowIcon = document.createElement('i');
+    downArrowIcon.className = 'fas fa-arrow-down';
+    downArrowIcon.style.color = 'white'; // Définir la couleur de l'icône en blanc
+    // Ajouter l'icône au bouton
+    detailButton.appendChild(downArrowIcon);
+    detailButton.appendChild(document.createTextNode(' Détail'));
+
+    // Ajouter un écouteur d'événements pour afficher les détails lorsque le bouton est cliqué
+    detailButton.addEventListener('click', function() {
+        // Afficher ou cacher les détails de l'abonnement
+        if (descriptionList.style.display === 'none') {
+            descriptionList.style.display = 'block'; // Afficher la liste
+            descriptionList.style.opacity = '1'; // Faire apparaître la liste
+            downArrowIcon.style.transform = 'rotate(180deg)'; // Faire tourner l'icône
+        } else {
+            descriptionList.style.display = 'none'; // Cacher la liste
+            descriptionList.style.opacity = '0'; // Faire disparaître la liste
+            downArrowIcon.style.transform = 'rotate(0deg)'; // Remettre l'icône à sa position initiale
+        }
+    });
+    descriptionList.className = 'list-unstyled mt-3 mb-4 details-list'; // Ajout de la classe 'details-list'
+    downArrowIcon.className = 'fas fa-arrow-down arrow-icon'; // Ajout de la classe 'arrow-icon'
+
+    // Ajouter le bouton à la carte
+    cardBody.appendChild(detailButton);
+
+    var image = document.createElement('img');
+    image.src = abonnement.image; // Utiliser l'URL de l'image de l'abonnement
+    image.className = 'card-img-top'; // Ajouter une classe pour le style
+    card.appendChild(image);
+    card.appendChild(cardBody);
+
+    // Créer un nouveau bouton pour ouvrir la modal
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn btn-primary btn-block'; // Ajouter la classe 'btn-block' pour faire occuper le bouton toute la largeur
+    button.textContent = 'Acheter';
+    button.style.backgroundColor = '#CE2029'; // Changer la couleur du bouton en rouge
+    button.style.color = 'white'; // Changer la couleur du texte en blanc
+
+    button.addEventListener('click', function() {
+      var id = abonnement.id;
+      var description = abonnement.description ? encodeURIComponent(abonnement.description) : '';
+      var advantage = abonnement.advantage ? encodeURIComponent(abonnement.advantage) : '';
+      var price = abonnement.prix ? encodeURIComponent(abonnement.prix) : '';
+      var kg = abonnement.kg ? encodeURIComponent(abonnement.kg) : '';
+      var collectes = abonnement.collectes ? encodeURIComponent(abonnement.collectes) : '';
+
+      window.location.href = '../recap.html?id=' + id + '&description=' + description + '&advantage=' + advantage + '&price=' + price + '&kg=' + kg + '&collectes=' + collectes;
+      console.log('Achat de l\'abonnement', {
+          id: id,
+          nom: nom,
+          description: description,
+          advantage: advantage,
+          price: price,
+          kg: kg,
+          collectes: collectes
+      });
+});
+
+    // Fonction pour récupérer les rôles autorisés depuis la collection abonnements
+    function getAuthorizedRoles() {
+            return firebase.firestore().collection('abonnements').get().then((querySnapshot) => {
+                const roles = [];
+                querySnapshot.forEach((doc) => {
+                    roles.push(doc.data().nom);
+                });
+                return roles;
+            });
+        }
+
+        firebase.auth().onAuthStateChanged(async function(user) {
+            if (user) {
+                const authorizedRoles = await getAuthorizedRoles();
+                var userId = user.uid; // Récupérer l'ID de l'utilisateur
+                var docRef = firebase.firestore().collection('users').doc(userId);
+                docRef.get().then((doc) => {
+                    if (doc.exists) {
+                        var role = doc.data().role;
+                        if (authorizedRoles.includes(role) && role !== 'aucun' && role !== 'admin') {
+                            button.textContent = 'Changer abonnement';
+                            // Afficher l'ID de l'utilisateur dans l'élément HTML
+                            document.getElementById('user-id').textContent = userId;
+                            // Masquer l'abonnement actif
+                            if (abonnement.nom === role) {
+                                col.style.display = 'none'; // Masquer l'abonnement actuel
+                            }
+                        } else {
+                            // Si l'utilisateur n'a pas le bon rôle, redirigez-le vers la page d'erreur
+                            window.location.href = 'error.html';
+                        }
+                    }
+                }).catch((error) => {
+                    console.log("Erreur lors de la récupération du document :", error);
+                });
+            } else {
+                button.textContent = 'S\'abonne';
+            }
+        });
+
+    // Ajouter le bouton à la carte
+    cardBody.appendChild(button);
+
+    // Ajouter la carte à l'élément de la grille
+    col.appendChild(card);
+
+    // Ajouter l'élément de la grille à la rangée
+    row.appendChild(col);
+  });
+});
+// Écouter l'événement de clic sur le bouton "Valider"
+document.getElementById('button-addon2').addEventListener('click', function() {
+  var codePromo = document.querySelector('.form-control').value.trim().toUpperCase();
+
+  var promoRef = firebase.firestore().collection('Promo').doc(codePromo);
+
+  promoRef.get().then(function(doc) {
+    var promoMessage = document.getElementById('promo-message');
+
+    if (doc.exists) {
+      // Obtenir l'ID de l'utilisateur connecté
+      var userId = firebase.auth().currentUser.uid;
+      // Accéder au document de l'utilisateur dans la collection 'users'
+      var userRef = firebase.firestore().collection('users').doc(userId);
+
+      userRef.get().then(function(docInit) {
+        let reservations = parseInt(docInit.data().reservations); // valeur init
+
+        // Vérifier si le champ reservations est supérieur à 5
+        if (reservations > 5) {
+          promoMessage.textContent = 'Vous ne pouvez pas remettre un code promo car vous avez trop de collectes';
+          promoMessage.style.color = 'red';
+          return; // Arrêter l'exécution si la condition est remplie
+        }
+
+        let collectes = parseInt(docInit.data().collectes); // valeur init
+        collectes += parseInt(doc.data().poids); // codepromo
+
+        reservations += parseInt(doc.data().collectes); // codepromo
+
+        // Mettre à jour le document de l'utilisateur
+        userRef.update({
+          role: 'Partenaire',
+          collectes: collectes,
+          reservations: reservations
+        }).then(() => {
+          promoMessage.textContent = 'Code partenaire valide';
+          promoMessage.style.color = 'green';
+          console.log("Mise à jour du profil utilisateur réussie");
+        }).catch((error) => {
+          console.error("Erreur lors de la mise à jour du profil utilisateur:", error);
+        });
+      }).catch((error) => {
+        console.error("Erreur lors de la récupération du document utilisateur:", error);
+      });
+    } else {
+      promoMessage.textContent = 'Code partenaire invalide';
+      promoMessage.style.color = 'red';
+      console.log("Le document n'existe pas");
+    }
+  }).catch(function(error) {
+    console.log("Erreur lors de la vérification du code promo:", error);
+  });
+
+  // Attendre 3 secondes avant d'actualiser la page
+  setTimeout(function() {
+    location.reload();
+  }, 3000);
+});
+
+var produitsRef = firebase.firestore().collection('produits');
+
+// Récupérer tous les documents de la collection 'produits'
+produitsRef.get().then((querySnapshot) => {
+  // Supprimer le contenu existant de la balise <main>
+  var main = document.querySelector('main2');
+  main.innerHTML = '';
+  // Ajouter le texte "Bonjour, Comment allez-vous?" au début de main2
+  var greeting = document.createElement('p');
+  
+  main.appendChild(greeting);
+
+  // Créer une nouvelle rangée pour les produits
+  var row = document.createElement('div');
+  row.className = 'row row-cols-3 row-cols-md-5 mb-5 text-center';
+  main.appendChild(row);
+
+  var produits = [];
+
+  querySnapshot.forEach((doc) => {
+    var produit = doc.data();
+    produit.id = doc.id; // Ajouter l'ID du document aux données du produit
+    // Exclure le produit avec le nom 'pack2.5'
+    if (produit.nom !== 'Pack 1 collecte de 5Kg') {
+      produits.push(produit);
+    }
+  });
+
+  // Trier les produits par prix
+  produits.sort((a, b) => (a.prix || 0) - (b.prix || 0));
+
+  produits.forEach((produit) => {
+    var cardBlock = document.createElement('div'); // Créer un nouveau bloc de carte
+    cardBlock.className = 'card-block';
+    // Créer un nouvel élément de la grille pour le produit
+    var col = document.createElement('div');
+    col.className = 'col-12 col-sm-6 col-md-4 col-lg-3'; // Ajusté pour la réactivité
+    // Récupérer le champ texte
+    var texte = produit.texte; // Remplacez "texte" par le nom de votre champ texte
+
+    // Créer une nouvelle carte pour le produit
+    var card = document.createElement('div');
+    card.className = 'card mb-4 rounded-3 shadow-sm';
+    // Créer une nouvelle balise pour le texte
+    var textElement = document.createElement('p'); // Remplacez 'p' par le type de balise que vous voulez utiliser
+    textElement.textContent = texte;
+    // Ajouter le titre du produit à la carte
+    var cardHeader = document.createElement('div');
+    cardHeader.className = 'card-header py-3';
+    var title = document.createElement('h4');
+    title.className = 'my-0 fw-normal custom-font'; // Ajouter la classe 'custom-font'
+    title.textContent = produit.nom; // Utiliser le titre du produit
+    cardHeader.appendChild(title);
+    card.appendChild(cardHeader);
+    // Ajouter la balise de texte à la carte
+    card.appendChild(textElement);
+
+    // Ajouter le prix du produit à la carte
+    var cardBody = document.createElement('div');
+    cardBody.className = 'card-body';
+    var price = document.createElement('h1');
+    price.className = 'card-title pricing-card-title';
+    price.textContent = produit.prix ? produit.prix + '€' : 'Non défini';
+    cardBody.appendChild(price);
+
+    // Ajouter la description du produit à la carte
+    var descriptionList = document.createElement('ul');
+    descriptionList.className = 'list-unstyled mt-3 mb-4';
+    descriptionList.style.display = 'none'; // Cacher initialement la liste
+
+    var descriptionItem = document.createElement('li');
+    descriptionItem.className = 'description';
+    descriptionItem.textContent = produit.description; // Utiliser la description du produit
+    descriptionList.appendChild(descriptionItem);
+
+    // Ajouter les avantages du produit à la carte
+    var avantageItem = document.createElement('li');
+    avantageItem.className = 'avantage';
+    avantageItem.textContent = produit.avantage; // Utiliser les avantages du produit
+    descriptionList.appendChild(avantageItem);
+
+    cardBody.appendChild(descriptionList);
+
+    // Créer un nouveau bouton pour afficher les détails
+    var detailButton = document.createElement('button');
+    detailButton.type = 'button';
+    detailButton.className = 'btn btn-info';
+    detailButton.style.backgroundColor = '#10294B'; // Changer la couleur du bouton en rouge
+    detailButton.style.color = 'white'; // Changer la couleur du texte en blanc
+
+    // Créer l'icône de flèche vers le bas
+    var downArrowIcon = document.createElement('i');
+    downArrowIcon.className = 'fas fa-arrow-down';
+    downArrowIcon.style.color = 'white'; // Définir la couleur de l'icône en blanc
+    // Ajouter l'icône au bouton
+    detailButton.appendChild(downArrowIcon);
+    detailButton.appendChild(document.createTextNode(' Détail'));
+
+    // Ajouter un écouteur d'événements pour afficher les détails lorsque le bouton est cliqué
+    detailButton.addEventListener('click', function() {
+        // Afficher ou cacher les détails du produit
+        if (descriptionList.style.display === 'none') {
+            descriptionList.style.display = 'block'; // Afficher la liste
+            descriptionList.style.opacity = '1'; // Faire apparaître la liste
+            downArrowIcon.style.transform = 'rotate(180deg)'; // Faire tourner l'icône
+        } else {
+            descriptionList.style.display = 'none'; // Cacher la liste
+            descriptionList.style.opacity = '0'; // Faire disparaître la liste
+            downArrowIcon.style.transform = 'rotate(0deg)'; // Remettre l'icône à sa position initiale
+        }
+    });
+    descriptionList.className = 'list-unstyled mt-3 mb-4 details-list'; // Ajout de la classe 'details-list'
+    downArrowIcon.className = 'fas fa-arrow-down arrow-icon'; // Ajout de la classe 'arrow-icon'
+    // Ajouter le bouton à la carte
+    cardBody.appendChild(detailButton);
+
+    var image = document.createElement('img');
+    image.src = produit.image; // Utiliser l'URL de l'image du produit
+    image.className = 'card-img-top'; // Ajouter une classe pour le style
+    card.appendChild(image);
+    card.appendChild(cardBody);
+    // Créer un nouveau bouton pour ouvrir la modal
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn btn-primary btn-block'; // Ajouter la classe 'btn-block' pour faire occuper le bouton toute la largeur
+    button.textContent = 'Acheter';
+    button.style.backgroundColor = '#CE2029'; // Changer la couleur du bouton en rouge
+    button.style.color = 'white'; // Changer la couleur du texte en blanc
+
+    button.addEventListener('click', function() {
+        var id = produit.id;
+        var description = produit.description ? encodeURIComponent(produit.description) : '';
+        var avantage = produit.avantage ? encodeURIComponent(produit.avantage) : '';
+        var prix = produit.prix ? encodeURIComponent(produit.prix) : '';
+
+        window.location.href = '../recapProduits.html?id=' + id + '&description=' + description + '&avantage=' + avantage + '&prix=' + prix;
+    });
+    // Créer un élément 'card-footer' pour positionner le bouton en bas de la carte
+    var cardFooter = document.createElement('div');
+    cardFooter.className = 'card-footer'; // Ajouter la classe 'card-footer'
+    cardFooter.appendChild(button); // Ajouter le bouton au 'card-footer'
+
+    // Ajouter le 'card-footer' à la carte
+    card.appendChild(cardFooter);
+    // Ajouter la carte à l'élément de la grille
+    col.appendChild(card);
+    cardBlock.appendChild(col); // Ajouter la colonne au bloc de carte
+    // Ajouter l'élément de la grille à la rangée
+    row.appendChild(col);
+  });
+}).catch((error) => {
+  console.error("Erreur lors de la récupération des produits: ", error);
+});
+
+  firebase.auth().onAuthStateChanged(function(user) {
+        if (user) {
+            var userId = user.uid; // Récupérer l'ID de l'utilisateur
+            var docRef = firebase.firestore().collection('users').doc(userId);
+            docRef.get().then((doc) => {
+                if (doc.exists) {
+                    var role = doc.data().role;
+                    if (role === 'Mino' || role === 'Duo' || role === 'Solo' || role === 'Super Héros' || role == 'Partenaire') {
+                        button.textContent = 'Upgrade';
+                    } else {
+                        button.textContent = 'S\'abonne';
+                    }
+                    // Afficher l'ID de l'utilisateur dans l'élément HTML
+                  document.getElementById('user-id').textContent = userId;
+                }
+            }).catch((error) => {
+                console.log("Erreur lors de la récupération du document :", error);
+            });
+        } else {
+            button.textContent = 'S\'abonne';
+        }
+    });
+  firebase.auth().onAuthStateChanged(function(user) {
+    if (user) {
+        // L'utilisateur est connecté, obtenir les informations de l'utilisateur de Firestore
+        var docRef = firebase.firestore().collection('users').doc(user.uid);
+        
+        docRef.get().then((doc) => {
+            if (doc.exists) {
+                // Mettre à jour le nom de l'utilisateur dans le HTML
+                document.getElementById('user-surname').textContent = doc.data().nom;
+                document.getElementById('user-name').textContent = doc.data().prenom;
+                // Mettre à jour le solde de tokens de l'utilisateur dans le HTML
+                document.getElementById('token-balance').textContent = doc.data().tokens;
+                // Mettre à jour le rôle de l'utilisateur dans le HTML
+                document.getElementById('current-subscription').textContent = doc.data().role;
+                // Mettre à jour l'ID de l'utilisateur dans le HTML
+                document.getElementById('user-id').textContent = doc.data().id;
+                // Mettre à jour le compteur de collectes de l'utilisateur dans le HTML
+                document.getElementById('new-collect-count').textContent = doc.data().collectes;
+                
+            } else {
+                // Le document n'existe pas
+                console.log("Aucun document correspondant !");
+            }
+        }).catch((error) => {
+            console.log("Erreur lors de la récupération du document :", error);
+        });
+    } else {
+    
+
+    // Rediriger vers la page d'accueil ou la page de connexion
+    window.location.href = 'index.html';
+}
+});
+
+
+  // Récupérer une référence à la base de données Firestore
+var db = firebase.firestore();
+
+
+  function logout() {
+    firebase.auth().signOut().then(() => {
+      // Déconnexion réussie
+      console.log('Déconnexion réussie');
+      window.location.href = '/sign-in/index.html'; // Redirige vers la page de connexion
+    }).catch((error) => {
+      // Une erreur s'est produite
+      console.log('Erreur de déconnexion :', error);
+    });
+  }
+  function updateUserDetails() {
+    firebase.auth().onAuthStateChanged(function(user) {
+        if (user) {
+            // L'utilisateur est connecté, obtenir les informations de l'utilisateur de Firestore
+            var docRef = firebase.firestore().collection('users').doc(user.uid);
+            
+            docRef.get().then((doc) => {
+                if (doc.exists) {
+                    // Mettre à jour les détails de l'utilisateur dans le HTML
+                    document.getElementById('user-name').textContent = doc.data().prenom;
+                    document.getElementById('user-surname').textContent = doc.data().nom;
+                    document.getElementById('current-subscription').textContent = doc.data().role;
+                    document.getElementById('user-id').textContent = doc.data().id;
+                    document.getElementById('client-id').textContent = doc.data().numeroClient;
+                    document.getElementById('parrainage').textContent = doc.data().code;
+                    document.getElementById('new-collect-count').textContent = doc.data().collectes;
+                    document.getElementById('repassage-count').textContent = doc.data().reservations;
+                    
+                } else {
+                    // Le document n'existe pas
+                    console.log("Aucun document correspondant !");
+                }
+            }).catch((error) => {
+                console.log("Erreur lors de la récupération du document :", error);
+            });
+        } else {
+            // Aucun utilisateur n'est connecté
+            document.getElementById('user-name').textContent = 'Invité';
+            document.getElementById('user-surname').textContent = '';
+            document.getElementById('current-subscription').textContent = 'Invité';
+            document.getElementById('user-id').textContent = 'Invité';
+            document.getElementById('new-collect-count').textContent = '0';
+            document.getElementById('repassage-count').textContent = '0';
+        }
+    });
+}
+
+// Appeler la fonction pour mettre à jour les détails de l'utilisateur
+updateUserDetails();
+
+// Fonction pour copier le code de parrainage
+function copyParrainageCode() {
+  const parrainageElement = document.getElementById('parrainage');
+  const code = parrainageElement.textContent.trim();
+  
+  if (code && code !== 'aucun' && code !== '-') {
+    const tempInput = document.createElement('input');
+    tempInput.value = code;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    tempInput.setSelectionRange(0, 99999);
+    
+    try {
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      
+      const btn = event.target.closest('button');
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check"></i>';
+      btn.style.color = '#28a745';
+      
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.style.color = '';
+      }, 2000);
+      
+      alert('Code copié dans le presse-papiers !');
+    } catch (err) {
+      console.error('Erreur lors de la copie:', err);
+      alert('Impossible de copier le code.');
+    }
+  } else {
+    alert('Aucun code de parrainage disponible.');
+  }
+}
+</script>
+
+    </body>
+</html>

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta
+      name="author"
+      content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
+    />
+    <meta name="generator" content="Hugo 0.122.0" />
+    <link rel="icon" href="/assets/imgg/LOGO-LeRepasseur-FondBlanc.png" />
+    <meta charset="UTF-8" />
+    <title>Le repasseur</title>
+
+    <link
+      rel="canonical"
+      href="https://getbootstrap.com/docs/5.3/examples/carousel/"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@docsearch/css@3"
+    />
+
+    <link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+
+      .b-example-divider {
+        width: 100%;
+        height: 3rem;
+        background-color: rgba(60, 34, 34, 0.1);
+        border: solid rgba(0, 0, 0, 0.15);
+        border-width: 1px 0;
+        box-shadow: inset 0 0.5em 1.5em rgba(0, 0, 0, 0.1),
+          inset 0 0.125em 0.5em rgba(0, 0, 0, 0.15);
+      }
+
+      .b-example-vr {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 100vh;
+      }
+
+      .bi {
+        vertical-align: -0.125em;
+        fill: currentColor;
+      }
+
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .btn-bd-primary {
+        --bd-violet-bg: #712cf9;
+        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--bs-white);
+        --bs-btn-bg: var(--bd-violet-bg);
+        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-hover-color: var(--bs-white);
+        --bs-btn-hover-bg: #6528e0;
+        --bs-btn-hover-border-color: #6528e0;
+        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-active-color: var(--bs-btn-hover-color);
+        --bs-btn-active-bg: #5a23c8;
+        --bs-btn-active-border-color: #5a23c8;
+      }
+
+      .bd-mode-toggle {
+        z-index: 1500;
+      }
+
+      .bd-mode-toggle .dropdown-menu .active .bi {
+        display: block !important;
+      }
+    </style>
+
+    <!-- Custom styles for this template -->
+    <link href="carousel.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header data-bs-theme="dark">
+      <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="/"
+            ><img
+              src="/assets/imgg/LOGO-LeRepasseur-Fond-Fonce.png"
+              alt="Logo"
+              width="60"
+          /></a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  id="navbarDropdown"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Le repasseur
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="/index.html"
+                      >Comment ça marche ?</a
+                    >
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="/index.html"
+                      >Pourquoi choisir le Repasseur</a
+                    >
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  id="navbarDropdown"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Tarifs
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <li>
+                    <a class="dropdown-item" href="/index.html">Abonnements</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="/index.html"
+                      >Collecte sans abonnement</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="/index.html"
+                      >Comparer les offres</a
+                    >
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="/index.html"
+                      >Kit du repasseur</a
+                    >
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/index.html"
+                  >Télécharger l'application</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/contact.html">Contact</a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="/faq.html"
+                  style="border-radius: 10px; background-color: rgb(87, 87, 87)"
+                  >FAQ</a
+                >
+              </li>
+            </ul>
+            <ul class="d-flex list-unstyled">
+              <li>
+                <a
+                  href="inscription.html"
+                  class="btn btn me-3"
+                  style="background-color: #ce2029"
+                  >Créer un compte</a
+                >
+              </li>
+              <li>
+                <a
+                  href="sign-in/index.html"
+                  class="btn"
+                  style="background-color: #b9606500"
+                  >Se connecter</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <style>
+      .form-group {
+        margin-bottom: 20px; /* Ajustez cette valeur selon vos besoins */
+      }
+    </style>
+    <div class="container" style="margin-top: 90px">
+      <div class="card animate__animated animate__fadeIn">
+        <div class="card-body">
+          <h1 class="card-title" style="font-size: 60px; color: #10294b">
+            Créer un compte
+          </h1>
+          <br />
+          <br />
+          <style>
+            .address-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .address-section.active {
+            display: block;
+            opacity: 1;
+        }
+        .form-group label {
+            color: #10294b;
+            font-weight: bold;
+        }
+        .form-control {
+            border: 2px solid #e5e5e5;
+        }
+        .btn-primary, .btn-secondary {
+            margin-top: 10px;
+        }
+        .btn-primary {
+            background-color: #10294b;
+            border-color: #10294b;
+        }
+        .btn-secondary {
+            background-color: #ce2029;
+            border-color: #ce2029;
+        }
+        .card-title {
+            font-size: 60px;
+            color: #10294b;
+        }
+        </style>
+          <form id="inscriptionForm">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="nom">Nom</label>
+                                <input type="text" class="form-control" id="nom" required />
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="prenom">Prénom</label>
+                                <input type="text" class="form-control" id="prenom" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="nom">Société </label>
+                            <input type="text" class="form-control" id="société" />
+                        </div>
+                    </div>
+                    <div></div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" class="form-control" id="email" required />
+                        <span id="emailError" style="color: red"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="motDePasse">Mot de passe</label>
+                        <input type="password" class="form-control" id="motDePasse" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmationMotDePasse">Confirmez le mot de passe</label>
+                        <input type="password" class="form-control" id="confirmationMotDePasse" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="telephone">Téléphone</label>
+                        <input type="tel" class="form-control" id="telephone" pattern="[0-9]{10}" required />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="adresse">N° </label>
+                        <input type="text" class="form-control" id="numeroRue" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="typeRue">Voie</label>
+                        <input type="text" class="form-control" id="typeRue" />
+                    </div>
+                    <div class="form-group">
+                        <label for="complement">Complement d'adresse</label>
+                        <input type="text" class="form-control" id="complement" placeholder="Bat, Appartement, Résidence"/>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="codePostal">Code Postal</label>
+                                <input type="text" class="form-control" id="codePostal" pattern="\d{5}" />
+                                <p style="display: none">
+                                    Si votre code postal ne figure pas dans la liste, veuillez le saisir ci-dessous :
+                                </p>
+                                <input type="text" class="form-control" id="codePostalInput" pattern="\d{5}" style="display: none" />
+                            </div>
+                        </div>
+                        <script>
+                          document.getElementById('codePostal').addEventListener('input', function(e) {
+                              this.value = this.value.replace(/\D/g, ''); // Supprime tous les caractères non numériques
+                          });
+                      
+                          document.getElementById('codePostalInput').addEventListener('input', function(e) {
+                              this.value = this.value.replace(/\D/g, ''); // Supprime tous les caractères non numériques
+                          });
+                      </script>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="ville">Ville</label>
+                                <input type="text" class="form-control" id="ville" required />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="adresseSecondaireDropdown">Souhaitez-vous renseigner une adresse secondaire ?</label>
+                        <select class="form-control" id="adresseSecondaireDropdown">
+                            <option value="non">Non</option>
+                            <option value="oui">Oui</option>
+                        </select>
+                    </div>
+                    <!-- Adresse Secondaire -->
+                    <div class="address-section" id="adresse-secondaire">
+                        <div class="form-group">
+                            <label for="adresseSecondaire">N° </label>
+                            <input type="text" class="form-control" id="numeroRueSecondaire" />
+                        </div>
+                        <div class="form-group">
+                            <label for="typeRueSecondaire">Voie</label>
+                            <input type="text" class="form-control" id="typeRueSecondaire" />
+                        </div>
+                        <div class="form-group">
+                            <label for="complementSecondaire">Complement d'adresse</label>
+                            <input type="text" class="form-control" id="complementSecondaire" placeholder="Bat, Appartement, Résidence"/>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                              <div class="form-group">
+                                  <label for="codePostalSecondaire">Code Postal</label>
+                                  <input type="text" class="form-control" id="codePostalSecondaire" pattern="\d{5}" inputmode="numeric" />
+                                  <p style="display: none">
+                                      Si votre code postal ne figure pas dans la liste, veuillez le saisir ci-dessous :
+                                  </p>
+                                  <input type="text" class="form-control" id="codePostalInputSecondaire" pattern="\d{5}" inputmode="numeric" style="display: none" />
+                              </div>
+                          </div>
+                          <script>
+                            document.getElementById('codePostalSecondaire').addEventListener('input', function(e) {
+                                this.value = this.value.replace(/\D/g, ''); // Supprime tous les caractères non numériques
+                            });
+                        
+                            document.getElementById('codePostalInputSecondaire').addEventListener('input', function(e) {
+                                this.value = this.value.replace(/\D/g, ''); // Supprime tous les caractères non numériques
+                            });
+                        </script>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label for="villeSecondaire">Ville</label>
+                                    <input type="text" class="form-control" id="villeSecondaire" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group form-check">
+                <input type="checkbox" class="form-check-input" id="termsCheck" required />
+                <label class="form-check-label" for="termsCheck">
+                    En créant un compte, vous acceptez les
+                    <a href="CGU.html" target="_blank">conditions générales d'utilisation</a>
+                </label>
+                <span id="termsError" style="color: red"></span>
+            </div>
+
+            <div class="text-center">
+                <p>
+                    Déjà inscrit ?
+                    <a href="/sign-in/index.html">Connectez-vous ici</a>
+                </p>
+                <p>
+                    <a href="commune.html" target="_blank">Liste des communes couvertes ici</a>
+                </p>
+
+                <button type="submit" class="btn btn-primary">
+                    Créer un compte
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="window.history.back();">
+                    Retour
+                </button>
+            </div>
+        </form>
+        <script>
+          document.addEventListener('DOMContentLoaded', function() {
+            const adresseSecondaireDropdown = document.getElementById('adresseSecondaireDropdown');
+            const adresseSecondaire = document.getElementById('adresse-secondaire');
+
+            adresseSecondaireDropdown.addEventListener('change', function() {
+                if (this.value === 'oui') {
+                    adresseSecondaire.classList.add('active');
+                } else {
+                    adresseSecondaire.classList.remove('active');
+                }
+            });
+        });
+      </script>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <footer
+        class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top"
+      >
+        <p class="col-md-4 mb-0 text-body-secondary">
+          &copy; 2024 le repasseur.fr
+        </p>
+
+        <a
+          href="/"
+          class="col-md-4 d-flex align-items-center justify-content-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none"
+        >
+          <img
+            class="bi me-2"
+            src="/assets/imgg/LOGO-LeRepasseur-FondBlanc.png"
+            width="100"
+            height="120"
+            alt="Description de l'image"
+          />
+        </a>
+
+        <ul class="nav col-md-4 justify-content-end">
+          <li class="nav-item">
+            <a href="/index.html" class="nav-link px-2 text-body-secondary"
+              >Comment ça marche</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/index.html" class="nav-link px-2 text-body-secondary"
+              >Abonnements</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/faq.html" class="nav-link px-2 text-body-secondary"
+              >FAQ</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/contact.html" class="nav-link px-2 text-body-secondary"
+              >Contact</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/CGU.html" class="nav-link px-2 text-body-secondary"
+              >Conditions d'utilisateur</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/index.html" class="nav-link px-2 text-body-secondary"
+              >Kit du repasseur</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/CGV.html" class="nav-link px-2 text-body-secondary"
+              >Conditions générales de vente</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              href="/preparation.html"
+              class="nav-link px-2 text-body-secondary"
+              >Bien préparer sa collecte</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/index.html" class="nav-link px-2 text-body-secondary"
+              >Collecte sans abonnement</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/index.html" class="nav-link px-2 text-body-secondary"
+              >Pourquoi le repasseur</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/index.html" class="nav-link px-2 text-body-secondary"
+              >Les tarifs</a
+            >
+          </li>
+        </ul>
+      </footer>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var formulaire = document.getElementById("formInscription"); // Assurez-vous que votre formulaire a un id="formInscription"
+        formulaire.addEventListener("submit", function (e) {
+          var motDePasse = document.getElementById("motDePasse").value;
+          var confirmationMotDePasse = document.getElementById(
+            "confirmationMotDePasse"
+          ).value;
+          var messageErreur = document.getElementById("erreurMotDePasse"); // Assurez-vous d'avoir un élément pour afficher le message d'erreur
+
+          // Vérifie si les mots de passe correspondent
+          if (motDePasse !== confirmationMotDePasse) {
+            e.preventDefault(); // Empêche la soumission du formulaire
+            messageErreur.textContent =
+              "Les mots de passe ne correspondent pas."; // Affiche le message d'erreur
+          } else {
+            messageErreur.textContent = ""; // Efface le message d'erreur si les mots de passe correspondent
+          }
+        });
+      });
+    </script>
+    <!-- Inclure le SDK Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.2.9/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.2.9/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+
+    <script>
+      // Configuration de votre projet Firebase
+      var firebaseConfig = {
+        apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+        authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+        projectId: "repasseurflutter-7fc37",
+        storageBucket: "repasseurflutter-7fc37.appspot.com",
+        messagingSenderId: "348979158571",
+        appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+        measurementId: "G-CWPDXBH4LT",
+      };
+
+      // Initialiser Firebase
+      firebase.initializeApp(firebaseConfig);
+
+      // Référence à la collection "users" dans Firestore
+      var usersCollection = firebase.firestore().collection("users");
+      document.addEventListener("DOMContentLoaded", function () {
+        // Soumettre le formulaire
+        document
+          .getElementById("inscriptionForm")
+          .addEventListener("submit", function (event) {
+            event.preventDefault(); // Empêcher le rechargement de la page
+
+            // Récupérer les valeurs des champs
+            var nom = document.getElementById("nom").value;
+            var societe = document.getElementById("société").value;
+            var prenom = document.getElementById("prenom").value;
+            var email = document.getElementById("email").value;
+            var motDePasse = document.getElementById("motDePasse").value;
+            var adresse = document.getElementById("typeRue").value;
+            var numerodeRue = document.getElementById("numeroRue").value;
+            var complement = document.getElementById("complement").value;
+            var typeRue = document.getElementById("typeRue").value;
+            var codePostal = document.getElementById("codePostal").value;
+            
+            var numerodeRueSecondaire = document.getElementById("numeroRueSecondaire").value;
+            var complementSecondaire = document.getElementById("complementSecondaire").value;
+            var typeRueSecondaire = document.getElementById("typeRueSecondaire").value;
+            var villeSecondaire = document.getElementById("villeSecondaire").value;
+            var codepostalSecondaire = document.getElementById("codePostalSecondaire").value;
+
+            var ville = document.getElementById("ville").value;
+
+            var adressedomicile =
+            numerodeRue + ", " + typeRue + ", " + codePostal + ", " + ville + ", " + complement;
+            var adresseexterieure = numerodeRueSecondaire + ", " + typeRueSecondaire + ", " + codepostalSecondaire + ", " + villeSecondaire + ", " + complementSecondaire;
+
+            var codePostal = document.getElementById("codePostal").value;
+            var codePostalInput =
+              document.getElementById("codePostalInput").value;
+
+            var telephone = document.getElementById("telephone").value;
+            // Si codePostal est "Autre", utiliser codePostalInput
+            if (codePostal === "Autre") {
+              codePostal = codePostalInput;
+            }
+            // Créer un utilisateur avec un email et un mot de passe
+            firebase
+              .auth()
+              .createUserWithEmailAndPassword(email, motDePasse)
+              .then((userCredential) => {
+                // Enregistrer les autres données dans Firestore
+                usersCollection
+                  .doc(userCredential.user.uid)
+                  .set({
+                    nom: nom,
+                    prenom: prenom,
+                    societe: societe,
+                    email: email,
+                    telephone: telephone,
+                    numeroRue: numerodeRue,
+                    typeRue: typeRue,                   
+                    codePostal: codePostal,
+                    complement: complement,
+                    codePostalInput: codePostalInput,
+                    ville: ville,
+                    adresse: adressedomicile, // Utilisez `adresseComplete` ici
+                    adresseexterieure: adresseexterieure,
+                    typeRueSecondaire: typeRueSecondaire,
+                    numerodeRueSecondaire: numerodeRueSecondaire,
+                    villeSecondaire: villeSecondaire,
+                    codepostalSecondaire: codepostalSecondaire,
+                    complementSecondaire: complementSecondaire,
+                    role: "aucun",
+                    numeroClient: "",
+                    collectes: 0.0, // Ajout du champ collectes initialisé à 0
+                    reservations: 0.0, // Ajout du champ repassage initialisé à 0
+                    dateInscription: new Date().toISOString() // Ajout de la date d'inscription
+                  })
+                  .then(function () {
+                    console.log(
+                      "Utilisateur enregistré avec l'ID : ",
+                      userCredential.user.uid
+                    );
+                    // Réinitialiser le formulaire
+                    // Liste des codes postaux autorisés
+                    var codesPostauxAutorises = [
+                      "06200",
+                      "06000",
+                      "06300",
+                      "06100",
+                      "06160",
+                      "06600",
+                      "06150",
+                      "06400",
+                      "06520",
+                      "06130",
+                      "06800",
+                      "06110",
+                      "06700",
+                      "06220",
+                      "06210",
+                      "06250",
+                      "06270",
+                      "06560",
+                      "06370",
+                      "06410",
+                      "06580",
+                      "06550",
+                      "06590",
+                    ];
+
+                    document.getElementById("inscriptionForm").reset();
+                    // Rediriger vers la page userco.html
+                    if (codesPostauxAutorises.includes(codePostal)) {
+                      window.location.href = "felicitation.html";
+                    } else {
+                      window.location.href = "felicitation2.html";
+                    }
+                  })
+                  .catch(function (error) {
+                    console.error(
+                      "Erreur lors de l'enregistrement de l'utilisateur : ",
+                      error
+                    );
+                  });
+              })
+              .catch((error) => {
+                var emailError = document.getElementById("emailError");
+                if (error.code === "auth/email-already-in-use") {
+                  // L'adresse e-mail est déjà utilisée
+                  emailError.textContent =
+                    "L'adresse e-mail est déjà utilisée par un autre compte.";
+                } else {
+                  // Une autre erreur s'est produite
+                  emailError.textContent = error.message;
+                }
+              })
+              .catch((error) => {
+                var emailError = document.getElementById("emailError");
+                if (error.code === "auth/email-already-in-use") {
+                  // L'adresse e-mail est déjà utilisée
+                  emailError.textContent =
+                    "L'adresse e-mail est déjà utilisée par un autre compte.";
+                } else {
+                  // Une autre erreur s'est produite
+                  emailError.textContent = error.message;
+                }
+              });
+          });
+        document.getElementById("email").addEventListener("input", function () {
+          var email = this.value;
+
+          firebase
+            .auth()
+            .fetchSignInMethodsForEmail(email)
+            .then((signInMethods) => {
+              if (signInMethods.length > 0) {
+                // L'email est déjà utilisé
+                document.getElementById("emailError").textContent =
+                  "L'email est déjà enregistré";
+              } else {
+                // L'email n'est pas utilisé
+                document.getElementById("emailError").textContent = "";
+              }
+            })
+            .catch((error) => {
+              console.error(
+                "Erreur lors de la vérification de l'email : ",
+                error
+              );
+            });
+        });
+        document
+          .getElementById("inscriptionForm")
+          .addEventListener("submit", function (event) {
+            var termsCheck = document.getElementById("termsCheck");
+            var termsError = document.getElementById("termsError");
+
+            if (!termsCheck.checked) {
+              // La case n'est pas cochée
+              termsError.textContent =
+                "Vous devez accepter les conditions générales de vente avant de pouvoir vous inscrire.";
+              event.preventDefault(); // Empêche la soumission du formulaire
+            } else {
+              // La case est cochée
+              termsError.textContent = "";
+            }
+          });
+      });
+    </script>
+  </body>
+</html>

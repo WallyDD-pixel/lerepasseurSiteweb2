@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Récapitulatif de votre commande - Le Repasseur</title>
+    <link rel="icon" href="/assets/imgg/LOGO-LeRepasseur-FondBlanc.png">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <style>
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+      }
+      .checkout-container {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .product-card {
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border: none;
+        overflow: hidden;
+      }
+      .product-header {
+        background: linear-gradient(135deg, #CE2029 0%, #b01d25 100%);
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+      }
+      .product-header h3 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+      .info-section {
+        background: white;
+        padding: 1.25rem;
+        border-bottom: 1px solid #e9ecef;
+      }
+      .info-section:last-child {
+        border-bottom: none;
+      }
+      .info-label {
+        font-size: 0.85rem;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+      .info-value {
+        font-size: 1.1rem;
+        color: #212529;
+        font-weight: 500;
+      }
+      .price-value {
+        font-size: 1.75rem;
+        color: #CE2029;
+        font-weight: 700;
+      }
+      .promo-section {
+        background: #f8f9fa;
+        padding: 1.25rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+      }
+      .promo-input-group {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+      }
+      .promo-input-group input {
+        flex: 1;
+      }
+      .promo-status {
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .promo-status.success {
+        color: #28a745;
+      }
+      .promo-status.error {
+        color: #dc3545;
+      }
+      .checkbox-section {
+        background: #fff;
+        padding: 1.25rem;
+        margin-top: 1rem;
+        border-radius: 8px;
+        border: 1px solid #e9ecef;
+      }
+      .form-check {
+        margin-bottom: 1rem;
+        padding-left: 2rem;
+      }
+      .form-check-input {
+        margin-top: 0.3rem;
+      }
+      .form-check-label {
+        font-size: 0.9rem;
+        color: #495057;
+        line-height: 1.5;
+      }
+      .error-message {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 0.75rem 1rem;
+        border-radius: 6px;
+        margin-top: 1rem;
+        border-left: 4px solid #dc3545;
+        display: none;
+      }
+      .btn-pay {
+        background: linear-gradient(135deg, #CE2029 0%, #b01d25 100%);
+        border: none;
+        color: white;
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        width: 100%;
+        margin-top: 1.5rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(206, 32, 41, 0.3);
+      }
+      .btn-pay:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(206, 32, 41, 0.4);
+        background: linear-gradient(135deg, #b01d25 0%, #9a1a20 100%);
+      }
+      .btn-pay:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .btn-apply-promo {
+        background: #10294B;
+        border: none;
+        color: white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 6px;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+      .btn-apply-promo:hover {
+        background: #0d1f3a;
+        transform: translateY(-1px);
+      }
+      @media (max-width: 768px) {
+        body {
+          padding: 1rem 0;
+        }
+        .product-header h3 {
+          font-size: 1.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="checkout-container">
+        <div class="product-card">
+          <div class="product-header">
+            <h3><i class="fas fa-shopping-cart me-2"></i> Récapitulatif de votre commande</h3>
+          </div>
+          
+          <div class="info-section">
+            <div class="info-label">Produit sélectionné</div>
+            <div class="info-value" id="product-title">Chargement...</div>
+          </div>
+          
+          <div class="info-section">
+            <div class="info-label">Prix</div>
+            <div class="price-value" id="price">-</div>
+          </div>
+          
+          <div class="info-section">
+            <div class="info-label">Description</div>
+            <div class="info-value" id="description">-</div>
+          </div>
+          
+          <div class="info-section">
+            <div class="info-label">Avantages</div>
+            <div class="info-value" id="avantage">-</div>
+          </div>
+          
+          <div class="promo-section">
+            <div class="info-label">Code promo</div>
+            <div class="promo-input-group">
+              <input type="text" 
+                     class="form-control" 
+                     id="promoCode" 
+                     placeholder="Entrez votre code promo"
+                     maxlength="20">
+              <button class="btn btn-apply-promo" id="applyPromoCode">
+                <i class="fas fa-tag me-2"></i>Appliquer
+              </button>
+            </div>
+            <div class="promo-status" id="promoCodeStatus"></div>
+          </div>
+          
+          <div class="checkbox-section">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="acceptConditions" required>
+              <label class="form-check-label" for="acceptConditions">
+                J'ai pris connaissance que mes données personnelles ne seront jamais transmises à des tiers. Mes coordonnées seront utilisées uniquement par Le Repasseur dans le cadre de la relation commerciale.
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="acceptCondi" required>
+              <label class="form-check-label" for="acceptCondi">
+                En validant mon achat, je confirme avoir pris connaissance des présentes Conditions générales de vente.
+              </label>
+            </div>
+          </div>
+          
+          <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-circle me-2"></i>
+            <span id="errorText">Veuillez accepter les conditions générales pour continuer.</span>
+          </div>
+          
+          <button id="confirm" class="btn btn-pay" disabled>
+            <i class="fas fa-lock me-2"></i> Accepter et payer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script>
+      // Configuration Firebase
+      var firebaseConfig = {
+        apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+        authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+        projectId: "repasseurflutter-7fc37",
+        storageBucket: "repasseurflutter-7fc37.appspot.com",
+        messagingSenderId: "348979158571",
+        appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+        measurementId: "G-CWPDXBH4LT"
+      };
+      
+      // Initialiser Firebase
+      firebase.initializeApp(firebaseConfig);
+      var db = firebase.firestore();
+      
+      // Variables globales
+      var originalPrice = 0;
+      var currentPrice = 0;
+      var productId = null;
+      var promoApplied = false;
+      
+      // ✅ CORRECTION: Récupérer les paramètres de l'URL
+      var urlParams = new URLSearchParams(window.location.search);
+      productId = urlParams.get('id');
+      
+      // Récupérer les paramètres supplémentaires de l'URL (fallback)
+      var description = urlParams.get('description');
+      var avantage = urlParams.get('avantage');
+      var prix = urlParams.get('prix');
+      
+      // ✅ CORRECTION: Fonction pour charger les données du produit
+      function loadProductData() {
+        if (!productId) {
+          console.error('Product ID manquant');
+          showError('Erreur: ID produit manquant');
+          return;
+        }
+        
+        // Afficher les données depuis l'URL en attendant
+        if (prix) {
+          document.getElementById('price').textContent = prix + ' €';
+          originalPrice = parseFloat(prix);
+          currentPrice = originalPrice;
+        }
+        if (description) {
+          document.getElementById('description').textContent = description;
+        }
+        if (avantage) {
+          document.getElementById('avantage').textContent = avantage;
+        }
+        
+        // Récupérer les données complètes depuis Firestore
+        db.collection('produits').doc(productId).get()
+          .then(function(doc) {
+            if (doc.exists) {
+              var productDetails = doc.data();
+              
+              // Afficher les détails du produit
+              document.getElementById('product-title').textContent = productDetails.nom || 'Produit';
+              document.getElementById('price').textContent = (productDetails.prix || originalPrice) + ' €';
+              document.getElementById('description').textContent = productDetails.description || description || 'Aucune description';
+              document.getElementById('avantage').textContent = productDetails.avantage || avantage || 'Aucun avantage spécifié';
+              
+              // Mettre à jour le prix original
+              originalPrice = parseFloat(productDetails.prix || prix || 0);
+              currentPrice = originalPrice;
+              
+            } else {
+              console.warn('Produit non trouvé dans Firestore, utilisation des données URL');
+              if (urlParams.get('title')) {
+                document.getElementById('product-title').textContent = urlParams.get('title');
+              }
+            }
+          })
+          .catch(function(error) {
+            console.error('Erreur récupération produit:', error);
+            showError('Erreur lors du chargement des données du produit');
+          });
+      }
+      
+      // Charger les données au chargement de la page
+      loadProductData();
+      
+      // ✅ CORRECTION: Gestion du code promo améliorée
+      document.getElementById('applyPromoCode').addEventListener('click', function() {
+        var promoCode = document.getElementById('promoCode').value.trim().toUpperCase();
+        var promoCodeStatus = document.getElementById('promoCodeStatus');
+        var priceElement = document.getElementById('price');
+        
+        if (!promoCode) {
+          promoCodeStatus.textContent = 'Veuillez entrer un code promo';
+          promoCodeStatus.className = 'promo-status error';
+          return;
+        }
+        
+        // Vérifier si l'utilisateur est connecté
+        firebase.auth().onAuthStateChanged(function(user) {
+          if (!user) {
+            promoCodeStatus.textContent = 'Vous devez être connecté pour utiliser un code promo';
+            promoCodeStatus.className = 'promo-status error';
+            return;
+          }
+          
+          var userId = user.uid;
+          var usersRef = db.collection('users');
+          
+          // Récupérer les informations de l'utilisateur connecté
+          usersRef.doc(userId).get()
+            .then(function(doc) {
+              if (!doc.exists) {
+                promoCodeStatus.textContent = 'Erreur: utilisateur non trouvé';
+                promoCodeStatus.className = 'promo-status error';
+                return;
+              }
+              
+              var currentUser = doc.data();
+              
+              // Vérifier si le code promo appartient à l'utilisateur connecté
+              if (currentUser.code && currentUser.code.toUpperCase() === promoCode) {
+                promoCodeStatus.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i> Vous ne pouvez pas utiliser votre propre code promo.';
+                promoCodeStatus.className = 'promo-status error';
+                promoApplied = false;
+                return;
+              }
+              
+              // Rechercher un utilisateur avec le code promo
+              usersRef.where('code', '==', promoCode).get()
+                .then(function(querySnapshot) {
+                  if (!querySnapshot.empty) {
+                    // Code promo valide - appliquer réduction de 10%
+                    currentPrice = originalPrice * 0.9;
+                    priceElement.textContent = currentPrice.toFixed(2) + ' €';
+                    priceElement.style.color = '#28a745';
+                    
+                    promoCodeStatus.innerHTML = '<i class="fas fa-check-circle me-2"></i> Code promo de 10% appliqué avec succès !';
+                    promoCodeStatus.className = 'promo-status success';
+                    promoApplied = true;
+                    
+                    // Désactiver le champ et le bouton
+                    document.getElementById('promoCode').disabled = true;
+                    document.getElementById('applyPromoCode').disabled = true;
+                  } else {
+                    promoCodeStatus.innerHTML = '<i class="fas fa-times-circle me-2"></i> Code promo invalide ou expiré.';
+                    promoCodeStatus.className = 'promo-status error';
+                    promoApplied = false;
+                  }
+                })
+                .catch(function(error) {
+                  console.error('Erreur recherche code promo:', error);
+                  promoCodeStatus.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i> Erreur lors de la vérification du code promo.';
+                  promoCodeStatus.className = 'promo-status error';
+                });
+            })
+            .catch(function(error) {
+              console.error('Erreur récupération utilisateur:', error);
+              promoCodeStatus.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i> Erreur lors de la vérification.';
+              promoCodeStatus.className = 'promo-status error';
+            });
+        });
+      });
+      
+      // ✅ CORRECTION: Fonction pour afficher les erreurs
+      function showError(message) {
+        var errorDiv = document.getElementById('errorMessage');
+        var errorText = document.getElementById('errorText');
+        errorText.textContent = message;
+        errorDiv.style.display = 'block';
+        setTimeout(function() {
+          errorDiv.style.display = 'none';
+        }, 5000);
+      }
+      
+      // ✅ CORRECTION: Activer/désactiver le bouton selon les checkboxes
+      function updatePayButton() {
+        var acceptConditions = document.getElementById('acceptConditions').checked;
+        var acceptCondi = document.getElementById('acceptCondi').checked;
+        var confirmButton = document.getElementById('confirm');
+        
+        if (acceptConditions && acceptCondi) {
+          confirmButton.disabled = false;
+          document.getElementById('errorMessage').style.display = 'none';
+        } else {
+          confirmButton.disabled = true;
+        }
+      }
+      
+      document.getElementById('acceptConditions').addEventListener('change', updatePayButton);
+      document.getElementById('acceptCondi').addEventListener('change', updatePayButton);
+
+      // ✅ CORRECTION: Gestion du bouton de paiement améliorée
+      document.getElementById('confirm').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        var acceptConditions = document.getElementById('acceptConditions').checked;
+        var acceptCondi = document.getElementById('acceptCondi').checked;
+        var errorMessage = document.getElementById('errorMessage');
+        var errorText = document.getElementById('errorText');
+
+        if (!acceptConditions || !acceptCondi) {
+          errorText.textContent = 'Veuillez accepter les conditions générales et la politique de confidentialité pour continuer.';
+          errorMessage.style.display = 'block';
+          return;
+        }
+
+        // Vérifier que l'utilisateur est connecté
+        var user = firebase.auth().currentUser;
+        if (!user) {
+          errorText.textContent = 'Vous devez être connecté pour effectuer un achat.';
+          errorMessage.style.display = 'block';
+          window.location.href = '/sign-in/index.html';
+          return;
+        }
+
+        // Désactiver le bouton pendant le traitement
+        var confirmButton = document.getElementById('confirm');
+        confirmButton.disabled = true;
+        confirmButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Traitement en cours...';
+
+        // Récupérer les informations de la commande
+        var priceText = document.getElementById('price').textContent.replace(' €', '').trim();
+        var amount = promoApplied ? currentPrice : originalPrice;
+        var description = document.getElementById('description').textContent;
+        var title = document.getElementById('product-title').textContent;
+        var email = user.email;
+
+        // ✅ CORRECTION: Inclure l'ID du produit dans l'URL
+        var paymentUrl = 'paymentProduit.html?amount=' + encodeURIComponent(amount) 
+          + '&description=' + encodeURIComponent(description) 
+          + '&email=' + encodeURIComponent(email)
+          + '&title=' + encodeURIComponent(title)
+          + '&id=' + encodeURIComponent(productId);
+        
+        if (promoApplied) {
+          paymentUrl += '&promoApplied=true&originalPrice=' + encodeURIComponent(originalPrice);
+        }
+
+        // Rediriger vers la page de paiement
+        window.location.href = paymentUrl;
+      });
+    
+    </script>
+  </body>
+</html>

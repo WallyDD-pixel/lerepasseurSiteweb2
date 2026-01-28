@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - Gestion Complète</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-storage.js"></script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen flex flex-col md:flex-row">
+        <!-- Sidebar -->
+        <div id="sidebar" class="bg-gray-800 text-white w-64 space-y-6 py-7 px-2 absolute inset-y-0 left-0 transform -translate-x-full md:relative md:translate-x-0 transition duration-200 ease-in-out z-50">
+            <div class="flex items-center space-x-2 px-4 mb-6">
+                <i class="fas fa-shield-alt text-2xl"></i>
+                <span class="text-2xl font-semibold">Le repasseur Admin</span>
+            </div>
+
+            <nav class="space-y-2">
+                <div class="px-4 py-2">
+                    <h3 class="text-xs uppercase text-gray-500 font-semibold">Abonnements</h3>
+                    <a href="#subscription-cards" data-section="subscription-cards" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-crown"></i>
+                            <span>Afficher les abonnements</span>
+                        </div>
+                    </a>
+                    <a href="#add-subscription" data-section="add-subscription" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Ajouter un abonnement</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="px-4 py-2">
+                    <h3 class="text-xs uppercase text-gray-500 font-semibold">Produits</h3>
+                    <a href="#product-cards" data-section="product-cards" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-store"></i>
+                            <span>Afficher les produits</span>
+                        </div>
+                    </a>
+                    <a href="#add-product" data-section="add-product" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Ajouter un produit</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="px-4 py-2">
+                    <h3 class="text-xs uppercase text-gray-500 font-semibold">Gestion</h3>
+                    <a href="#availability" data-section="availability" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Disponibilités</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="px-4 py-2">
+                    <h3 class="text-xs uppercase text-gray-500 font-semibold">Utilisateurs</h3>
+                    <a href="#users" data-section="users" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-users"></i>
+                            <span>Liste des utilisateurs</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="px-4 py-2">
+                    <h3 class="text-xs uppercase text-gray-500 font-semibold">Réservations</h3>
+                    <a href="#reservations" data-section="reservations" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Demandes de réservation</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="px-4 py-2">
+                    <h3 class="text-xs uppercase text-gray-500 font-semibold">Messages</h3>
+                    <a href="#messages" data-section="messages" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-envelope"></i>
+                            <span>Messages</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="px-4 py-2">
+                    <h3 class="text-xs uppercase text-gray-500 font-semibold">Marketing</h3>
+                    <a href="#promo-codes" data-section="promo-codes" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-tag"></i>
+                            <span>Codes Partenaires</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="px-4 py-2">
+                    <h3 class="text-xs uppercase text-gray-500 font-semibold">Service Client</h3>
+                    <a href="#resiliations" data-section="resiliations" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-user-minus"></i>
+                            <span>Gestion des résiliations</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="px-4 py-2">
+                    <h3 class="text-xs uppercase text-gray-500 font-semibold">Marketing</h3>
+                    <a href="#emails" data-section="emails" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-envelope"></i>
+                            <span>Gestion des emails</span>
+                        </div>
+                    </a>
+                </div>
+                <br>
+                <br>
+                 <!-- Bouton de déconnexion en bas de la sidebar -->
+                 <div class="absolute bottom-0 left-0 right-0 p-4">
+                    <button id="logoutButton" 
+                            class="w-full flex items-center justify-center space-x-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors duration-200">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Déconnexion</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Content -->
+        <div class="flex-1">
+            <!-- Top bar -->
+            <header class="bg-white shadow">
+                <div class="flex items-center justify-between px-4 py-3">
+                    <button id="menu-toggle" class="md:hidden p-2 rounded-md hover:bg-gray-100">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="flex items-center space-x-4">
+                        <span id="adminName">Admin</span>
+                        <img src="/api/placeholder/40/40" class="h-8 w-8 rounded-full" alt="Profile">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main content area -->
+            <main class="p-6" id="main-content"></main>
+        </div>
+    </div>
+
+
+    <script>
+        const menuButton = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        
+        // Un seul gestionnaire pour éviter le double toggle
+        menuButton.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+    </script>
+    <script>
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+            authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+            projectId: "repasseurflutter-7fc37",
+            storageBucket: "repasseurflutter-7fc37.appspot.com",
+            messagingSenderId: "348979158571",
+            appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+            measurementId: "G-CWPDXBH4LT"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const storage = firebase.storage();
+
+        // Vérifier l'état de l'authentification
+        firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+                console.log('Utilisateur authentifié:', user);
+            } else {
+                console.log('Utilisateur non authentifié');
+                // Rediriger vers la page de connexion ou afficher un message d'erreur
+            }
+        });
+        document.addEventListener('DOMContentLoaded', (event) => {
+            // Charger les messages depuis Firestore et les afficher dans le tableau
+            function loadMessages() {
+                const messagesTableBody = document.querySelector('#messagesTable tbody');
+                if (!messagesTableBody) {
+                    console.error('Element #messagesTable tbody not found');
+                    return;
+                }
+                db.collection('messages').get().then((querySnapshot) => {
+                    querySnapshot.forEach((doc) => {
+                        const message = doc.data();
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${message.name}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${message.prenom}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${message.email}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${message.telephone}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${message.message}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="text-indigo-600 hover:text-indigo-900">Voir</button>
+                            </td>
+                        `;
+                        messagesTableBody.appendChild(row);
+                    });
+                }).catch((error) => {
+                    console.error('Erreur lors de la récupération des messages:', error);
+                });
+            }
+
+            // Appeler la fonction pour charger les messages
+            loadMessages();
+        });
+
+        // Templates des sections
+        const sectionTemplates = {
+            users: `
+                <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-2xl font-semibold mb-4">Liste des Utilisateurs</h2>
+                <div class="mb-4 flex justify-between items-center">
+                    <input type="text" id="searchInput" placeholder="Rechercher un utilisateur..."
+                        class="w-64 px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500">
+                    <div class="flex space-x-2">
+                        <button class="bg-gray-100 px-3 py-2 rounded-md" id="filterBtn">Filtrer</button>
+                        <button class="bg-gray-100 px-3 py-2 rounded-md" id="exportBtn">Exporter</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table id="usersTable" class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-2 py-1 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100 w-24" onclick="sortTable(0)">
+                                    Nom
+                                    <span class="ml-1">↕️</span>
+                                </th>
+                                <th class="px-2 py-1 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100 w-24" onclick="sortTable(1)">
+                                    Prénom
+                                    <span class="ml-1">↕️</span>
+                                </th>
+                                <th class="px-2 py-1 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100 w-32" onclick="sortTable(2)">
+                                    Abonnement
+                                    <span class="ml-1">↕️</span>
+                                </th>
+                                <th class="px-2 py-1 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100 w-48" onclick="sortTable(3)">
+                                    Email
+                                    <span class="ml-1">↕️</span>
+                                </th>
+                                <th class="px-2 py-1 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100 w-32" onclick="sortTable(4)">
+                                    Téléphone
+                                    <span class="ml-1">↕️</span>
+                                </th>
+                                <th class="px-2 py-1 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100 w-48" onclick="sortTable(5)">
+                                    Adresse
+                                    <span class="ml-1">↕️</span>
+                                </th>
+                                <th class="px-2 py-1 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100 w-24" onclick="sortTable(6)">
+                                    Code Postal
+                                    <span class="ml-1">↕️</span>
+                                </th>
+                                <th class="px-2 py-1 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100 w-16" onclick="sortTable(7)">
+                                    Kg
+                                    <span class="ml-1">↕️</span>
+                                </th>
+                                <th class="px-2 py-1 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100 w-24" onclick="sortTable(8)">
+                                    Réservations
+                                    <span class="ml-1">↕️</span>
+                                </th>
+                                <th class="px-2 py-1 text-left text-xs font-medium text-gray-500 uppercase w-24">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-list" class="bg-white divide-y divide-gray-200">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            `,
+
+            'subscription-cards': `
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-semibold">Nos Abonnements</h2>
+                        
+                    </div>
+                    <div id="subscription-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Les cartes d'abonnements seront ajoutées ici -->
+                    </div>
+                </div>
+            `,
+            'availability': `
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-semibold">Gestion des Disponibilités</h2>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Calendrier -->
+                        <div class="bg-white rounded-lg shadow">
+                            <div id="calendar" class="p-4"></div>
+                        </div>
+
+                        <!-- Formulaire -->
+                        <div class="bg-white rounded-lg shadow p-4">
+                            <form id="updateAvailabilityForm" class="space-y-4">
+                                <div>
+                                    <label for="startTime" class="block text-sm font-medium text-gray-700 mb-2">
+                                        Heure de début
+                                    </label>
+                                    <input type="time" id="startTime" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                </div>
+
+                                <div>
+                                    <label for="endTime" class="block text-sm font-medium text-gray-700 mb-2">
+                                        Heure de fin
+                                    </label>
+                                    <input type="time" id="endTime" required
+                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                </div>
+
+                                <div class="flex space-x-3">
+                                    <button type="submit" 
+                                            class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200">
+                                        <i class="fas fa-save mr-2"></i>Mettre à jour
+                                    </button>
+                                    <button type="button" id="deleteAvailability"
+                                            class="flex-1 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors duration-200">
+                                        <i class="fas fa-trash-alt mr-2"></i>Supprimer
+                                    </button>
+                                </div>
+                            </form>
+
+                            <button id="saveAvailability" style="display: none"
+                                    class="w-full mt-4 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors duration-200">
+                                <i class="fas fa-check mr-2"></i>Enregistrer les modifications
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `,
+            'add-subscription': `
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-2xl font-semibold mb-6">Ajouter un Abonnement</h2>
+                    <form id="addSubscriptionForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nom de l'abonnement</label>
+                                <input type="text" id="nom" 
+                                    class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Nom de l'abonnement" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Prix mensuel (€)</label>
+                                <input type="number" id="prix" 
+                                    class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Prix" required>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Collectes</label>
+                                <input type="number" id="collectes" 
+                                    class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Collectes" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Kg</label>
+                                <input type="number" id="kg" 
+                                    class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                    placeholder="kg" required>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label for="interval" class="block text-sm font-medium text-gray-700 mb-2">
+                                Durée de l'abonnement (Interval)
+                            </label>
+                            <select id="interval" name="interval" 
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm 
+                                        focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                                        bg-white text-gray-900 appearance-none
+                                        cursor-pointer">
+                                <option value="day">Journalier</option>
+                                <option value="week">Hebdomadaire</option>
+                                <option value="month">Mensuel</option>
+                                <option value="year">Annuel</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                                <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                            <textarea id="description" rows="3" 
+                                    class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Description de l'abonnement" required></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                            <textarea id="description" rows="3" 
+                                    class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Description de l'abonnement" required></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Avantages</label>
+                            <textarea id="avantage" rows="3" 
+                                    class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Avantages de l'abonnement (séparés par des points)" required></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Image</label>
+                            <input type="file" id="image" 
+                                class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                accept="image/*" required>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3">
+                            <button type="button" onclick="window.history.back()"
+                                    class="px-4 py-2 rounded-lg border text-gray-700 hover:bg-gray-50 transition-colors duration-200">
+                                Annuler
+                            </button>
+                            <button type="button"
+                                    class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors duration-200"
+                                    onclick="ajouterAbonnement()">
+                                Ajouter l'abonnement
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `,
+            'add-product': `
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-2xl font-semibold mb-6">Ajouter un Produit</h2>
+                    <form id="addProductForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nom du produit</label>
+                                <input type="text" id="nomProduit" 
+                                    class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Nom du produit" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Prix (€)</label>
+                                <input type="number" id="prixProduit" 
+                                    class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Prix" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                            <textarea id="descriptionProduit" rows="3" 
+                                    class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Description du produit" required></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Avantages</label>
+                            <textarea id="avantageProduit" rows="3" 
+                                    class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Avantages du produit" required></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Image</label>
+                            <input type="file" id="imageProduit" 
+                                class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500"
+                                accept="image/*" required>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-3">
+                            <button type="button" onclick="window.history.back()"
+                                    class="px-4 py-2 rounded-lg border text-gray-700 hover:bg-gray-50 transition-colors duration-200">
+                                Annuler
+                            </button>
+                            <button type="submit"
+                                    class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors duration-200">
+                                Ajouter le produit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `,
+            'product-cards': `
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-semibold">Nos Produits</h2>
+                        
+                    </div>
+                    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Les cartes de produits seront ajoutées ici -->
+                    </div>
+                </div>
+            `,
+            messages: `
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-2xl font-semibold mb-4">Messages</h2>
+                    <div class="mb-4 flex justify-between items-center">
+                        <input type="text" id="searchMessage" placeholder="Rechercher un message..."
+                            class="w-64 px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500">
+                        <div class="flex space-x-2">
+                            <button class="bg-gray-100 px-3 py-2 rounded-md" id="filterMessageBtn">Filtrer</button>
+                            <button class="bg-gray-100 px-3 py-2 rounded-md" id="exportMessageBtn">Exporter</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table id="messagesTable" class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortMessagesTable(0)">
+                                        Nom
+                                        <span class="ml-1 sort-indicator">↕️</span>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortMessagesTable(1)">
+                                        Prénom
+                                        <span class="ml-1 sort-indicator">↕️</span>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortMessagesTable(2)">
+                                        Email
+                                        <span class="ml-1 sort-indicator">↕️</span>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortMessagesTable(3)">
+                                        Téléphone
+                                        <span class="ml-1 sort-indicator">↕️</span>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortMessagesTable(4)">
+                                        Message
+                                        <span class="ml-1 sort-indicator">↕️</span>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `,
+            'promo-codes': `
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-semibold">Codes Partenaires</h2>
+                        <a href="/creationCodePromo.html" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                            <i class="fas fa-plus mr-2"></i>Créer un code partenaire
+                        </a>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table id="promoTable" class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Poids</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Code</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Collectes</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <!-- Les données seront insérées ici -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `,
+            'resiliations': `
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-semibold">Demandes de Résiliation</h2>
+                        <div class="flex space-x-2">
+                            <input type="text" id="searchResiliation" placeholder="Rechercher..." 
+                                class="px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500">
+                            <button id="exportResiliationBtn" class="bg-gray-100 px-3 py-2 rounded-md hover:bg-gray-200">
+                                <i class="fas fa-download mr-2"></i>Exporter
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table id="resiliationTable" class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nom</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prénom</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Raison</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Message</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">État</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <!-- Les données seront insérées ici -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `,
+            'emails': `
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-semibold">Gestion des Emails</h2>
+                        <div class="flex space-x-3">
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-envelope mr-2"></i>
+                                Total: <span id="emailCount" class="ml-1 font-semibold">0</span>
+                            </div>
+                            <button id="exportEmailsBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                                <i class="fas fa-download mr-2"></i>Exporter
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex gap-4">
+                            <div class="flex-1">
+                                <input type="text" id="searchEmails" 
+                                    placeholder="Rechercher un email..." 
+                                    class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <select id="emailFilter" class="px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500">
+                                    <option value="all">Tous</option>
+                                    <option value="verified">Vérifiés</option>
+                                    <option value="unverified">Non vérifiés</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table id="emailTable" class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date d'ajout</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <!-- Les emails seront insérés ici -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `,
+            reservations: `
+                            <div class="bg-white rounded-lg shadow p-6">
+                            <h2 class="text-2xl font-semibold mb-4">Demandes de Réservation</h2>
+                            <div class="mb-4 flex justify-between items-center">
+                                <input type="text" id="searchReservation" placeholder="Rechercher une réservation..."
+                                    class="w-64 px-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500">
+                                <div class="flex space-x-2">
+                                    <button class="bg-gray-100 px-3 py-2 rounded-md" id="filterReservationBtn">Filtrer</button>
+                                    <button class="bg-gray-100 px-3 py-2 rounded-md" id="exportReservationBtn">Exporter</button>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table id="reservationsTable" class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(0, true)">
+                                                Heure Réservation
+                                                <span class="ml-1 sort-indicator">↕️</span>
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(1)">
+                                                Nom
+                                                <span class="ml-1 sort-indicator">↕️</span>
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(2)">
+                                                Prénom
+                                                <span class="ml-1 sort-indicator">↕️</span>
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(3)">
+                                                Date Réservation
+                                                
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(4)">
+                                                Date Retour
+                                                
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(5)">
+                                                Kg
+                                                <span class="ml-1 sort-indicator">↕️</span>
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(6)">
+                                                Code Postal
+                                                <span class="ml-1 sort-indicator">↕️</span>
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(7)">
+                                                Adresse
+                                                <span class="ml-1 sort-indicator">↕️</span>
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(8)">
+                                                Role
+                                                <span class="ml-1 sort-indicator">↕️</span>
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(9)">
+                                                État
+                                                <span class="ml-1 sort-indicator">↕️</span>
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(10)">
+                                                Téléphone
+                                                <span class="ml-1 sort-indicator">↕️</span>
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(11)">
+                                                Traitement
+                                                <span class="ml-1 sort-indicator">↕️</span>
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase cursor-pointer hover:bg-gray-100" onclick="sortReservationsTable(12)">
+                                                N° Commande
+                                                <span class="ml-1 sort-indicator">↕️</span>
+                                            </th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        `,
+            products: `
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-2xl font-semibold mb-4">Liste des Produits</h2>
+                    <div class="mb-4">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nom</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Prix</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Stock</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            `
+        };
+        
+        // Fonctions de chargement des données
+        const sectionLoaders = {
+            users: loadUsers,
+            subscriptions: loadSubscriptions,
+            products: loadProducts,
+            reservations: loadReservations,
+            'subscription-cards': loadSubscriptionCards,
+            'product-cards': loadProductCards,
+            'promo-codes': loadPromoCodes,
+            'resiliations': loadResiliations,
+            'emails': loadEmails,
+            'add-subscription': loadAddSubscription,
+            'add-product': loadAddProduct,
+            'availability': loadAvailability,
+        };
+        function logout() {
+            firebase.auth().signOut().then(() => {
+                console.log('Déconnexion réussie');
+                window.location.href = '/sign-in/index.html';
+            }).catch((error) => {
+                console.error('Erreur de déconnexion:', error);
+                alert('Une erreur est survenue lors de la déconnexion');
+            });
+        }
+       // Script pour gérer l'ouverture et la fermeture du menu burger
+       // Gestion du menu burger déjà déclarée plus haut (éviter doublon)
+
+        // Fermer le menu sur mobile quand on clique sur un lien
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 768) {
+                    document.getElementById('sidebar').classList.add('-translate-x-full');
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoutButton = document.getElementById('logoutButton');
+            
+            if (logoutButton) {
+                logoutButton.addEventListener('click', function() {
+                    // Vérifier si Firebase Auth est disponible
+                    if (firebase.auth) {
+                        firebase.auth().signOut()
+                            .then(() => {
+                                console.log('Déconnexion réussie');
+                                window.location.href = '/sign-in/index.html';
+                            })
+                            .catch((error) => {
+                                console.error('Erreur de déconnexion:', error);
+                                alert('Une erreur est survenue lors de la déconnexion');
+                            });
+                    } else {
+                        console.error('Firebase Auth n\'est pas initialisé');
+                        alert('Erreur: Firebase Auth n\'est pas initialisé');
+                    }
+                });
+            }
+
+            // Gestionnaire pour l'animation au survol
+            if (logoutButton) {
+                logoutButton.addEventListener('mouseover', () => {
+                    logoutButton.classList.add('shadow-lg', 'transform', 'scale-105');
+                });
+                
+                logoutButton.addEventListener('mouseout', () => {
+                    logoutButton.classList.remove('shadow-lg', 'transform', 'scale-105');
+                });
+            }
+        });
+        function logout() {
+            if (firebase.auth) {
+                firebase.auth().signOut()
+                    .then(() => {
+                        console.log('Déconnexion réussie');
+                        window.location.href = '/sign-in/index.html';
+                    })
+                    .catch((error) => {
+                        console.error('Erreur de déconnexion:', error);
+                        alert('Une erreur est survenue lors de la déconnexion');
+                    });
+            } else {
+                console.error('Firebase Auth n\'est pas initialisé');
+                alert('Erreur: Firebase Auth n\'est pas initialisé');
+            }
+        }
+        // Ajoutez ce loader dans sectionLoaders
+        function loadAvailability() {
+            // Ajouter les scripts nécessaires s'ils ne sont pas déjà présents
+            function loadScript(src) {
+                return new Promise((resolve, reject) => {
+                    if (document.querySelector(`script[src="${src}"]`)) {
+                        resolve();
+                        return;
+                    }
+                    const script = document.createElement('script');
+                    script.src = src;
+                    script.onload = resolve;
+                    script.onerror = reject;
+                    document.head.appendChild(script);
+                });
+            }
+
+            function loadStylesheet(href) {
+                return new Promise((resolve, reject) => {
+                    if (document.querySelector(`link[href="${href}"]`)) {
+                        resolve();
+                        return;
+                    }
+                    const link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = href;
+                    link.onload = resolve;
+                    link.onerror = reject;
+                    document.head.appendChild(link);
+                });
+            }
+
+            // Charger toutes les dépendances nécessaires
+            Promise.all([
+                loadScript('https://code.jquery.com/jquery-3.3.1.min.js'),
+                loadScript('https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'),
+                loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.css'),
+                loadScript('https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.js'),
+                loadScript('https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/locale/fr.js')
+            ]).then(() => {
+                initializeCalendar();
+            });
+        }
+        
+
+        function initializeCalendar() {
+            let availabilityData = {};
+            let selectedEvents = [];
+
+            $('#calendar').fullCalendar({
+                locale: 'fr',
+                selectable: true,
+                selectHelper: true,
+                header: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'month,agendaWeek,agendaDay'
+                },
+                buttonText: {
+                    today: 'Aujourd\'hui',
+                    month: 'Mois',
+                    week: 'Semaine',
+                    day: 'Jour'
+                },
+                selectable: true,
+                selectHelper: true,
+                select: function(start, end) {
+                    $('#updateAvailabilityForm').show();
+                    $('#updateAvailabilityForm').off('submit').on('submit', function(e) {
+                        e.preventDefault();
+                        const startTime = $('#startTime').val();
+                        const endTime = $('#endTime').val();
+                        const date = moment(start).format('YYYY-MM-DD');
+                        const dayOfWeek = moment(start).format('dddd');
+
+                        // Validation des heures
+                        if (!moment(startTime, 'HH:mm', true).isValid() || 
+                            !moment(endTime, 'HH:mm', true).isValid()) {
+                            alert('Veuillez entrer les heures au format HH:mm.');
+                            return;
+                        }
+
+                        // Générer les intervalles de 30 minutes
+                        const intervals = generateIntervals(startTime, endTime);
+
+                        // Mettre à jour les données de disponibilité
+                        if (!availabilityData[date]) {
+                            availabilityData[date] = {};
+                        }
+                        availabilityData[date][dayOfWeek] = { intervals: intervals };
+
+                        // Créer les événements dans le calendrier
+                        const events = intervals.map(interval => ({
+                            title: `${interval}`,
+                            start: moment(`${date} ${interval}`, 'YYYY-MM-DD HH:mm').toISOString(),
+                            allDay: false,
+                            color: '#3B82F6', // Bleu Tailwind
+                        }));
+
+                        $('#calendar').fullCalendar('renderEvents', events, true);
+                        $('#calendar').fullCalendar('unselect');
+                        $('#saveAvailability').show();
+                    });
+                },
+                eventRender: function(event, element) {
+                    const startTime = moment(event.start).add(1, 'hours').format('HH:mm');
+                    element.find('.fc-content').html(`
+                        <div class="flex items-center justify-between px-2 py-1">
+                            <span class="text-sm font-medium">${startTime}</span>
+                        </div>
+                    `);
+                },
+                eventClick: function(event, element) {
+                    if (selectedEvents.includes(event._id)) {
+                        selectedEvents = selectedEvents.filter(id => id !== event._id);
+                        $(this).removeClass('selected-event');
+                    } else {
+                        selectedEvents.push(event._id);
+                        $(this).addClass('selected-event');
+                    }
+                }
+            });
+
+            // Charger les disponibilités existantes depuis Firestore
+            const userId = 'availability';
+            db.collection('availability').doc(userId).get()
+                .then((doc) => {
+                    if (doc.exists) {
+                        const data = doc.data().availability;
+                        availabilityData = data;
+                        
+                        Object.keys(data).forEach(date => {
+                            Object.keys(data[date]).forEach(day => {
+                                const events = data[date][day].intervals.map(interval => ({
+                                    title: `${interval}`,
+                                    start: moment(`${date} ${interval}`, 'YYYY-MM-DD HH:mm').toISOString(),
+                                    allDay: false,
+                                    color: '#3B82F6',
+                                }));
+                                $('#calendar').fullCalendar('renderEvents', events, true);
+                            });
+                        });
+                    }
+                }).catch(error => {
+                    console.error("Erreur lors du chargement des disponibilités:", error);
+                });
+
+            // Gérer la suppression des disponibilités
+            $('#deleteAvailability').on('click', function() {
+                if (selectedEvents.length === 0) {
+                    alert('Veuillez sélectionner des disponibilités à supprimer.');
+                    return;
+                }
+
+                if (confirm('Êtes-vous sûr de vouloir supprimer les disponibilités sélectionnées ?')) {
+                    selectedEvents.forEach(eventId => {
+                        const event = $('#calendar').fullCalendar('clientEvents', eventId)[0];
+                        const date = moment(event.start).format('YYYY-MM-DD');
+                        const dayOfWeek = moment(event.start).format('dddd');
+
+                        $('#calendar').fullCalendar('removeEvents', eventId);
+
+                        if (availabilityData[date] && availabilityData[date][dayOfWeek]) {
+                            availabilityData[date][dayOfWeek].intervals = availabilityData[date][dayOfWeek].intervals.filter(interval => {
+                                return moment(`${date} ${interval}`, 'YYYY-MM-DD HH:mm').toISOString() !== event.start.toISOString();
+                            });
+
+                            if (availabilityData[date][dayOfWeek].intervals.length === 0) {
+                                delete availabilityData[date][dayOfWeek];
+                                if (Object.keys(availabilityData[date]).length === 0) {
+                                    delete availabilityData[date];
+                                }
+                            }
+                        }
+                    });
+
+                    selectedEvents = [];
+                    $('#saveAvailability').show();
+                }
+            });
+
+            // Gérer la sauvegarde des disponibilités
+            $('#saveAvailability').on('click', function() {
+                db.collection('availability').doc(userId).set({
+                    availability: availabilityData
+                }, { merge: false })
+                .then(() => {
+                    alert('Disponibilités enregistrées avec succès');
+                    $('#saveAvailability').hide();
+                })
+                .catch(error => {
+                    console.error("Erreur lors de l'enregistrement:", error);
+                    alert("Une erreur est survenue lors de l'enregistrement");
+                });
+            });
+
+            // Fonction utilitaire pour générer les intervalles
+            function generateIntervals(startTime, endTime) {
+                let intervals = [];
+                let start = moment(startTime, 'HH:mm');
+                let end = moment(endTime, 'HH:mm');
+                
+                while (start < end) {
+                    intervals.push(start.format('HH:mm'));
+                    start.add(30, 'minutes');
+                }
+                
+                return intervals;
+            }
+
+            // Ajouter des styles personnalisés
+            $('<style>')
+                .text(`
+                    .selected-event {
+                        border: 2px solid #EF4444 !important;
+                    }
+                    .fc-event {
+                        @apply rounded-lg shadow-sm cursor-pointer transition-all duration-200;
+                    }
+                    .fc-event:hover {
+                        @apply shadow-md transform scale-105;
+                    }
+                `)
+                .appendTo('head');
+        }
+        // Modifiez vos fonctions d'ajout pour inclure des retours visuels
+        // Fonction pour ajouter un abonnement
+        function ajouterAbonnement() {
+            // Afficher un indicateur de chargement
+            const submitBtn = document.querySelector('#addSubscriptionForm button[type="button"]');
+            if (!submitBtn) {
+                console.error('Bouton de soumission non trouvé');
+                return;
+            }
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Ajout en cours...';
+            submitBtn.disabled = true;
+
+            const nom = document.getElementById('nom').value;
+            const prix = document.getElementById('prix').value;
+            const description = document.getElementById('description').value;
+            const avantage = document.getElementById('avantage').value;
+            var interval = document.getElementById('interval').value;
+            const imageFile = document.getElementById('image').files[0];
+            const collectes = parseInt(document.getElementById('collectes').value, 10);
+            const kg = parseInt(document.getElementById('kg').value, 10);
+
+            console.log("Nom:", nom);
+            console.log("Prix:", prix);
+            console.log("Description:", description);
+            console.log("Avantage:", avantage);
+            console.log("Interval:", interval);
+            console.log("Image File:", imageFile);
+            console.log("Collectes:", collectes);
+            console.log("Kg:", kg);
+
+            if (!imageFile) {
+                alert('Veuillez sélectionner une image');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                return;
+            }
+
+            const storageRef = storage.ref();
+            const imageRef = storageRef.child(`images/abonnements/${Date.now()}_${imageFile.name}`);
+
+            imageRef.put(imageFile).then((snapshot) => {
+                return imageRef.getDownloadURL();
+            }).then((url) => {
+                return db.collection('abonnements').add({
+                    nom: nom,
+                    prix: parseFloat(prix),
+                    description: description,
+                    avantage: avantage,
+                    image: url,
+                    dateCreation: new Date(),
+                    collectes: collectes,
+                    kg: kg,
+                    interval: interval,
+                });
+            }).then(() => {
+                alert('Abonnement ajouté avec succès');
+                window.location.hash = '#subscription-cards';
+            }).catch((error) => {
+                console.error('Erreur:', error);
+                alert('Erreur lors de l\'ajout de l\'abonnement');
+            }).finally(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+
+        function loadAddSubscription() {
+            const form = document.getElementById('addSubscriptionForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                ajouterAbonnement();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', loadAddSubscription);
+        function ajouterProduit() {
+            // Afficher un indicateur de chargement
+            const submitBtn = document.querySelector('#addProductForm button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Ajout en cours...';
+            submitBtn.disabled = true;
+
+            const nom = document.getElementById('nomProduit').value;
+            const prix = document.getElementById('prixProduit').value;
+            const description = document.getElementById('descriptionProduit').value;
+            const avantage = document.getElementById('avantageProduit').value;
+            const imageFile = document.getElementById('imageProduit').files[0];
+
+            if (!imageFile) {
+                alert('Veuillez sélectionner une image');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                return;
+            }
+
+            const storageRef = firebase.storage().ref();
+            const imageRef = storageRef.child(`images/produits/${Date.now()}_${imageFile.name}`);
+
+            imageRef.put(imageFile).then((snapshot) => {
+                return imageRef.getDownloadURL();
+            }).then((url) => {
+                return firebase.firestore().collection('produits').add({
+                    nom: nom,
+                    prix: parseFloat(prix),
+                    description: description,
+                    avantage: avantage,
+                    image: url,
+                    dateCreation: new Date()
+                });
+            }).then(() => {
+                alert('Produit ajouté avec succès');
+                window.location.hash = '#product-cards';
+            }).catch((error) => {
+                console.error('Erreur:', error);
+                alert('Erreur lors de l\'ajout du produit');
+            }).finally(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+        // Ajoutez ces fonctions de chargement
+        function loadAddSubscription() {
+            const form = document.getElementById('addSubscriptionForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                ajouterAbonnement();
+            });
+        }
+        function loadAddProduct() {
+            const form = document.getElementById('addProductForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                ajouterProduit();
+            });
+        }
+        // Fonctions de gestion des emails
+        function verifyEmail(emailId) {
+            db.collection('Emails').doc(emailId).update({
+                verified: true,
+                verificationDate: new Date()
+            })
+            .then(() => {
+                loadEmails();
+            })
+            .catch((error) => {
+                console.error("Erreur lors de la vérification:", error);
+                alert("Erreur lors de la vérification de l'email");
+            });
+        }
+        // Ajoutez les gestionnaires d'événements
+        document.addEventListener('DOMContentLoaded', () => {
+            // Recherche d'emails
+            document.getElementById('searchEmails')?.addEventListener('input', function() {
+                const searchText = this.value.toLowerCase();
+                const rows = document.querySelectorAll('#emailTable tbody tr');
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = text.includes(searchText) ? '' : 'none';
+                });
+            });
+
+            // Export des emails
+            document.getElementById('exportEmailsBtn')?.addEventListener('click', exportEmails);
+
+            // Filtre des emails
+            document.getElementById('emailFilter')?.addEventListener('change', function() {
+                const filter = this.value;
+                const rows = document.querySelectorAll('#emailTable tbody tr');
+                rows.forEach(row => {
+                    if (filter === 'all') {
+                        row.style.display = '';
+                        return;
+                    }
+                    const isVerified = row.querySelector('.bg-green-100') !== null;
+                    row.style.display = 
+                        (filter === 'verified' && isVerified) || 
+                        (filter === 'unverified' && !isVerified) 
+                            ? '' : 'none';
+                });
+            });
+        });
+        function deleteEmail(emailId) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet email ?')) {
+                db.collection('Emails').doc(emailId).delete()
+                    .then(() => {
+                        loadEmails();
+                    })
+                    .catch((error) => {
+                        console.error("Erreur lors de la suppression:", error);
+                        alert("Erreur lors de la suppression de l'email");
+                    });
+            }
+        }
+        function exportEmails() {
+            db.collection("Emails").get().then((querySnapshot) => {
+                const emails = querySnapshot.docs.map(doc => {
+                    const data = doc.data();
+                    return {
+                        email: data.email,
+                        status: data.verified ? 'Vérifié' : 'Non vérifié',
+                        dateAjout: data.dateAjout ? new Date(data.dateAjout.seconds * 1000).toLocaleDateString('fr-FR') : 'N/A'
+                    };
+                });
+
+                const csvContent = [
+                    ['Email', 'Statut', 'Date d\'ajout'].join(','),
+                    ...emails.map(email => [
+                        email.email,
+                        email.status,
+                        email.dateAjout
+                    ].join(','))
+                ].join('\n');
+
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'emails_list.csv';
+                link.click();
+            });
+        }
+        // Ajoutez la fonction de chargement
+        function loadEmails() {
+            const tableBody = document.querySelector('#emailTable tbody');
+            tableBody.innerHTML = '';
+
+            db.collection("Emails").get().then((querySnapshot) => {
+                // Mettre à jour le compteur
+                document.getElementById('emailCount').textContent = querySnapshot.size;
+
+                if (querySnapshot.empty) {
+                    const emptyRow = document.createElement('tr');
+                    emptyRow.innerHTML = `
+                        <td colspan="4" class="px-6 py-4 text-center text-gray-500">
+                            Aucun email dans la liste
+                        </td>
+                    `;
+                    tableBody.appendChild(emptyRow);
+                    return;
+                }
+
+                querySnapshot.forEach((doc) => {
+                    const emailData = doc.data();
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-gray-50 transition-colors duration-200';
+                    
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-gray-400 mr-2"></i>
+                                <div class="text-sm font-medium text-gray-900">${emailData.email}</div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                ${emailData.verified ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                                ${emailData.verified ? 'Vérifié' : 'Non vérifié'}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">
+                                ${emailData.dateAjout ? new Date(emailData.dateAjout.seconds * 1000).toLocaleDateString('fr-FR') : 'N/A'}
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                            <button onclick="verifyEmail('${doc.id}')"
+                                    class="inline-flex items-center px-3 py-1 border border-transparent rounded-md
+                                    ${emailData.verified ? 
+                                    'text-gray-600 bg-gray-100 hover:bg-gray-200' : 
+                                    'text-white bg-green-600 hover:bg-green-700'} 
+                                    transition-colors duration-200">
+                                <i class="fas fa-check mr-2"></i>
+                                ${emailData.verified ? 'Vérifié' : 'Vérifier'}
+                            </button>
+                            <button onclick="deleteEmail('${doc.id}')"
+                                    class="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-red-600 hover:bg-red-700 transition-colors duration-200">
+                                <i class="fas fa-trash-alt mr-2"></i>Supprimer
+                            </button>
+                        </td>
+                    `;
+                    
+                    tableBody.appendChild(row);
+                });
+            }).catch(error => {
+                console.error("Erreur lors du chargement des emails:", error);
+                const errorRow = document.createElement('tr');
+                errorRow.innerHTML = `
+                    <td colspan="4" class="px-6 py-4 text-center text-red-500">
+                        Erreur lors du chargement des emails
+                    </td>
+                `;
+                tableBody.appendChild(errorRow);
+            });
+        }
+        // Ajoutez la fonction de chargement
+        function loadResiliations() {
+            const tableBody = document.querySelector('#resiliationTable tbody');
+            tableBody.innerHTML = '';
+
+            function convertTimestampToDate(timestamp) {
+                if (!timestamp) return 'N/A';
+                const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+                return new Intl.DateTimeFormat('fr-FR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }).format(date);
+            }
+
+            db.collection("resiliation").get().then((querySnapshot) => {
+                if (querySnapshot.empty) {
+                    const emptyRow = document.createElement('tr');
+                    emptyRow.innerHTML = `
+                        <td colspan="8" class="px-6 py-4 text-center text-gray-500">
+                            Aucune demande de résiliation
+                        </td>
+                    `;
+                    tableBody.appendChild(emptyRow);
+                    return;
+                }
+
+                querySnapshot.forEach((doc) => {
+                    const resiliationData = doc.data();
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-gray-50 transition-colors duration-200';
+                    
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${convertTimestampToDate(resiliationData.date)}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900">${resiliationData.nom || '-'}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900">${resiliationData.prenom || '-'}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${resiliationData.email || '-'}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="text-sm text-gray-900">${resiliationData.raisonAnnulation || '-'}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="text-sm text-gray-900 max-w-xs truncate">
+                                ${resiliationData.message || '-'}
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                ${resiliationData.status === 'confirmed' ? 'bg-green-100 text-green-800' : 
+                                resiliationData.status === 'cancelled' ? 'bg-red-100 text-red-800' : 
+                                'bg-yellow-100 text-yellow-800'}">
+                                ${resiliationData.status === 'confirmed' ? 'Confirmée' : 
+                                resiliationData.status === 'cancelled' ? 'Annulée' : 
+                                'En attente'}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                            <button onclick="confirmResiliation('${doc.id}', '${resiliationData.userId}')"
+                                    class="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-green-600 hover:bg-green-700 transition-colors duration-200">
+                                Confirmer
+                            </button>
+                            <button onclick="cancelResiliation('${doc.id}')"
+                                    class="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-red-600 hover:bg-red-700 transition-colors duration-200">
+                                Annuler
+                            </button>
+                        </td>
+                    `;
+                    
+                    tableBody.appendChild(row);
+                });
+            }).catch(error => {
+                console.error("Erreur lors du chargement des résiliations:", error);
+                const errorRow = document.createElement('tr');
+                errorRow.innerHTML = `
+                    <td colspan="8" class="px-6 py-4 text-center text-red-500">
+                        Erreur lors du chargement des demandes de résiliation
+                    </td>
+                `;
+                tableBody.appendChild(errorRow);
+            });
+
+            // Gestionnaire de recherche
+            document.getElementById('searchResiliation')?.addEventListener('input', function() {
+                const searchText = this.value.toLowerCase();
+                const rows = document.querySelectorAll('#resiliationTable tbody tr');
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = text.includes(searchText) ? '' : 'none';
+                });
+            });
+        }
+        document.addEventListener('DOMContentLoaded', (event) => {
+            // Charger les messages depuis Firestore et les afficher dans le tableau
+            function loadMessages() {
+                const messagesTableBody = document.querySelector('#messagesTable tbody');
+                if (!messagesTableBody) {
+                    console.error('Element #messagesTable tbody not found');
+                    return;
+                }
+                db.collection('messages').get().then((querySnapshot) => {
+                    querySnapshot.forEach((doc) => {
+                        const message = doc.data();
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${message.name}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${message.prenom}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${message.email}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${message.telephone}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${message.message}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button class="text-indigo-600 hover:text-indigo-900">Voir</button>
+                            </td>
+                        `;
+                        messagesTableBody.appendChild(row);
+                    });
+                }).catch((error) => {
+                    console.error('Erreur lors de la récupération des messages:', error);
+                });
+            }
+
+            // Appeler la fonction pour charger les messages
+            loadMessages();
+        });
+        // Fonctions de gestion des résiliations
+        function confirmResiliation(resiliationId, userId) {
+            if (confirm('Êtes-vous sûr de vouloir confirmer cette résiliation ?')) {
+                db.collection('resiliation').doc(resiliationId).update({
+                    status: 'confirmed',
+                    confirmationDate: new Date()
+                })
+                .then(() => {
+                    // Mettre à jour le statut de l'utilisateur si nécessaire
+                    return db.collection('users').doc(userId).update({
+                        status: 'inactive'
+                    });
+                })
+                .then(() => {
+                    loadResiliations();
+                })
+                .catch((error) => {
+                    console.error("Erreur lors de la confirmation:", error);
+                    alert("Erreur lors de la confirmation de la résiliation");
+                });
+            }
+        }
+        function cancelResiliation(resiliationId) {
+            if (confirm('Êtes-vous sûr de vouloir annuler cette résiliation ?')) {
+                db.collection('resiliation').doc(resiliationId).update({
+                    status: 'cancelled',
+                    cancellationDate: new Date()
+                })
+                .then(() => {
+                    loadResiliations();
+                })
+                .catch((error) => {
+                    console.error("Erreur lors de l'annulation:", error);
+                    alert("Erreur lors de l'annulation de la résiliation");
+                });
+            }
+        }
+        function loadProductCards() {
+            const productGrid = document.getElementById('product-grid');
+            productGrid.innerHTML = '';
+
+            db.collection("produits").get().then((querySnapshot) => {
+                querySnapshot.forEach((doc) => {
+                    const produit = doc.data();
+                    
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:scale-105';
+                    
+                    const imageUrl = produit.image || '/api/placeholder/400/200';
+                    
+                    card.innerHTML = `
+                        <div class="relative">
+                            <img src="${imageUrl}" 
+                                alt="Image ${produit.nom}" 
+                                class="w-full h-48 object-cover"
+                                onerror="this.src='/api/placeholder/400/200'">
+                            
+                            <div class="absolute top-0 right-0 bg-blue-600 text-white px-4 py-2 rounded-bl-xl font-bold">
+                                ${produit.prix}€
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="border-b pb-4">
+                                <h3 class="text-xl font-bold text-gray-900">${produit.nom}</h3>
+                                <div class="mt-2 text-sm text-gray-500">
+                                    ${produit.description || 'Aucune description disponible'}
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <h4 class="font-semibold text-gray-900 mb-2">Avantages :</h4>
+                                <ul class="space-y-2 text-gray-600">
+                                    ${formatAvantages(produit.avantage)}
+                                </ul>
+                            </div>
+
+                            
+
+                            <div class="mt-6 flex space-x-4">
+                                <button onclick="modifierProduit('${doc.id}')"
+                                        class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                                    <i class="fas fa-edit mr-2"></i>Modifier
+                                </button>
+                                <button onclick="supprimerProduit('${doc.id}')"
+                                        class="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                                    <i class="fas fa-trash-alt mr-2"></i>Supprimer
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    productGrid.appendChild(card);
+                });
+            }).catch((error) => {
+                console.error("Erreur lors du chargement des produits:", error);
+            });
+
+            // Gestionnaire pour le bouton d'ajout
+            document.getElementById('addNewProductBtn')?.addEventListener('click', () => {
+                window.location.href = '/ajouter-produit.html';
+            });
+        }
+        
+        // Ajoutez la fonction de chargement
+        function loadPromoCodes() {
+            const tableBody = document.querySelector('#promoTable tbody');
+            tableBody.innerHTML = '';
+
+            db.collection("Promo").get().then((querySnapshot) => {
+                if (querySnapshot.empty) {
+                    const emptyRow = document.createElement('tr');
+                    emptyRow.innerHTML = `
+                        <td colspan="4" class="px-6 py-4 text-center text-gray-500">
+                            Aucun code partenaire disponible
+                        </td>
+                    `;
+                    tableBody.appendChild(emptyRow);
+                    return;
+                }
+
+                querySnapshot.forEach((doc) => {
+                    const promoData = doc.data();
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-gray-50 transition-colors duration-200';
+                    
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${promoData.poids || '0'} kg</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-3 py-1 inline-flex text-sm leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                ${promoData.code || 'N/A'}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${promoData.collectes || '0'}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-3">
+                            <a href="/codepromo.html?id=${doc.id}" 
+                            class="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors duration-200">
+                                <i class="fas fa-edit mr-2"></i>Modifier
+                            </a>
+                            <button onclick="deletePromoCode('${doc.id}')"
+                                    class="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-red-600 hover:bg-red-700 transition-colors duration-200">
+                                <i class="fas fa-trash-alt mr-2"></i>Supprimer
+                            </button>
+                        </td>
+                    `;
+                    
+                    tableBody.appendChild(row);
+                });
+            }).catch(error => {
+                console.error("Erreur lors du chargement des codes partenaire:", error);
+                const errorRow = document.createElement('tr');
+                errorRow.innerHTML = `
+                    <td colspan="4" class="px-6 py-4 text-center text-red-500">
+                        Erreur lors du chargement des codes partenaire
+                    </td>
+                `;
+                tableBody.appendChild(errorRow);
+            });
+        }
+        function deletePromoCode(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce code partenaire ?')) {
+                db.collection('Promo').doc(id).delete()
+                    .then(() => {
+                        console.log("Code partenaire supprimé avec succès");
+                        loadPromoCodes(); // Recharger la liste
+                    })
+                    .catch((error) => {
+                        console.error("Erreur lors de la suppression:", error);
+                        alert("Erreur lors de la suppression du code partenaire");
+                    });
+            }
+        }
+        function modifierProduit(id) {
+            window.location.href = `/modifierProduit.html?id=${id}`;
+        }
+        function supprimerProduit(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')) {
+                db.collection("produits").doc(id).delete()
+                    .then(() => {
+                        console.log("Produit supprimé avec succès");
+                        loadProductCards();
+                    })
+                    .catch((error) => {
+                        console.error("Erreur lors de la suppression:", error);
+                        alert("Erreur lors de la suppression du produit");
+                    });
+            }
+        }
+        function formatDateTime(timestamp) {
+            if (!timestamp) return 'N/A';
+            const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+            return new Intl.DateTimeFormat('fr-FR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            }).format(date);
+        }
+        function formatAvantages(avantages) {
+            if (!avantages) return '';
+            const avantagesList = avantages.split(/[.•\n]/).filter(item => item.trim());
+            return avantagesList.map(avantage => 
+                `<li class="flex items-start">
+                    <span class="text-blue-600 mr-2">•</span>
+                    <span>${avantage.trim()}</span>
+                </li>`
+            ).join('');
+        }
+        // Fonction pour convertir une heure au format HH:mm en minutes depuis minuit
+        function timeToMinutes(timeStr) {
+            if (!timeStr) return 0;
+            const [hours, minutes] = timeStr.split(':').map(Number);
+            return hours * 60 + minutes;
+        }
+        // Fonction pour convertir une chaîne de date et heure au format DD/MM/YYYY HH:mm en objet Date
+        function parseDateTime(dateTimeStr) {
+            if (!dateTimeStr) return new Date(0);
+            const [datePart, timePart] = dateTimeStr.split(' ');
+            const [day, month, year] = datePart.split('/').map(Number);
+            const [hours, minutes] = timePart.split(':').map(Number);
+            return new Date(year, month - 1, day, hours, minutes);
+        }
+
+        function sortReservationsTable(columnIndex, isTimeColumn = false) {
+            const table = document.getElementById("reservationsTable");
+            if (!table) return;
+
+            const tbody = table.querySelector("tbody");
+            if (!tbody) return;
+
+            const rows = Array.from(tbody.getElementsByTagName("tr"));
+
+            // Initialiser la direction du tri si elle n'existe pas
+            if (!window.sortDirections) {
+                window.sortDirections = [];
+            }
+            if (!window.sortDirections[columnIndex]) {
+                window.sortDirections[columnIndex] = 'asc';
+            }
+
+            // Alterner la direction du tri
+            window.sortDirections[columnIndex] = window.sortDirections[columnIndex] === 'asc' ? 'desc' : 'asc';
+            const direction = window.sortDirections[columnIndex];
+
+            // Trier les lignes
+            rows.sort((a, b) => {
+                const aCell = a.cells[columnIndex];
+                const bCell = b.cells[columnIndex];
+
+                if (!aCell || !bCell) {
+                    return 0; // Si une des cellules n'existe pas, ne pas trier cette ligne
+                }
+
+                const aValue = aCell.textContent.trim();
+                const bValue = bCell.textContent.trim();
+
+                // Tri spécial pour l'heure de réservation
+                if (columnIndex === 0) {
+                    const aDate = parseDateTime(aValue);
+                    const bDate = parseDateTime(bValue);
+                    return direction === 'asc' ? aDate - bDate : bDate - aDate;
+                }
+
+                // Tri spécial pour les dates
+                if (columnIndex === 3 || columnIndex === 4) {
+                    const aDate = parseDateTime(aValue);
+                    const bDate = parseDateTime(bValue);
+                    return direction === 'asc' ? aDate - bDate : bDate - aDate;
+                }
+
+                // Tri numérique pour Kg et N° Commande
+                if (columnIndex === 5 || columnIndex === 12) {
+                    return direction === 'asc' 
+                        ? parseFloat(aValue || 0) - parseFloat(bValue || 0)
+                        : parseFloat(bValue || 0) - parseFloat(aValue || 0);
+                }
+
+                // Tri alphabétique pour les autres colonnes
+                return direction === 'asc'
+                    ? aValue.localeCompare(bValue, 'fr', { sensitivity: 'base' })
+                    : bValue.localeCompare(aValue, 'fr', { sensitivity: 'base' });
+            });
+
+            // Mettre à jour le tableau avec les lignes triées
+            while (tbody.firstChild) {
+                tbody.removeChild(tbody.firstChild);
+            }
+            rows.forEach(row => tbody.appendChild(row));
+
+            // Mettre à jour les indicateurs de tri
+            updateSortIndicators(columnIndex, direction);
+        }
+        function updateSortIndicators(activeIndex, direction) {
+            const headers = document.querySelectorAll('#reservationsTable th');
+            headers.forEach((header, index) => {
+                const indicator = header.querySelector('.sort-indicator');
+                if (indicator) {
+                    if (index === activeIndex) {
+                        indicator.textContent = direction === 'asc' ? '⬆️' : '⬇️';
+                    } else {
+                        indicator.textContent = '↕️';
+                    }
+                }
+            });
+        }
+
+
+        // Initialisation des écouteurs d'événements
+        document.addEventListener('DOMContentLoaded', () => {
+            const headers = document.querySelectorAll('#reservationsTable th');
+            headers.forEach((header, index) => {
+                if (index !== headers.length - 1) { // Exclure la colonne Actions
+                    header.addEventListener('click', () => {
+                        sortReservationsTable(index, index === 0);
+                    });
+                }
+            });
+        });
+
+        // Fonction pour remplir le tableau avec les données des réservations
+        function populateReservationsTable(reservations) {
+            const tbody = document.querySelector('#reservationsTable tbody');
+            tbody.innerHTML = '';
+            
+            reservations.forEach(reservation => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.heureReservation || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.nom || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.prenom || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.dateReservation || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.dateRetour || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.kg || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.codePostal || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.adressecollecte || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.role || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.etat || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.telephone || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.traitement || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${reservation.numeroCommande || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <button class="text-blue-600 hover:text-blue-800" onclick="editReservation('${reservation._id}')">Éditer</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            // Trier initialement par heure de réservation (plus récent en premier)
+            sortReservationsTable(0, true);
+        }
+
+        // Fonctions pour les actions (à implémenter selon vos besoins)
+        function editReservation(reservationId) {
+            // Implémentez votre logique d'édition
+            console.log('Éditer réservation:', reservationId);
+        }
+
+       
+
+        // Initialiser le tableau avec les données des réservations si disponibles
+        if (typeof reservations !== 'undefined') {
+            populateReservationsTable(reservations);
+        }
+        function loadSubscriptionCards() {
+            const subscriptionGrid = document.getElementById('subscription-grid');
+            subscriptionGrid.innerHTML = '';
+
+            db.collection("abonnements").get().then((querySnapshot) => {
+                querySnapshot.forEach((doc) => {
+                    const abonnement = doc.data();
+                    
+                    // Ignorer les abonnements spécifiques
+                    if (abonnement.nom === "Partenaire Resodil" || abonnement.nom === "aucun") {
+                        return;
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-xl shadow-lg overflow-hidden transform transition duration-300 hover:scale-105';
+                    
+                    const imageUrl = abonnement.image || '/api/placeholder/400/200';
+                    
+                    card.innerHTML = `
+                        <div class="relative">
+                            <img src="${imageUrl}" 
+                                alt="Image ${abonnement.nom}" 
+                                class="w-full h-48 object-cover"
+                                onerror="this.src='/api/placeholder/400/200'">
+                            
+                            <div class="absolute top-0 right-0 bg-blue-600 text-white px-4 py-2 rounded-bl-xl font-bold">
+                                ${abonnement.prix}€<span class="text-sm font-normal">/mois</span>
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="border-b pb-4">
+                                <h3 class="text-xl font-bold text-gray-900">${abonnement.nom}</h3>
+                                <div class="mt-2 text-sm text-gray-500">
+                                    ${abonnement.description || 'Aucune description disponible'}
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <h4 class="font-semibold text-gray-900 mb-2">Avantages :</h4>
+                                <ul class="space-y-2 text-gray-600">
+                                    ${formatAvantages(abonnement.avantage)}
+                                </ul>
+                            </div>
+
+                            <div class="mt-6 flex space-x-4">
+                                <button onclick="modifierAbonnement('${doc.id}')"
+                                        class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                                    <i class="fas fa-edit mr-2"></i>Modifier
+                                </button>
+                                <button onclick="supprimerAbonnement('${doc.id}')"
+                                        class="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                                    <i class="fas fa-trash-alt mr-2"></i>Supprimer
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    subscriptionGrid.appendChild(card);
+                });
+            }).catch((error) => {
+                console.error("Erreur lors du chargement des abonnements:", error);
+            });
+
+            // Gestionnaire pour le bouton d'ajout
+            document.getElementById('addNewSubscriptionBtn')?.addEventListener('click', () => {
+                window.location.href = '/ajouter-abonnement.html';
+            });
+        }
+        function modifierAbonnement(id) {
+            window.location.href = `/modifier.html?id=${id}`;
+        }
+        function supprimerAbonnement(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet abonnement ?')) {
+                db.collection("abonnements").doc(id).delete()
+                    .then(() => {
+                        console.log("Abonnement supprimé avec succès");
+                        loadSubscriptionCards();
+                    })
+                    .catch((error) => {
+                        console.error("Erreur lors de la suppression:", error);
+                        alert("Erreur lors de la suppression de l'abonnement");
+                    });
+            }
+        }
+        window.deleteReservation = function(reservationId) {
+        console.log('Tentative de suppression pour ID:', reservationId);
+        
+        // Trouver le bouton avec plusieurs méthodes
+        const button = document.getElementById(`delete-${reservationId}`);
+        console.log('Bouton trouvé:', button);
+        
+        if (!button) {
+            console.error('Bouton non trouvé, tentative alternative...');
+            // Deuxième tentative avec un sélecteur différent
+            const altButton = document.querySelector(`[data-reservation-id="${reservationId}"]`);
+            if (!altButton) {
+                console.error('Aucun bouton trouvé');
+                return;
+            }
+        }
+
+        if (confirm('Voulez-vous vraiment supprimer cette réservation ?')) {
+            // Référence à Firebase
+            const db = firebase.firestore();
+            
+            db.collection('demande de reservation').doc(reservationId).delete()
+                .then(() => {
+                    console.log('Suppression réussie');
+                    // Trouver et supprimer la ligne du tableau
+                    const row = document.querySelector(`tr[data-reservation-id="${reservationId}"]`);
+                    if (row) {
+                        row.remove();
+                        showError('Réservation supprimée avec succès');
+                    }
+                })
+                .catch(error => {
+                    console.error('Erreur de suppression:', error);
+                    showError('Erreur lors de la suppression');
+                });
+        }
+    };
+
+        function loadReservations() {
+            const tableBody = document.querySelector('#reservationsTable tbody');
+            tableBody.innerHTML = '';
+
+            db.collection('demande de reservation').get().then((querySnapshot) => {
+                querySnapshot.forEach((doc) => {
+                    const reservationData = { id: doc.id, ...doc.data() };
+                    
+                    const row = document.createElement('tr');
+                    row.setAttribute('data-reservation-id', reservationData.id);
+                    row.className = 'hover:bg-gray-50';
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">${formatDateTime(reservationData.heureReservation)}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">${reservationData.nom || '-'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">${reservationData.prenom || '-'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">${reservationData.dateHeureReservation || '-'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">${reservationData.dateHeureRetour || '-'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">${reservationData.kg || '0'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">${reservationData.codePostal || '-'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">${reservationData.adressecollecte || '-'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">${reservationData.role || '-'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                            ${getStatusClass(reservationData.etat)}">
+                                ${reservationData.etat || 'Non défini'}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">${reservationData.telephone || '-'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">${reservationData.traitementSelectionne || '-'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm">${reservationData.numeroCommande || '-'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm space-x-2">
+                            <a href="/acceptation.html?id=${reservationData.id}" 
+                            class="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                Prendre en charge
+                            </a>
+                            <button type="button"
+                                    id="delete-${reservationData.id}"
+                                    data-reservation-id="${reservationData.id}"
+                                    onclick="deleteReservation('${reservationData.id}')"
+                                    class="delete-button inline-flex items-center px-3 py-1 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                                <span class="button-text">Supprimer</span>
+                            </button>
+                        </td>
+                    `;
+                    
+                    tableBody.appendChild(row);
+                });
+            }).catch(error => {
+                console.error("Erreur lors du chargement des réservations:", error);
+                showError("Erreur lors du chargement des réservations");
+            });
+        }
+
+        function getStatusClass(etat) {
+            switch(etat) {
+                case 'En attente':
+                    return 'bg-yellow-100 text-yellow-800';
+                case 'Validée':
+                    return 'bg-green-100 text-green-800';
+                default:
+                    return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function showError(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'fixed top-4 right-4 bg-red-500 text-white p-4 rounded-lg shadow-lg';
+            errorDiv.textContent = message;
+            document.body.appendChild(errorDiv);
+            setTimeout(() => errorDiv.remove(), 3000);
+        }
+        // Ajoutez également les gestionnaires d'événements de tri si nécessaire
+        function sortTable(table, column) {
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            const isAscending = table.getAttribute('data-sort') !== 'asc';
+            
+            rows.sort((a, b) => {
+                const aValue = a.cells[column].textContent;
+                const bValue = b.cells[column].textContent;
+                return isAscending ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
+            });
+            
+            tbody.innerHTML = '';
+            rows.forEach(row => tbody.appendChild(row));
+            table.setAttribute('data-sort', isAscending ? 'asc' : 'desc');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ajouter les gestionnaires de tri aux en-têtes des tableaux
+            document.querySelectorAll('table thead th').forEach((th, index) => {
+                th.addEventListener('click', () => {
+                    const table = th.closest('table');
+                    sortTable(table, index);
+                });
+            });
+        });
+        // Fonction pour charger les utilisateurs
+        function loadUsers() {
+            const usersList = document.getElementById('users-list');
+            usersList.innerHTML = ''; // Nettoyer la liste existante
+
+            db.collection("users").get().then((querySnapshot) => {
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const userId = doc.id; // Obtenir l'ID de l'utilisateur
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap">${data.nom || ''}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">${data.prenom || ''}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">${data.role || ''}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">${data.email || ''}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">${data.telephone || ''}</td>
+                        <td class="px-2 py-2 whitespace-nowrap">${data.adresse || ''}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">${data.codePostal || ''}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">${data.collectes || ''}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">${data.reservations || ''}</td>
+
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <button class="bg-blue-500 text-white px-3 py-1 rounded mr-2 edit-button" data-id="${userId}">Modifier</button>
+                            <button class="bg-red-500 text-white px-3 py-1 rounded delete-button" data-id="${userId}">Supprimer</button>
+                        </td>
+                    `;
+                    usersList.appendChild(row);
+                });
+
+                // Ajouter des gestionnaires d'événements pour les boutons "Modifier"
+                const editButtons = document.querySelectorAll('.edit-button');
+                editButtons.forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const userId = event.target.getAttribute('data-id');
+                        window.location.href = `/edit-user.html?id=${userId}`;
+                    });
+                });
+
+                // Ajouter des gestionnaires d'événements pour les boutons "Supprimer"
+                const deleteButtons = document.querySelectorAll('.delete-button');
+                deleteButtons.forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const userId = event.target.getAttribute('data-id');
+                        if (confirm("Êtes-vous sûr de vouloir supprimer cet utilisateur ?")) {
+                            db.collection("users").doc(userId).delete().then(() => {
+                                console.log("Utilisateur supprimé avec succès");
+                                loadUsers(); // Recharger la liste des utilisateurs
+                            }).catch((error) => {
+                                console.error("Erreur lors de la suppression de l'utilisateur:", error);
+                            });
+                        }
+                    });
+                });
+            }).catch(error => {
+                console.error("Erreur lors du chargement des utilisateurs:", error);
+            });
+        }
+
+        // Charger les utilisateurs lorsque la page est prête
+        document.addEventListener('DOMContentLoaded', loadUsers);
+
+        // Charger les utilisateurs lorsque la page est prête
+        document.addEventListener('DOMContentLoaded', loadUsers);
+        // Variable pour stocker les directions de tri
+        let sortDirections = {};
+
+        // Fonction pour remplir le tableau avec les données de la collection users
+        function populateTable(users) {
+            const tbody = document.getElementById('users-list');
+            tbody.innerHTML = '';
+            
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap">${user.nom || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${user.prenom || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${user.abonnement || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${user.email || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${user.telephone || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${user.adresse || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${user.codePostal || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${user.kg || ''}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${user.reservations ? user.reservations.length : '0'}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <button class="text-blue-600 hover:text-blue-800" onclick="editUser('${user._id}')">Éditer</button>
+                        <button class="text-red-600 hover:text-red-800 ml-2" onclick="deleteUser('${user._id}')">Supprimer</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function sortTable(columnIndex) {
+            const table = document.getElementById("usersTable");
+            const tbody = table.querySelector("tbody");
+            const rows = Array.from(tbody.getElementsByTagName("tr"));
+            
+            // Initialiser ou inverser la direction du tri
+            if (sortDirections[columnIndex] === undefined) {
+                sortDirections[columnIndex] = 'asc';
+            } else {
+                sortDirections[columnIndex] = sortDirections[columnIndex] === 'asc' ? 'desc' : 'asc';
+            }
+            
+            const direction = sortDirections[columnIndex];
+
+            // Trier les lignes
+            rows.sort((a, b) => {
+                const aValue = a.cells[columnIndex].textContent.trim();
+                const bValue = b.cells[columnIndex].textContent.trim();
+                
+                // Vérifier si c'est une colonne numérique (Kg ou Réservations)
+                if (columnIndex === 7 || columnIndex === 8) {
+                    return direction === 'asc' 
+                        ? parseFloat(aValue || 0) - parseFloat(bValue || 0)
+                        : parseFloat(bValue || 0) - parseFloat(aValue || 0);
+                }
+                
+                // Tri alphabétique pour les autres colonnes
+                return direction === 'asc'
+                    ? aValue.localeCompare(bValue, 'fr', { sensitivity: 'base' })
+                    : bValue.localeCompare(aValue, 'fr', { sensitivity: 'base' });
+            });
+
+            // Mettre à jour le tableau avec les lignes triées
+            rows.forEach(row => tbody.appendChild(row));
+
+            // Mettre à jour les indicateurs de tri
+            updateSortIndicators(columnIndex, direction);
+        }
+
+        function updateSortIndicators(activeIndex, direction) {
+            const headers = document.querySelectorAll('#usersTable th');
+            headers.forEach((header, index) => {
+                const span = header.querySelector('span');
+                if (span) {
+                    if (index === activeIndex) {
+                        span.textContent = direction === 'asc' ? '↑' : '↓';
+                    } else {
+                        span.textContent = '↕️';
+                    }
+                }
+            });
+        }
+
+        // Fonctions pour les actions (à implémenter selon vos besoins)
+        function editUser(userId) {
+            // Implémentez votre logique d'édition
+            console.log('Éditer utilisateur:', userId);
+        }
+
+        function deleteUser(userId) {
+            // Implémentez votre logique de suppression
+            console.log('Supprimer utilisateur:', userId);
+        }
+
+        // Initialiser le tableau avec les données de la collection users
+        if (typeof users !== 'undefined') {
+            populateTable(users);
+        }
+
+        // Fonction pour charger les abonnements
+        function loadSubscriptions() {
+            const subscriptionsList = document.getElementById('subscriptions-list');
+            // Implémentez le chargement des abonnements ici
+        }
+
+        // Fonction pour charger les produits
+        function loadProducts() {
+            const productsList = document.getElementById('products-list');
+            // Implémentez le chargement des produits ici
+        }
+
+        // Fonction pour charger une section
+        function loadSection(sectionId) {
+            const mainContent = document.getElementById('main-content');
+            // Charger le template de la section
+            mainContent.innerHTML = sectionTemplates[sectionId] || '<div>Section non trouvée</div>';
+            // Exécuter le chargeur de données correspondant
+            if (sectionLoaders[sectionId]) {
+                sectionLoaders[sectionId]();
+            }
+            // Mettre à jour l'URL
+            window.location.hash = sectionId;
+            // Fermer le menu mobile si ouvert
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth < 768) {
+                sidebar.classList.add('-translate-x-full');
+            }
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            // Gestionnaire du menu mobile déjà initialisé plus haut (éviter doublon)
+
+            // Gestionnaire des liens de navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const section = e.currentTarget.dataset.section;
+                    loadSection(section);
+                });
+            });
+
+            // Charger la section initiale basée sur le hash URL ou par défaut
+            const initialSection = window.location.hash.replace('#', '') || 'users';
+            loadSection(initialSection);
+        });
+
+        // Gestionnaire d'événements pour la recherche
+        document.addEventListener('click', (e) => {
+            if (e.target.id === 'searchInput') {
+                e.target.addEventListener('input', function() {
+                    const searchText = this.value.toLowerCase();
+                    const rows = document.querySelectorAll('#users-list tr');
+                    rows.forEach(row => {
+                        const text = row.textContent.toLowerCase();
+                        row.style.display = text.includes(searchText) ? '' : 'none';
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

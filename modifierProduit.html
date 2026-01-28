@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <script src="../assets/js/color-modes.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.122.0">
+    <title>Admin</title>
+
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/pricing/">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-100">
+    <div class="container mx-auto py-8">
+      <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-800">Modification information produit</h1>
+        <p class="text-lg text-gray-600">Modifier, créer, supprimer un produit</p>
+      </header>
+
+      <main>
+        <div class="bg-white shadow-md rounded-lg p-6">
+          <form id="modificationForm" class="space-y-4">
+            <div class="flex flex-col">
+              <label for="nomField" class="mb-2 font-semibold text-gray-700">Nom</label>
+              <input type="text" id="nomField" name="nom" class="p-2 border border-gray-300 rounded-md" placeholder="Nom">
+            </div>
+            <div class="flex flex-col">
+              <label for="prixField" class="mb-2 font-semibold text-gray-700">Prix</label>
+              <input type="text" id="prixField" name="prix" class="p-2 border border-gray-300 rounded-md" placeholder="Prix">
+            </div>
+            <div class="flex flex-col">
+              <label for="descriptionField" class="mb-2 font-semibold text-gray-700">Description</label>
+              <textarea id="descriptionField" name="description" class="p-2 border border-gray-300 rounded-md" placeholder="Description"></textarea>
+            </div>
+            <div class="flex flex-col">
+              <label for="avantageField" class="mb-2 font-semibold text-gray-700">Avantage</label>
+              <textarea id="avantageField" name="avantage" class="p-2 border border-gray-300 rounded-md" placeholder="Avantage"></textarea>
+            </div>
+            <div class="flex flex-col">
+              <label for="imageField" class="mb-2 font-semibold text-gray-700">Upload</label>
+              <input type="file" id="imageField" class="p-2 border border-gray-300 rounded-md">
+            </div>
+            <div class="flex space-x-4">
+              <input type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md cursor-pointer" value="Appliquer les modifications">
+              <a href="/pricing/Admin.html" class="bg-gray-500 text-white px-4 py-2 rounded-md">Retour</a>
+            </div>
+          </form>
+          <p id="message" class="mt-4 text-center text-green-500"></p>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://cdn.tiny.cloud/1/6wqgzbe0ht3m9dn811mduzahtxgwzm8joge7o0ph7mbuh191/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+
+    <script>
+      var firebaseConfig = {
+          apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+          authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+          projectId: "repasseurflutter-7fc37",
+          storageBucket: "repasseurflutter-7fc37.appspot.com",
+          messagingSenderId: "348979158571",
+          appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+          measurementId: "G-CWPDXBH4LT"
+      };
+      // Initialiser Firebase
+      firebase.initializeApp(firebaseConfig);
+  
+      // Récupérer l'ID du produit de l'URL
+      var urlParams = new URLSearchParams(window.location.search);
+      var id = urlParams.get('id');
+  
+      // Récupérer les informations actuelles du produit
+      var db = firebase.firestore();
+      document.addEventListener("DOMContentLoaded", function() {
+        if (id) {
+            db.collection("produits").doc(id).get().then(function(doc) {
+                if (doc.exists) {
+                    // Afficher les informations actuelles du produit dans le formulaire
+                    var produit = doc.data();
+                    document.getElementById('nomField').value = produit.nom;
+                    document.getElementById('prixField').value = produit.prix;
+                    document.getElementById('descriptionField').value = produit.description;
+                    document.getElementById('avantageField').value = produit.avantage;
+                    document.getElementById('imageField').value = produit.image;
+                } else {
+                    console.log("No such document!");
+                }
+            }).catch(function(error) {
+                console.log("Error getting document:", error);
+            });
+        } else {
+            console.log("ID non trouvé dans l'URL");
+        }
+    });
+  
+      // Gestionnaire d'événements pour le formulaire de modification
+      document.getElementById('modificationForm').addEventListener('submit', function(e) {
+          e.preventDefault(); // Empêche le rechargement de la page
+  
+          // Synchroniser TinyMCE avec les champs de texte
+          tinymce.triggerSave();
+  
+          // Récupérer les nouvelles valeurs des champs d'input
+          var newNom = document.getElementById('nomField').value;
+          var newPrix = document.getElementById('prixField').value;
+          var newDescription = document.getElementById('descriptionField').value;
+          var newAvantage = document.getElementById('avantageField').value;
+  
+          var imageField = document.getElementById('imageField');
+          if (imageField.files.length > 0) {
+              var image = imageField.files[0];
+  
+              // Créer une référence de stockage
+              var storageRef = firebase.storage().ref('images/' + image.name);
+  
+              // Télécharger l'image
+              var uploadTask = storageRef.put(image);
+  
+              // Gérer les événements de réussite et d'échec du téléchargement
+              uploadTask.on('state_changed', function(snapshot) {
+                  // Vous pouvez utiliser cette fonction pour afficher une barre de progression
+              }, function(error) {
+                  // Gérer l'erreur de téléchargement
+                  console.log(error);
+              }, function() {
+                  // Récupérer l'URL de l'image téléchargée
+                  uploadTask.snapshot.ref.getDownloadURL().then(function(downloadURL) {
+                      // Mettre à jour l'objet 'produit' dans la collection Firebase
+                      updateDocument(downloadURL);
+                  });
+              });
+          } else {
+              // Pas de nouvelle image, donc on met à jour le document sans changer l'URL de l'image
+              updateDocument();
+          }
+  
+          function updateDocument(imageUrl) {
+              var updateData = {
+                  nom: newNom,
+                  prix: newPrix,
+                  description: newDescription,
+                  avantage: newAvantage
+              };
+  
+              if (imageUrl) {
+                  updateData.image = imageUrl;
+              }
+  
+              db.collection("produits").doc(id).update(updateData)
+              .then(() => {
+                  console.log("Document successfully updated!");
+                  document.getElementById('message').textContent = "Le produit a été mis à jour avec succès !";
+                  // Rediriger vers la page spécifique après un délai pour permettre à l'utilisateur de voir le message
+                  setTimeout(function() {
+                      window.location.href = "/pricing/index.html";
+                  }, 2000);
+              })
+              .catch((error) => {
+                  console.error("Error updating document: ", error);
+              });
+          }
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.122.0">
+    <title>Admin</title>
+
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/pricing/">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-100">
+    <div class="container mx-auto py-8">
+      <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-800">Code Partenaire</h1>
+        <p class="text-lg text-gray-600">Modifier, créer, supprimer un utilisateur</p>
+      </header>
+
+      <main>
+        <div class="bg-white shadow-md rounded-lg p-6">
+          <form id="editUserForm" class="space-y-4">
+            <div class="flex flex-col">
+              <label for="poids" class="mb-2 font-semibold text-gray-700">Poids</label>
+              <input type="text" id="poids" name="poids" class="p-2 border border-gray-300 rounded-md" placeholder="Poids">
+            </div>
+            <div class="flex flex-col">
+              <label for="code" class="mb-2 font-semibold text-gray-700">Code</label>
+              <input type="text" id="code" name="code" class="p-2 border border-gray-300 rounded-md" placeholder="Code">
+            </div>
+            <div class="flex flex-col">
+              <label for="collectes" class="mb-2 font-semibold text-gray-700">Collectes</label>
+              <input type="text" id="collectes" name="collectes" class="p-2 border border-gray-300 rounded-md" placeholder="Collectes">
+            </div>
+            <div class="flex space-x-4">
+              <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md">Modifier</button>
+              <a href="/pricing/Admin.html" class="bg-gray-500 text-white px-4 py-2 rounded-md">Retour</a>
+            </div>
+          </form>
+          <p id="message" class="mt-4 text-center text-green-500"></p>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-analytics.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-firestore.js"></script>
+
+    <script>
+      var firebaseConfig = {
+          apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+          authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+          projectId: "repasseurflutter-7fc37",
+          storageBucket: "repasseurflutter-7fc37.appspot.com",
+          messagingSenderId: "348979158571",
+          appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+          measurementId: "G-CWPDXBH4LT"
+      };
+      // Initialiser Firebase
+      firebase.initializeApp(firebaseConfig);
+
+      // Récupérer l'ID de l'utilisateur de l'URL
+      var urlParams = new URLSearchParams(window.location.search);
+      var userId = urlParams.get('id');
+
+      // Récupérer une référence à la base de données Firestore
+      var db = firebase.firestore();
+
+      // Récupérer les informations de l'utilisateur
+      db.collection("Promo").doc(userId).get().then((doc) => {
+          if (doc.exists) {
+              var userData = doc.data();
+              // Remplir le formulaire avec les informations de l'utilisateur
+              document.getElementById('poids').value = userData.poids;
+              document.getElementById('code').value = userData.code;
+              document.getElementById('collectes').value = userData.collectes;
+          } else {
+              console.log("No such document!");
+          }
+      }).catch((error) => {
+          console.log("Error getting document:", error);
+      });
+
+      // Modifier l'utilisateur lorsque le formulaire est soumis
+      document.getElementById('editUserForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          db.collection("Promo").doc(userId).update({
+              poids: document.getElementById('poids').value,
+              code: document.getElementById('code').value,
+              collectes: document.getElementById('collectes').value
+          })
+          .then(() => {
+              console.log("Document successfully updated!");
+              document.getElementById('message').textContent = "Le code promo a été mis à jour avec succès !";
+          })
+          .catch((error) => {
+              console.error("Error updating document: ", error);
+              document.getElementById('message').textContent = "Une erreur est survenue lors de la mise à jour.";
+          });
+      });
+    </script>
+  </body>
+</html>

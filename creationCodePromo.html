@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.122.0">
+    <title>Admin</title>
+
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/pricing/">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-100">
+    <div class="container mx-auto py-8">
+      <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-800">Code Partenaire</h1>
+        <p class="text-lg text-gray-600">Modifier, créer, supprimer un utilisateur</p>
+      </header>
+
+      <main>
+        <div class="bg-white shadow-md rounded-lg p-6">
+          <h1 class="text-2xl font-bold mb-4">Créer un Code Partenaire</h1>
+          <form id="createPromoForm" class="space-y-4">
+            <div class="flex flex-col">
+              <label for="poids" class="mb-2 font-semibold text-gray-700">Poids</label>
+              <input type="number" id="poids" name="poids" class="p-2 border border-gray-300 rounded-md" required>
+            </div>
+            <div class="flex flex-col">
+              <label for="code" class="mb-2 font-semibold text-gray-700">Code</label>
+              <input type="text" id="code" name="code" class="p-2 border border-gray-300 rounded-md" required>
+            </div>
+            <div class="flex flex-col">
+              <label for="collectes" class="mb-2 font-semibold text-gray-700">Collectes</label>
+              <input type="number" id="collectes" name="collectes" class="p-2 border border-gray-300 rounded-md" required>
+            </div>
+            <div class="flex space-x-4">
+              <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md">Créer</button>
+              <a href="/pricing/Admin.html" class="bg-gray-500 text-white px-4 py-2 rounded-md">Retour</a>
+            </div>
+          </form>
+          <p id="message" class="mt-4 text-center text-green-500"></p>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-analytics.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-firestore.js"></script>
+
+    <script>
+      var firebaseConfig = {
+          apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+          authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+          projectId: "repasseurflutter-7fc37",
+          storageBucket: "repasseurflutter-7fc37.appspot.com",
+          messagingSenderId: "348979158571",
+          appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+          measurementId: "G-CWPDXBH4LT"
+      };
+      // Initialiser Firebase
+      firebase.initializeApp(firebaseConfig);
+
+      // Récupérer une référence à la base de données Firestore
+      var db = firebase.firestore();
+
+      // Ajouter un nouvel abonnement lorsque le formulaire est soumis
+      document.getElementById("createPromoForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          // Récupérer les valeurs du formulaire
+          var poids = document.getElementById("poids").value;
+          var code = document.getElementById("code").value.toUpperCase();
+          var collectes = document.getElementById("collectes").value;
+
+          // Ajouter les données à la collection "Promo" avec un ID unique généré automatiquement
+          db.collection("Promo").doc(code).set({
+              poids: poids,
+              code: code,
+              collectes: collectes,
+          })
+          .then(() => {
+              console.log("Document successfully created!");
+              // Réinitialiser le formulaire
+              document.getElementById("createPromoForm").reset();
+              document.getElementById('message').textContent = "Le code partenaire a été créé avec succès !";
+          })
+          .catch((error) => {
+              console.error("Error creating document: ", error);
+              document.getElementById('message').textContent = "Une erreur est survenue lors de la création.";
+          });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier les Disponibilités</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        #availabilityForm {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="availabilityForm" class="container">
+    <h2>Modifier les heures de disponibilité</h2>
+    <div id="calendar"></div>
+    <form id="updateAvailabilityForm" style="display: none;">
+        <div class="mb-3">
+            <label for="startTime" class="form-label">Heure de début</label>
+            <input type="time" class="form-control" id="startTime" required>
+        </div>
+        <div class="mb-3">
+            <label for="endTime" class="form-label">Heure de fin</label>
+            <input type="time" class="form-control" id="endTime" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Mettre à jour</button>
+    </form>
+    <button id="saveAvailability" class="btn btn-success" style="display: none; margin-top: 10px;">Enregistrer</button>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/locale/fr.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.2.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.2.0/firebase-firestore.js"></script>
+
+<script>
+// Votre configuration Firebase
+var firebaseConfig = {
+  apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ011q60",
+  authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+  projectId: "repasseurflutter-7fc37",
+  storageBucket: "repasseurflutter-7fc37.appspot.com",
+  messagingSenderId: "348979158571",
+  appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+  measurementId: "G-CWPDXBH4LT"
+};
+// Initialiser Firebase
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// Configurer moment.js pour utiliser la locale française
+moment.locale('fr');
+
+let availabilityData = {};
+
+$(document).ready(function() {
+  $('#calendar').fullCalendar({
+    locale: 'fr', // Configurer FullCalendar pour utiliser la locale française
+    selectable: true,
+    selectHelper: true,
+    select: function(start, end) {
+      $('#updateAvailabilityForm').show();
+      $('#updateAvailabilityForm').off('submit').on('submit', function(e) {
+        e.preventDefault();
+        const startTime = $('#startTime').val();
+        const endTime = $('#endTime').val();
+        const date = moment(start).format('YYYY/MM/DD');
+        const dayOfWeek = moment(start).format('dddd'); // Obtenir le jour de la semaine en français
+
+        // Vérifier le format des heures
+        if (!moment(startTime, 'HH:mm', true).isValid() || !moment(endTime, 'HH:mm', true).isValid()) {
+          alert('Veuillez entrer les heures au format HH:mm.');
+          return;
+        }
+
+        // Fonction pour générer des intervalles de 30 minutes
+        function generateIntervals(startTime, endTime) {
+          let intervals = [];
+          let start = moment(startTime, 'HH:mm');
+          let end = moment(endTime, 'HH:mm');
+          while (start < end) {
+            intervals.push(start.format('HH:mm'));
+            start.add(30, 'minutes');
+          }
+          return intervals;
+        }
+
+        const intervals = generateIntervals(startTime, endTime);
+
+        if (!availabilityData[date]) {
+          availabilityData[date] = {};
+        }
+        availabilityData[date][dayOfWeek] = { intervals: intervals };
+
+        intervals.forEach(interval => {
+          $('#calendar').fullCalendar('renderEvent', {
+            title: `Disponible à ${interval}`,
+            start: moment(`${date} ${interval}`, 'YYYY/MM/DD HH:mm').toISOString(),
+            allDay: false,
+            color: '#28a745' // Couleur verte pour indiquer la disponibilité
+          }, true);
+        });
+
+        $('#calendar').fullCalendar('unselect');
+        $('#updateAvailabilityForm').hide();
+        $('#saveAvailability').show();
+      });
+    },
+    eventClick: function(event) {
+      const date = moment(event.start).format('YYYY/MM/DD');
+      const interval = moment(event.start).format('HH:mm');
+      const dayOfWeek = moment(event.start).format('dddd');
+
+      $('#startTime').val(interval);
+      $('#endTime').val(interval); // Vous pouvez ajuster cela pour définir une heure de fin appropriée
+      $('#updateAvailabilityForm').show();
+
+      $('#updateAvailabilityForm').off('submit').on('submit', function(e) {
+        e.preventDefault();
+        const newStartTime = $('#startTime').val();
+        const newEndTime = $('#endTime').val();
+
+        // Vérifier le format des heures
+        if (!moment(newStartTime, 'HH:mm', true).isValid() || !moment(newEndTime, 'HH:mm', true).isValid()) {
+          alert('Veuillez entrer les heures au format HH:mm.');
+          return;
+        }
+
+        const newIntervals = generateIntervals(newStartTime, newEndTime);
+
+        availabilityData[date][dayOfWeek] = { intervals: newIntervals };
+
+        // Mettre à jour l'événement dans le calendrier
+        $('#calendar').fullCalendar('removeEvents', event._id);
+        newIntervals.forEach(interval => {
+          $('#calendar').fullCalendar('renderEvent', {
+            title: `Disponible à ${interval}`,
+            start: moment(`${date} ${interval}`, 'YYYY/MM/DD HH:mm').toISOString(),
+            allDay: false,
+            color: '#28a745' // Couleur verte pour indiquer la disponibilité
+          }, true);
+        });
+
+        $('#calendar').fullCalendar('unselect');
+        $('#updateAvailabilityForm').hide();
+        $('#saveAvailability').show();
+      });
+    }
+  });
+
+  // Charger les disponibilités existantes
+  const userId = 'availability'; // Vous devez obtenir cet ID de votre logique d'authentification
+
+  db.collection("availability").doc(userId).get().then((doc) => {
+    if (doc.exists) {
+      const data = doc.data().availability;
+      availabilityData = data; // Mettre à jour la variable availabilityData avec les données existantes
+      Object.keys(data).forEach(date => {
+        Object.keys(data[date]).forEach(day => {
+          data[date][day].intervals.forEach(interval => {
+            $('#calendar').fullCalendar('renderEvent', {
+              title: `Disponible à ${interval}`,
+              start: moment(`${date} ${interval}`, 'YYYY/MM/DD HH:mm').toISOString(),
+              allDay: false,
+              color: '#28a745' // Couleur verte pour indiquer la disponibilité
+            }, true);
+          });
+        });
+      });
+    }
+  });
+
+  // Enregistrer les disponibilités
+  $('#saveAvailability').on('click', function() {
+    console.log('Enregistrement des disponibilités:', availabilityData); // Debugging
+
+    db.collection("availability").doc(userId).set({ availability: availabilityData }, { merge: true })
+    .then(() => {
+      alert('Disponibilités enregistrées');
+      $('#saveAvailability').hide();
+    }).catch((error) => {
+      console.error("Erreur lors de l'enregistrement des disponibilités: ", error);
+    });
+  });
+
+  // Fonction pour générer des intervalles de 30 minutes
+  function generateIntervals(startTime, endTime) {
+    let intervals = [];
+    let start = moment(startTime, 'HH:mm');
+    let end = moment(endTime, 'HH:mm');
+    while (start < end) {
+      intervals.push(start.format('HH:mm'));
+      start.add(30, 'minutes');
+    }
+    return intervals;
+  }
+});
+</script>
+</body>
+</html>

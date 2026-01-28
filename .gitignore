@@ -1,0 +1,54 @@
+# Dépendances
+node_modules/
+package-lock.json
+
+# Fichiers sensibles - NE JAMAIS COMMITER
+*-firebase-adminsdk-*.json
+repasseurflutter-*.json
+.env
+.env.local
+.env.*.local
+
+# Fichiers de configuration sensibles
+functions/.env
+functions/.env.local
+**/.env
+**/.env.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Système d'exploitation
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+__MACOSX/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build
+dist/
+build/
+.firebase/
+.firebaserc
+
+# Uploads et fichiers temporaires
+uploads/*
+!uploads/.gitkeep
+
+# Fichiers de sauvegarde
+*.bak
+*.backup
+*~

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <script src="../assets/js/color-modes.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.122.0">
+    <title>Admin</title>
+
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/pricing/">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-100">
+    <div class="container mx-auto py-8">
+      <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-800">Modification information utilisateur</h1>
+        <p class="text-lg text-gray-600">Modifier, créer, supprimer un utilisateur</p>
+      </header>
+
+      <main>
+        <div class="bg-white shadow-md rounded-lg p-6">
+          <form id="editUserForm" class="space-y-4">
+            <div class="flex flex-col">
+              <label for="nom" class="mb-2 font-semibold text-gray-700">Nom</label>
+              <input type="text" id="nom" name="nom" class="p-2 border border-gray-300 rounded-md" placeholder="Nom">
+            </div>
+            <div class="flex flex-col">
+              <label for="prenom" class="mb-2 font-semibold text-gray-700">Prénom</label>
+              <input type="text" id="prenom" name="prenom" class="p-2 border border-gray-300 rounded-md" placeholder="Prénom">
+            </div>
+            <div class="flex flex-col">
+              <label for="numeroRue" class="mb-2 font-semibold text-gray-700">Numéro de Rue</label>
+              <input type="text" id="numeroRue" name="numeroRue" class="p-2 border border-gray-300 rounded-md" placeholder="Numéro de Rue">
+            </div>
+            <div class="flex flex-col">
+              <label for="typeRue" class="mb-2 font-semibold text-gray-700">Type de Rue</label>
+              <input type="text" id="typeRue" name="typeRue" class="p-2 border border-gray-300 rounded-md" placeholder="Type de Rue">
+            </div>
+            <div class="flex flex-col">
+              <label for="complement" class="mb-2 font-semibold text-gray-700">Complément d'adresse</label>
+              <input type="text" id="complement" name="complement" class="p-2 border border-gray-300 rounded-md" placeholder="Complément d'adresse">
+            </div>
+            <div class="flex flex-col">
+              <label for="adresse" class="mb-2 font-semibold text-gray-700">Adresse</label>
+              <input type="text" id="adresse" name="adresse" class="p-2 border border-gray-300 rounded-md" placeholder="Adresse">
+            <div class="flex flex-col">
+              <label for="codePostal" class="mb-2 font-semibold text-gray-700">Code Postal</label>
+              <input type="text" id="codePostal" name="codePostal" class="p-2 border border-gray-300 rounded-md" placeholder="Code Postal">
+            </div>
+            <div class="flex flex-col">
+              <label for="ville" class="mb-2 font-semibold text-gray-700">Ville</label>
+              <input type="text" id="ville" name="ville" class="p-2 border border-gray-300 rounded-md" placeholder="Ville">
+            </div>
+            <div class="flex flex-col">
+              <label for="adresseexterieure" class="mb-2 font-semibold text-gray-700">Adresse Extérieure</label>
+              <input type="text" id="adresseexterieure" name="adresseexterieure" class="p-2 border border-gray-300 rounded-md" placeholder="Adresse Extérieure">
+            </div>
+            <div class="flex flex-col">
+              <label for="codepostalSecondaire" class="mb-2 font-semibold text-gray-700">Code Postal Secondaire</label>
+              <input type="text" id="codepostalSecondaire" name="codepostalSecondaire" class="p-2 border border-gray-300 rounded-md" placeholder="Code Postal Secondaire">
+            </div>
+            <div class="flex flex-col">
+              <label for="typeRueSecondaire" class="mb-2 font-semibold text-gray-700">Type de Rue Secondaire</label>
+              <input type="text" id="typeRueSecondaire" name="typeRueSecondaire" class="p-2 border border-gray-300 rounded-md" placeholder="Type de Rue Secondaire">
+            </div>
+            <div class="flex flex-col">
+              <label for="villeSecondaire" class="mb-2 font-semibold text-gray-700">Ville Secondaire</label>
+              <input type="text" id="villeSecondaire" name="villeSecondaire" class="p-2 border border-gray-300 rounded-md" placeholder="Ville Secondaire">
+            </div>
+            <div class="flex flex-col">
+              <label for="telephone" class="mb-2 font-semibold text-gray-700">Téléphone</label>
+              <input type="text" id="telephone" name="telephone" class="p-2 border border-gray-300 rounded-md" placeholder="Téléphone">
+            </div>
+            <div class="flex flex-col">
+              <label for="email" class="mb-2 font-semibold text-gray-700">Email</label>
+              <input type="text" id="email" name="email" class="p-2 border border-gray-300 rounded-md" placeholder="Email">
+            </div>
+            <div class="flex flex-col">
+              <label for="role" class="mb-2 font-semibold text-gray-700">Type d'abonnement</label>
+              <select id="role" name="role" class="p-2 border border-gray-300 rounded-md">
+                  <!-- Les options seront ajoutées dynamiquement ici -->
+              </select>
+          </div>
+            <div class="flex flex-col">
+              <label for="collectes" class="mb-2 font-semibold text-gray-700">Kg</label>
+              <input type="number" id="collectes" name="collectes" class="p-2 border border-gray-300 rounded-md" step="0.1" placeholder="Kg">
+            </div>
+            <div class="flex flex-col">
+              <label for="reservations" class="mb-2 font-semibold text-gray-700">Collectes</label>
+              <input type="number" id="reservations" name="reservations" class="p-2 border border-gray-300 rounded-md" placeholder="Collectes">
+            </div>
+            <div class="flex flex-col">
+              <label for="numeroClient" class="mb-2 font-semibold text-gray-700">Numéro Client</label>
+              <input type="text" id="numeroClient" name="numeroClient" class="p-2 border border-gray-300 rounded-md" placeholder="Numéro Client">
+            </div>
+            <div class="flex flex-col">
+              <label for="societe" class="mb-2 font-semibold text-gray-700">Société</label>
+              <input type="text" id="societe" name="societe" class="p-2 border border-gray-300 rounded-md" placeholder="Société">
+            </div>
+            <div class="flex space-x-4">
+              <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md">Modifier</button>
+              <a href="/pricing/Admin.html" class="bg-gray-500 text-white px-4 py-2 rounded-md">Retour</a>
+            </div>
+          </form>
+          <p id="message" class="mt-4 text-center text-green-500"></p>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-analytics.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-firestore.js"></script>
+
+    <script>
+      var firebaseConfig = {
+          apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
+          authDomain: "repasseurflutter-7fc37.firebaseapp.com",
+          projectId: "repasseurflutter-7fc37",
+          storageBucket: "repasseurflutter-7fc37.appspot.com",
+          messagingSenderId: "348979158571",
+          appId: "1:348979158571:web:8c8214ab09b160b10c546e",
+          measurementId: "G-CWPDXBH4LT"
+      };
+      // Initialiser Firebase
+      firebase.initializeApp(firebaseConfig);
+
+      // Récupérer l'ID de l'utilisateur de l'URL
+      var urlParams = new URLSearchParams(window.location.search);
+      var userId = urlParams.get('id');
+
+      // Récupérer une référence à la base de données Firestore
+      var db = firebase.firestore();
+      db.collection('abonnements').get().then((querySnapshot) => {
+            const roleSelect = document.getElementById('role');
+            querySnapshot.forEach((doc) => {
+                const abonnement = doc.data();
+                const option = document.createElement('option');
+                option.value = abonnement.nom;
+                option.textContent = abonnement.nom;
+                roleSelect.appendChild(option);
+            });
+        }).catch((error) => {
+            console.error("Erreur lors de la récupération des abonnements :", error);
+        });
+
+      // Récupérer les informations de l'utilisateur
+      db.collection("users").doc(userId).get().then((doc) => {
+          if (doc.exists) {
+              var userData = doc.data();
+              // Remplir le formulaire avec les informations de l'utilisateur
+              document.getElementById('nom').value = userData.nom;
+              document.getElementById('prenom').value = userData.prenom;
+              document.getElementById('numeroRue').value = userData.numeroRue;
+              document.getElementById('typeRue').value = userData.typeRue;
+              document.getElementById('complement').value = userData.complement;
+              document.getElementById('codePostal').value = userData.codePostal;
+              document.getElementById('ville').value = userData.ville;
+              document.getElementById('adresse').value = userData.adresse;
+              document.getElementById('adresseexterieure').value = userData.adresseexterieure;
+              document.getElementById('codepostalSecondaire').value = userData.codepostalSecondaire;
+              document.getElementById('typeRueSecondaire').value = userData.typeRueSecondaire;
+              document.getElementById('villeSecondaire').value = userData.villeSecondaire;
+              document.getElementById('telephone').value = userData.telephone;
+              document.getElementById('email').value = userData.email;
+              document.getElementById('role').value = userData.role;
+              document.getElementById('collectes').value = userData.collectes;
+              document.getElementById('reservations').value = userData.reservations;
+              document.getElementById('numeroClient').value = userData.numeroClient;
+              document.getElementById('societe').value = userData.societe;
+          } else {
+              console.log("No such document!");
+          }
+      }).catch((error) => {
+          console.log("Error getting document:", error);
+      });
+
+      // Modifier l'utilisateur lorsque le formulaire est soumis
+      document.getElementById('editUserForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          const collectes = parseFloat(document.getElementById('collectes').value);
+          const reservations = parseInt(document.getElementById('reservations').value);
+
+          db.collection("users").doc(userId).set({
+              nom: document.getElementById('nom').value,
+              prenom: document.getElementById('prenom').value,
+              numeroRue: document.getElementById('numeroRue').value,
+              typeRue: document.getElementById('typeRue').value,
+              complement: document.getElementById('complement').value,
+              codePostal: document.getElementById('codePostal').value,
+              adresse: document.getElementById('adresse').value,
+              ville: document.getElementById('ville').value,
+              adresseexterieure: document.getElementById('adresseexterieure').value,
+              codepostalSecondaire: document.getElementById('codepostalSecondaire').value,
+              typeRueSecondaire: document.getElementById('typeRueSecondaire').value,
+              villeSecondaire: document.getElementById('villeSecondaire').value,
+              telephone: document.getElementById('telephone').value,
+              email: document.getElementById('email').value,
+              role: document.getElementById('role').value,
+              collectes: isNaN(collectes) ? 0 : collectes,
+              reservations: isNaN(reservations) ? 0 : reservations,
+              numeroClient: document.getElementById('numeroClient').value,
+              societe: document.getElementById('societe').value
+          })
+          .then(() => {
+              console.log("Document successfully updated!");
+              document.getElementById('message').textContent = "L'utilisateur a été mis à jour avec succès !";
+          })
+          .catch((error) => {
+              console.error("Error updating document: ", error);
+              document.getElementById('message').textContent = "Une erreur est survenue lors de la mise à jour.";
+          });
+      });
+    </script>
+  </body>
+</html>
