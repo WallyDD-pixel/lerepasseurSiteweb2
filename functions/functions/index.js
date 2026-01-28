@@ -349,7 +349,7 @@ app.get('/stripe-public-key', (req, res) => {
   // ✅ RECOMMANDATION: Déplacer cette clé vers functions.config() pour faciliter la gestion
   // Pour l'instant, on la retourne en dur mais idéalement:
   // const stripePublicKey = (cfg.stripe && cfg.stripe.public_key) || 'pk_live_...';
-  const stripePublicKey = 'pk_live_51Q3fAgGCDVPnzYlbnladPb3vGRgvVZxAX7izuwZajHuczBNDpd6mN6NY8kJUSuxIobVurutxZlZ8xhQxaVFkWlBA00SeFs4cvS';
+  const stripePublicKey = (cfg.stripe && cfg.stripe.public_key) || 'VOTRE_CLE_STRIPE_PUBLIQUE'; // À configurer via Firestore ou functions.config()
   res.json({ publicKey: stripePublicKey });
 });
 

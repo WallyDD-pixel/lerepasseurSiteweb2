@@ -61,7 +61,7 @@
   <script>
     // ✅ AMÉLIORATION: Récupérer la clé publique depuis le serveur (recommandé)
     // Pour l'instant en dur, mais idéalement: fetch('/stripe-public-key').then(r => r.json()).then(d => { var stripe = Stripe(d.publicKey); ... })
-    var stripe = Stripe('pk_live_51Q3fAgGCDVPnzYlbnladPb3vGRgvVZxAX7izuwZajHuczBNDpd6mN6NY8kJUSuxIobVurutxZlZ8xhQxaVFkWlBA00SeFs4cvS');
+    var stripe = Stripe('VOTRE_CLE_STRIPE_PUBLIQUE'); // À charger depuis Firestore config/stripe
     
     // Afficher l'élément de chargement
     document.getElementById('loading').style.display = 'block';
