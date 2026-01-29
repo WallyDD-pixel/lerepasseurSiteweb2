@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-bs-theme="auto">
   <head>
     <script src="../assets/js/color-modes.js"></script>
@@ -59,15 +59,17 @@
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
 
     <script>
-      var firebaseConfig = {
-          apiKey: "AIzaSyDS86aEvc071-c0HTS8sJi_xQ01boa1q60",
-          authDomain: "repasseurflutter-7fc37.firebaseapp.com",
-          projectId: "repasseurflutter-7fc37",
-          storageBucket: "repasseurflutter-7fc37.appspot.com",
-          messagingSenderId: "348979158571",
-          appId: "1:348979158571:web:8c8214ab09b160b10c546e",
-          measurementId: "G-CWPDXBH4LT"
-      };
+          // Configuration Firebase - A configurer via variables d'environnement ou fichier de config
+    // NE COMMITEZ JAMAIS vos vraies cles API dans le code source
+    var firebaseConfig = window.firebaseConfig || {
+        apiKey: "VOTRE_API_KEY_FIREBASE",
+        authDomain: "VOTRE_PROJECT_ID.firebaseapp.com",
+        projectId: "VOTRE_PROJECT_ID",
+        storageBucket: "VOTRE_PROJECT_ID.appspot.com",
+        messagingSenderId: "VOTRE_MESSAGING_SENDER_ID",
+        appId: "VOTRE_APP_ID",
+        measurementId: "VOTRE_MEASUREMENT_ID"
+    };
       // Initialiser Firebase
       firebase.initializeApp(firebaseConfig);
   

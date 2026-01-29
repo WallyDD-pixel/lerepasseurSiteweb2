@@ -4,7 +4,7 @@ const readline = require('readline');
 // Initialiser Firebase Admin SDK
 admin.initializeApp({
   credential: admin.credential.applicationDefault(),
-  databaseURL: 'https://repasseurflutter-7fc37.firebaseio.com'
+  databaseURL: 'https://VOTRE_PROJECT_ID.firebaseio.com'
 });
 
 // Liste des utilisateurs à épargner
